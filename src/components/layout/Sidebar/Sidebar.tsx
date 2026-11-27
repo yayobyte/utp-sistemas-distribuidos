@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { GraduationCap, Map as MapIcon, Presentation, Server, X } from 'lucide-react';
+import { Clock, GraduationCap, Map as MapIcon, Presentation, Server, X } from 'lucide-react';
 import {
   getTallerPath,
   isTallerAvailable,
@@ -67,6 +67,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ id, isOpen, onClose }) => {
               </span>
             </NavLink>
           ))}
+        </div>
+
+        <div className="sidebar-group">
+          <h2 className="sidebar-group-title">Nuestra exposición</h2>
+          <div className="sidebar-link is-disabled" aria-disabled="true">
+            <Clock size={15} />
+            <span className="sidebar-taller-text">
+              <span className="sidebar-taller-title">Clase 21</span>
+              <span className="sidebar-taller-meta">Pendiente de presentar</span>
+            </span>
+          </div>
         </div>
 
         <div className="sidebar-group">
