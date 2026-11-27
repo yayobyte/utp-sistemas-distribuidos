@@ -1,15 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { exposicionLinks } from '../components/guia/GuiaParts';
 import { exposicionesAlumnos } from '../data/exposicionesAlumnos.data';
 import './ClasePage.styles.css';
 
 export const ExposicionesIndexPage: React.FC = () => {
-  const items = [
-    ...exposicionesAlumnos.map((e) => ({ to: `/exposicion/${e.slug}`, title: e.title, meta: `${e.date} · ${e.equipo}` })),
-    ...exposicionLinks.map((l) => ({ to: l.to, title: l.label, meta: l.meta })),
-  ];
+  const items = exposicionesAlumnos.map((e) => ({ to: `/exposicion/${e.slug}`, title: e.title, meta: `${e.date} · ${e.equipo}` }));
 
   return (
     <div className="clase-page container-tight">

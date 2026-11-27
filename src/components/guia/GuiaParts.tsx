@@ -8,8 +8,9 @@ export const guias = [
   { to: '/guia/archivos', label: 'Archivos y nombres', meta: 'Clases 18–19' },
 ];
 
-export const exposicionLinks = [
-  { to: '/exposicion/microservicios', label: 'Presentación', meta: 'Microservicios · Grupo C' },
+/** Nuestra presentación (pendiente de la clase 21) y su guía de estudio. */
+export const nuestraExposicionLinks = [
+  { to: '/exposicion/microservicios', label: 'Presentación', meta: 'Microservicios · Clase 21 pendiente' },
   { to: '/exposicion/guia', label: 'Guía de la exposición', meta: 'Entender para exponer' },
 ];
 

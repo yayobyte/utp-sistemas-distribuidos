@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Clock, GraduationCap, Map as MapIcon, Presentation, Server, X } from 'lucide-react';
+import { GraduationCap, Map as MapIcon, Presentation, Server, X } from 'lucide-react';
 import {
   getTallerPath,
   isTallerAvailable,
@@ -8,7 +8,7 @@ import {
   talleresRegistry,
 } from '../../../data/talleres.registry';
 import { courseInfo } from '../../../data/curso.data';
-import { guias } from '../../guia/GuiaParts';
+import { guias, nuestraExposicionLinks } from '../../guia/GuiaParts';
 import type { SidebarProps } from './Sidebar.d';
 import './Sidebar.styles.css';
 
@@ -65,10 +65,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ id, isOpen, onClose }) => {
 
         <div className="sidebar-group">
           <h2 className="sidebar-group-title">Nuestra exposición</h2>
-          <NavLink to="/nuestra-exposicion" className={navClass}>
-            <Clock size={15} />
-            <span>Clase 21 · Pendiente</span>
-          </NavLink>
+          {nuestraExposicionLinks.map((g) => (
+            <NavLink key={g.to} to={g.to} className={navClass}>
+              <Presentation size={15} />
+              <span className="sidebar-taller-text">
+                <span className="sidebar-taller-title">{g.label}</span>
+                <span className="sidebar-taller-meta">{g.meta}</span>
+              </span>
+            </NavLink>
+          ))}
         </div>
 
         <div className="sidebar-group">
