@@ -1,0 +1,555 @@
+Hora de inicio de la reunión: 2026-11-19 18:29 GMT-5
+Asistentes
+Student2, Student4, Teacher, Student5, Student6, Student9, Student10, Student12, Student13, Student14, Student15, Student16, Student17, Student18, Student19, Student20, Student21, Student22, Student24, Student25, Student26, Student27
+Transcripción
+Teacher: Listo, jóvenes.
+Teacher: Todo suyo.
+Student25: Bueno, buenas noches con todos nuevamente.
+Student25: Eh, en este momento vamos a hablarles acerca de la del tema de contenedores y cubernetes, un tema muy importante para lo que sería eh sistemas distribuidos.
+Student25: en si pues actualmente eh manejamos diferentes aplicaciones o manejamos diferentes sistemas que están distribuidos en diferentes servidores, computadores, eh pues lo cual eh presenta una complejidad en en el sentido de
+Student25: que eh los sistemas o los computadores no tienen un software único, son diferentes software, una una diferente arquitect lectura.
+Student25: Y esto pues lo que ocasiona es que eh al desarrollar una aplicación en un computador y transportarla a otro pues genere inconvenientes de funcionalidad.
+Student25: E para ello pues se desarrollaron los contenedores, lo cual nos ayuda a hacer un empaque de las de la aplicación y eh pues allí colocar todas las dependencias,
+Student25: configurarlo de tal manera en donde se guarden como tal las librerías que se estaría utilizando, eh el software para el que se desarrolló, eh diferentes características que ayudan a que la aplicación funcione de una manera óptima y correcta.
+Student25: Eh, los cubernetes vienen siendo eh como la parte administrativa de muchos contenedores.
+Student25: Sabemos que nosotros actualmente no manejamos una sola aplicación, manejamos muchas aplicaciones.
+Student25: Diferentes eh servidores manejan diferentes aplicaciones.
+Student25: Por ejemplo, puede ser una aplicación referente al comercio, puede ser una aplicación de ventas, tiene que manejar el sistema de pagos, el sistema de del carrito de compras, que el pago se realice correctamente.
+Student25: Pues en sí son diferentes cosas que se van realizando en diferentes eh servidores o computadores.
+Student25: Entonces, así la aplicación como tal se vea una sola, pues sabemos que por detrás hay diferentes entornos que se están desarrollando en diferentes servidores.
+Student25: M entonces los cubernetes nos ayudan a esto, a hm administrar esos contenedores y a hacer que eh sea mucho más fácil darles el manejo a cada una de las aplicaciones.
+Student25: Esta este tema como tal tiene tres desafíos más importantes, lo cual es dependencias incompatibles, hardware subutilizado despliegues excesivamente lentos.
+Student25: Eh, dependencias incompatibles hace referencia a hm estaría haciendo referencia a librerías que no corresponden directamente a lo a cómo fue eh diseñada la aplicación o o de pronto
+Student25: eh versiones anteriores de lenguajes de programación o versiones de software diferentes que hacen que la aplicación funcione parcialmente o funcione eh de forma incorrecta o pues ya directamente no funcione.
+Student25: Entonces eh pues ahí eh entran los contenedores a ayudarnos a solucionar esto, dado que pues eh la aplicación ya quedaría como en un solo empaque, en una sola en una sola cajita, por decirlo de alguna manera.
+Student25: Esto también nos ayuda a resolver el segundo problema que es del hardware sub utilizado e debido a que pues podemos tener un servidor muy potente, el cual pues no se esté aprovechando de una mejor manera.
+Student25: Puede ser que solamente se esté eh utilizando con una sola aplicación y pues eh se estaría desaprovechando la capacidad del hardware como tal.
+Student25: o al contrario, puede ser un computador o un servidor no tan potente al cual se le estén eh exigiendo demasiado con muchas aplicaciones y eso pues genera que eh hm el software no responda correctamente.
+Student25: en cuanto a despliegues masivos o excesivamente lentos, pues en este caso e al tener como tal la aplicación en una sola caja, en una sola, en un solo cubernet, perdón, en un solo contenedor,
+Student25: lo que hace es que nos ayuda a eh hacer una instalación mucho más fácil.
+Student25: No nos tocaría estar instalando librería por librería o estar instalando tal versión de tal del tal lenguaje de programación o a que la máquina tenga que tener sí o sí eh ese software instalado en sí.
+00:05:00
+Student25: Eh, pues esto es una ventaja s super enorme.
+Student25: Conociendo esto, eh, pues vamos a comparar dos hm dos tipos de eh soluciones que nos ayudarían a combatir como tal la problemática anterior.
+Student25: Entonces, máquinas virtuales, pues en si sería la parte o sería como crear un entorno virtual que simula una máquina y pues por lo tanto va a tener todas las componentes de una sola computadora,
+Student25: lo que sería eh su propio sistema operativo, eh su propia RAM, su propia eh memoria interna.
+Student25: Entonces, pues esto genera eh que tenga un consumo de recursos masivos, o sea, estaríamos gastando demasiado para eh de pronto eh tener aislada una aplicación.
+Student25: Eh, lo que sería la máquina virtual, sí nos ayuda eh mucho con eso, tener muy aislado todo eh la lo de la aplicación.
+Student25: Sí, sería bueno en ese sentido, pero pues en comparado con un contenedor eh sería eh pues mucho menos efectivo.
+Student25: Tendría arranque eh se tardaría demasiado a comparación de un contenedor debido a que un contenedor pues arranca eh podemos decirlo de una manera a un click.
+Student25: Y en cambio las máquinas virtuales tendríamos que estar haciendo diferentes procesos, diferentes cosas, los cuales pues nos generan o nos consumen mucho más tiempo.
+Student25: Hm.
+Student25: Los contenedores en sí pues eh funcionan a partir de eh un solo núcleo, un solo anfitrión que sería en el kernel.
+Student25: es supremamente ligero, no no hace no se necesita como tal eh una partición solamente para tener un sistema operativo completo, sino simplemente compartiendo el el kernel del computador se
+Student25: estaría eh aislando como tal la aplicación sin necesidad de consumir masivamente los los recursos de mi computador y pues arranca, como se les dijo anteriormente,
+Student25: básicamente con un clic estaría ya dando arranque al contenedor.
+Student25: En cuanto a la anatomía de un contenedor, pues aquí en la imagen podemos ver eh básicamente hay dos contenedores o dos aplicaciones, las cuales están la app A y la AB B. tenemos eh el motor del contenedor que sería Docker o
+Student25: Podman.
+Student25: Eh, el sistema operativo, como les dije, sigue siendo el mismo y el hardware subyacent, que pues es el computador en sí.
+Student25: En este caso entran diferentes conceptos que son importantes eh tenerlos en cuenta o conocer qué es lo que son para eh saber y tener más presente que es un contenador.
+Student25: Tenemos en sí el aislamiento lógico.
+Student25: lo que es el aislamiento lógico es básicamente como asignarle recursos de memoria o recursos de eh espacio a una aplicación como tal.
+Student25: Eh, para esto nos ayudan Names, Space y C groups, los cuales controlan como tal estos recursos.
+Student25: Name space lo que hace es eh asignar como cierto espacio en la memoria y eh si groups lo que hace es eh delimitar cuánta memoria va a gastar.
+Student25: H, eso es básicamente lo que tiene que ver con names, space y se groups.
+Student25: En cuanto a la inmutabilidad e en sí, en Docker se manejan diferentes imágenes, los cuales son conocidos como las aplicaciones en sí.
+Student25: E hm, estas están construidas eh o están desarrolladas en un solo computador.
+Student25: La idea es que pues estas no varíen.
+Student25: no tengamos que al momento de moverlo a otro computador o al moverlo a otro servidor, tengamos que eh tengamos que eh modificar la imagen inicial,
+Student25: sino eh simplemente que sea instalarla y ya básicamente seguirla utilizando.
+00:10:00
+Student25: Si queremos modificarla, lo que tenem lo que tendríamos que hacer en este caso sería una segunda versión de la aplicación o desarrollar como tal eh alg otra cosa diferente sin la necesidad de cambiarlo.
+Student25: Y pues esto nos ayuda también a lo que sería la portabilidad, porque pues así es mucho más fácil eh aplicar la aplicación en diferentes sistemas, en diferentes servidores y así pues nos ayuda a mejorar como tal la producción.
+Student25: Ya mi compañero se encargaría de explicar lo que sería Docker.
+Student18: Eh, listo.
+Student18: Buenas noches.
+Student18: Eh, bueno, eh, continuando con el tema de contenedores, eh la tecnología más conocida y estándar y utilizada en el tema de de contenedores y que creo
+Student18: que la mayoría pues conocemos es Docker.
+Student25: la cámara.
+Student18: Docker, Docker lo que hace, bueno, Docker inicia como ni siquiera en sus inicios la empresa tenía otro nombre y los contenedores no es algo que que sea algo como una una cosa nueva de ahorita.
+Student18: Realmente los contenedores antes de Docker ya existían y pues eran privativos, existían los Linux Containers y Solaris también tenía un tipo de implementación propia, pero esos contenedores eran orientados a virtualizar sistemas
+Student18: completos, sistemas operativos.
+Student18: Docker se apoyó sobre la lógica de, por ejemplo, de los Linux Containers.
+Student18: Ellos utilizaron esa tecnología, pero la orientaron a dijeron, "Vamos a contar con cont me enredo con esa palabra, bueno, a volver en contenedores o a construir aplicaciones a base de
+Student18: contenedores.
+Student18: ¿Cuál fue el éxito de esto?" Y por eso decimos que democratizó la conerización
+Student18: masiva mundial.
+Student18: antes y no sé si pues acaben a ver varias personas que lleven buen tiempito desarrollando.
+Student18: Antes pasaba mucho ese problema de es que en mi es que en mi equipo sí corre, es que en mi local sí funciona la aplicación, pero cuando la se la compartíamos a otro compañero o pasábamos a producción explotaba y ya no funcionaba.
+Student18: Los contenedores entraron a solucionar esto porque ellos de por sí, o sea, aparte de que traen todo el código fuente de la aplicación, también traen todas las dependencias que necesita para funcionar y todo es configurable.
+Student18: Aparte de de eso, uno por medio de varias varios digamos tipos de archivos, eh uno puede configurar cómo quiere que su aplicación se construya, eh cómo quiere que se comunique en el servidor,
+Student18: eh por ejemplo con el Docker File.
+Student18: El Docker File es un archivo sin extensión que uno crea en su proyecto para decirle a al motor de Docker cómo quiere que se construya, qué sistema operativo va se va a utilizar, qué carpetas del código quiere utilizar.
+Student18: Eh, él trae diferentes comandos para construir la aplicación y eso es lo que genera la imagen.
+Student18: Cuando uno corre el doctor file, el uno lo que hace es generar una imagen.
+Student18: La imagen, como lo decía mi compañero, es inmutable.
+Student18: Y uno puede utilizar esa imagen para crear diferentes contenedores.
+Student18: Incluso uno podría crear un contenedor para pruebas, perdón, para desarrollo, otro para pruebas y otro para producción.
+Student18: y se sirven de la misma imagen, pero uno los puede configurar para que tengan, por ejemplo, que escuchen en diferentes puertos, eh, que tengan unas variables de entorno diferentes para que esa aplicación funcione de forma
+Student18: diferente y pues obviamente agiliza mucho el desarrollo.
+Student18: Docker fue desarrollado en parte pensando mucho en los desarrolladores, incluso su línea de comandos es parecidita a la de Git.
+00:15:00
+Student18: Es está el Docker Pool, está Docker Push, él trae pues varios comandos para para trabajar pues con él.
+Student18: Entonces, esto fue lo que hizo que Docker se volviera el estándar de facto para trabajar pues con contenedores de de aplicación.
+Student18: Entonces, ahora vamos con la otra diapositiva.
+Student18: Entonces, yendo más allá de Docker, pues con el uso masivo del mismo, esa tecnología pues se volvió supremamente masiva para el desarrollo y pues a razón de lo mismo,
+Student18: pues surgieron algunos problemas o inconvenientes a la hora de trabajar con él.
+Student18: Eh, hay un digamos eh una alternativa gratuita y de código abierto que salió eh para gestionar contenedores que se llama Potman.
+Student18: Eh, y de hecho hay otra por ahí que usan mucho en Macstack o es stack, no sé cómo cómo es la pronunciación.
+Student18: y resulta que es que Docker eh en ese entonces era algo como pequeño, me refiero a a cómo estaba construida su arquitectura y como se masificó tanto, se fundó un la osis,
+Student18: la Open Container Initiative, que recogió a varios fabricantes de este software de contenedores, incluido Docker, eh, Y todas estas empresas por medio de la fundación Linux
+Student18: acordaron en esta Open Container Initiative estandarizar el uso de los contenedores de aplicaciones.
+Student18: Entonces eh ahí se analizaron los problemas que traía Docker por defecto y uno de ellos era el tema de el demonio central.
+Student18: Docker por defecto, eh, en el Docker Engine, en su motor interno, utilizaba un demon, un demonio del sistema o un proceso en segundo plano que se encargaba de
+Student18: gestionar todos los contenedores que uno iba creando en el sistema operativo.
+Student18: Pero ese demonio, pues desde el punto de vista de los sistemas distribuidos se convierte en un punto único de fallo porque pues si ese ese demonio pues por alguna razón falla o o por accidente lo lo matan, le hacen kill,
+Student18: pues a ese proceso, todos los contenedores de ahí para abajo, pues van a parar, entonces todo nuestro sistema se caería.
+Student18: Entonces, las soluciones como Potman entraron a solucionar ese problema con creando, o sea, eliminando ese intermediario único,
+Student18: creando un proceso hijo directamente desde el comando que lo ejecutan.
+Student18: Entonces, ya cuando creamos un contenedor con esta tecnología, el contenedor internamente si por alguna razón llega a fallar, me tumba solamente ese contenedor y el resto sigue funcionando.
+Student18: Ya no está el el central, proceso central que lo administra.
+Student18: Y otra cosa que solucionó fue el eh eh lo que llaman rootless.
+Student18: Potman por defecto es rootless porque por seguridad eh Docker, los contenedores Docker se creaban con el usuario root, el usuario raíz y pues ese es el usuario que tiene todos los privilegios y permisos para
+Student18: ejecutar lo que uno quiera y por seguridad en Potman eso se eliminó.
+Student18: Entonces, por defecto, él le crea un usuario al contenedor que tenga los permisos justos y necesarios para ejecutarse.
+Student18: Luego de esto, pues aparece Container, que es un motor, es el motor interno que reemplaza al motor que traía Docker por defecto.
+Student18: Docker lo que hizo fue entregar como la arquitectura y cómo funcionaba a la OSI.
+Student18: se lo entregaron a la Osi y crearon este nuevo motor que es un el estándar en pues actualmente como es de 2015 eh en el que funcionan la mayoría de gestores pues de contenedores.
+00:20:00
+Student18: Entonces él puede trabajar con Docker, puede trabajar con Potman, con Obstac, con las tecnologías de contenedores pues de ahora.
+Student18: Y CO es un motor también de de contenedores, pero él es exclusivo para cubernetes o Open Shift.
+Student18: también puede trabajar con Open Ship, pero pues de esto eh se va a hablar más adelante, que lo único que hay que dejar en claro es que estos estos motores lo que hacen es optimizar el uso del hardware en en producción porque cuando suben a
+Student18: producción se eliminan todas estas funcionalidades que uno usa desarrollo y algunos procesos pues internos en segundo plano para que el uso del del recurso en producción sea lo más óptimo posible.
+Student18: Entonces son superligeros.
+Student18: Listo, vamos con la otra diapositiva.
+Student18: Entonces, los casos de uso de los contenedores, pues los famosos microservicios, eh porque pues digamos que hay aplicaciones que llegan a crecer tanto que se hace pues obviamente es
+Student18: imposible que en una sola máquina y con todo ahí junto eh uno pueda gestionar de forma organizada todo lo que maneja la aplicación.
+Student18: Entonces, los microservicios entran a entran de la mano de los contenedores a separar en pequeños trozos funcionalidades como más críticas para darles más recursos de cómput.
+Student18: Entonces, por ejemplo, un e-commerce que que utiliza, bueno, que tiene su funcionalidad de pagos, esa funcionalidad es bastante crítica para el negocio porque pues es por donde entra el billete.
+Student18: Entonces, con los contenedores yo puedo aislar de de mi de mi aplicación esa funcionalidad de pagos en un contenedor y mandarla a un servidor con más recursos para que pueda atender más solicitudes.
+Student18: A groso modo es como funciona.
+Student18: y las que son menos críticas, darles un poco menos de, o sea, desplegar el contenedor en un en un servidor o servidor virtualizado también que tenga menos recursos para suplir esa esa funcionalidad.
+Student18: Básicamente ahí entran los contenedores a a jugar eso porque pues desplegar eso y y administrar ese montón de dependencias a mano, eso se vuelve un dolor de cabeza.
+Student18: también ayudan en la integración continua y despliegue continuo porque como les decía, trae sus propias dependencias y eso hace que los test, por lo menos en tema de dependencias, no haya ningún conflicto,
+Student18: porque antes eso era un dolor de cabeza y la modernización legacy lo mismo.
+Student18: Antes uno, no sé si alguien le habrá tocado que antes uno le tocaba ir al servidor, conectarse, eh, y ir a mirar qué versión de tal librería necesitaba y vaya donde no fuera la versión que necesite.
+Student18: botaba un montón de errores.
+Student18: Uno tenía que estar mirando que que la que tengo en local sí sea la misma que haya en producción.
+Student18: tiene uno que instalar en directamente en el sistema operativo todas esas librerías, dependencias, todas esas cosas y uno no percibía un control total de eso.
+Student18: Con los contenedores, uno ya tiene el control porque uno desde el archivo que les comentaba uno puede controlar eso.
+Student18: Todo está versionado.
+Student18: Uno puede decir qué versión de esta librería voy a usar, con cuál va a funcionar.
+Student18: Entonces eso agiliza demasiado que las antiguas aplicaciones que funcionaban de la otra manera migren más fácil a la nube con contenedores.
+Student18: Y en el tema de inferencia de inteligencia artificial y machine learning es una aplicación de lo que les comentaba.
+00:25:00
+Student18: En este caso, pues por ejemplo, pongamos Python.
+Student18: Entonces, en mi archivo de de el Docker Composto indica qué imagen va
+Student18: a utilizar el contenedor, eh uno puede indicar qué dependencias científicas quiere utilizar, que pues usted que Python tiene un montón de librerías para esto y y ahí uno se asegura que use la versión de Python correcta.
+Student18: Eh, por ejemplo, el Numpai o Pandas, todas esas librerías de de análisis científico, uno las puede controlar de esa forma.
+Student18: Entonces vamos con la otra diapositiva.
+Student18: Entonces, a raíz del uso masivo de Docker o de los contenedores, más bien, que pues hoy en día ya se utilizan los otros tipos, bueno, las otras marcas, por decirlo de alguna manera, hoy en día las aplicaciones van creciendo,
+Student18: los contenedores van creciendo.
+Student18: Entonces, imagínense el caso de que ya en producción nuestro sistema ha crecido tanto que ya hay más de 1000 contenedores simultáneos en producción.
+Student18: gestionar a mano esa vaina es muy complicado porque uno tiene que estar verificando el estado de esos contenedores, que si estén sirviendo los puertos que son, que aparte de todo monitorear el rendimiento.
+Student18: Entonces eso se hace una vaina completamente imposible cuando ya es un número tan exagerado de contenedores que hay que gestionar.
+Student18: En este caso ya entra a jugar la solución que pues ya les va a explicar el siguiente compañero que es la orquestación inteligente.
+Student21: Eh, bueno, yo les voy a hablar entonces de qué es cubernetes y es que aunque los contenedores facilitan el despliegue de aplicaciones, también generan un nuevo problema cuando comenzamos a trabajar con sistemas más grandes.
+Student21: Tipo, una aplicación sencilla podría ejecutarse en un único contenedor, pero por ejemplo una aplicación empresarial o una plataforma de comercio electrónico podría estar pues compuesta por decenas o incluso cientos de contenedores.
+Student21: Algunos podrían encargarse de la interfaz web, otros procesar pagos, otros de administrar usuarios, eh bueno, etcétera.
+Student21: Eh, entonces imaginemos que todos estos contenedores se encuentran distribuidos en diferentes servidores.
+Student21: Tendríamos que preocuparnos, por ejemplo, de eh por saber en qué servidor se ejecuta cada uno, qué sucede cuando alguno falla, cómo distribuir las solicitudes de los usuarios, cómo agregar más instancias cuando aumenta la demanda y pues también como actualizar las aplicaciones sin interrumpir completamente su
+Student21: funcionamiento.
+Student21: Evidentemente administrar todo esto manualmente sería muy complejo y y pues justamente consumiría mucho tiempo.
+Student21: Es precisamente aquí donde aparece Cubernetes, que es una plataforma de código abierto diseñada para automatizar la implementación, el escalado.
+Student21: Ah.
+Student21: Eh.
+Student21: U. Probe cámara.
+Student21: No tengo eh bueno, como iba explicando, es justamente para automatizar esto que aparece Cubernetes,
+Student21: básicamente es como una plataforma de código abierto para automatizar esto, eh para automatizar el escalado, eh la administración de aplicaciones que se ejecutan en contenedores, eh digamos, o sea, no se encarga solamente de iniciar contenedores,
+Student21: sino también de supervisar su funcionamiento y administrar recursos necesarios para que las aplicaciones pues puedan ejecutarse de manera confiable.
+Student21: Por ejemplo, si tenemos una aplicación inicialmente eh que recibe por ahí, no sé, o sea, 100 usuarios, podríamos ejecutarla utilizando una determinada cantidad de contenedores, pero si posteriormente recibe 1000 usuarios,
+Student21: muy posiblemente necesitemos aumentar la cantidad de instancias para atender todas esas solicitudes.
+Student21: Cernetes justamente permite gestionar ese escalado distribuyendo las aplicaciones.
+Student21: entre los recursos disponibles en el clúster también eh digamos puede ayudar a recuperarse determinados fallos.
+00:30:00
+Student21: Si un contenedor deja de funcionar correctamente, pues cubernetes puede detectar esa situación y actuar para recuperar el servicio dependiendo pues de la configuración que le haya que le hayamos puesto.
+Student21: En base pues a todo esto eh podemos decir que Kernetes funciona como una especie de administrador central para pues para todas estas eh aplicaciones.
+Student21: Nosotros definimos cómo queremos que funcione nuestro sistema.
+Student21: y Cubernetes se encarga de administrar gran parte de de pues de las aperaciones necesarias para mantenerlo funcionando.
+Student21: Esto, digamos, resulta especialmente importante en los sistemas de estudidos porque tenemos eh pues múltiples componentes ejecutándose en diferentes máquinas.
+Student21: En resumen, o sea, básicamente Cubernetes nos permite como pasar de administrar contenedores individualmente a administrar pues las aplicaciones y cargas de trabajo de una manera mucho más organizada.
+Student21: automatizada y pues escalable.
+Student21: Eh, siguiente diapositiva.
+Student21: Bueno, eh como podemos ver justamente la diapositiva, la arquitectura está organizada principalmente en dos grandes partes.
+Student21: El plano de control o pues también conocido en inglés como control plane y los nodos de trabajo conocidos como workers.
+Student21: Eh, bueno, y es que recordemos que un cluster es básicamente un conjunto de máquinas que trabajan conjuntamente como un sistema.
+Student21: Entonces, pues en cubernetes estas máquinas pueden ser servidores físicos o máquinas virtuales y se utilizan para ejecutar las aplicaciones contrenderizadas y administrar los recursos que necesitan.
+Student21: Entonces, en lugar de depender de un único servidor para ejecutar absolutamente todas las aplicaciones, pues podemos distribuir las cargas de trabajo en diferentes máquinas.
+Student21: Esto pues permite aprovechar mucho mejor los los recursos disponibles, aumentar la capacidad del sistema y pues mejorar su tolerancia pues a a ciertos fallos.
+Student21: Eh, bueno, como mencioné anteriormente, pues también tenemos eh eh digamos el el eh este plano de de control o digamos máster, podemos entenderlo como digamos como el cerebro del clúster.
+Student21: Su responsabilidad principal es administrar el estado general del sistema, tomar decisiones sobre cómo se instruyen las cargas de trabajo y coordinar las diferentes eh los diferentes componentes de de cubernetes.
+Student21: Ejemplo, imaginemos que tenemos un clúster compuesto por cinco servidores y queremos ejecutar 10 instancias de una aplicación.
+Student21: El plano de control es el que debe el que debe pues decir cómo distribuir esas instancias entre los servidores disponibles.
+Student21: Teniendo en cuenta los recursos que cada una necesita y los recursos que tiene cada máquina.
+Student21: Eh, otra cosa de la que se encarga es de supervisar el estado del clúster y de reaccionar cuando la situación real deja de coincidir con la configuración que hemos establecido.
+Student21: Dentro del plano de control existen eh varios componentes que trabajan conjuntamente.
+Student21: Uno de ellos es el APIver, que es particularmente importante y que también aparece pues mencionado en esta diapositiva.
+Student21: Digamos, la PC Server funciona como la interfaz principal de comunicación entre pues con los cubernetes.
+Student21: Cuando un administrador deja eh bueno, digamos utiliza una herramienta para solicitar que se despliegue una aplicación, esa solicitud se comunica con el API Server.
+Student21: como digamos una manera similar cuando utilizamos herramientas de administración o cuando otros componentes necesitan consultar o modificar información del clúster, digamos, interactúan a través de la API de cubernetes.
+Student21: Por eso justamente podemos como considerarlo como el punto central de comunicación con el sistema.
+Student21: Por ejemplo, digamos, si queremos crear una aplicación y especificar qué necesitamos eh digamos eh tres instancias de ella, podemos enviar esa configuración a cubernetes.
+Student21: El API Server recibe esa solicitud, valida la información y permite que los demás componentes del plano de control actúen en función de ella.
+Student21: Sin embargo, digamos, el API Server no realiza por sí mismo pues todas las tareas.
+Student21: Existen otros componentes especializados, por ejemplo, eh el la agenda que es será como la encargada de decir qué nodo se ejecutará eh en digamos en qué nodo se ejecutará un
+00:35:00
+Student21: pot.
+Student21: Para tomar esa decisión considera factores como los recursos disponibles y las restricciones establecidas.
+Student21: Por otro lado, los contenedores se encargan de supervisar determinados recursos y actuar para que el sistema se mantenga conforme al estado deseado.
+Student21: Podemos imaginar, digamos, que el plano de control recibe una solicitud para ejecutar cinco instancias de una aplicación.
+Student21: Si solamente encuentra cuatro funcionando, los mecanismos de control detectan esa diferencia y trabajan para crear la instancia faltante.
+Student21: Ahora digamos laamos yendo por la parte de la arquitectura, los no trabajo workers Eh, mi Mientras que el plano se encarga de tomar decisiones y de administrar el clúster,
+Student21: los nodos de trabajo son las máquinas donde se ejecutan realmente las aplicaciones.
+Student21: Podemos compararlos, por ejemplo, con el músculo operativo del sistema.
+Student21: Estos reciben cargas de trabajo asignadas y proporcionan los recursos computacionales necesarios para ejecutar los contenedores.
+Student21: Cada nodo dispone de componentes que permiten comunicarse con cubernetes y administrar los contenedores que se ejecutan en él.
+Student21: Nuestros componentes es el cubelet, que es como el que se encarga de garantizar que los pods asignados a ese nodo estén funcionando de acuerdo con las instrucciones recibidas.
+Student21: También necesitamos un entorno de ejecución de contenedores responsable de ejecutar los contenedores propiamente dichos.
+Student21: Por ejemplo, si el plano de control decide que una aplicación debe ejecutarse con un nodo determinado, pues los componentes de ese nodo se encargan de preparar el entorno y proponer eh digamos poner en funcionamiento los contenedores correspondientes.
+Student21: Es importante destacar que los nodos de trabajo no necesariamente son pues tienen que ser iguales, como pues ya hemos visto en en pues en esta clase, eh sino que algunos podrían disponer de pues de más memoria RAM,
+Student21: otras de más capacidad de procesamiento o incluso pues de recursos especializados dependiendo pues de las de las necesidades que tenga el sistema.
+Student21: QNT, pues puede utilizar estas características para destruir las cargas de trabajo de acuerdo con las necesidades de las aplicaciones y la y la disponibilidad de recursos.
+Student21: Ahora bien, relacionemos todos estos componentes mediante un ejemplo.
+Student21: Supongamos que administramos una tienda virtual y queremos desplegar una aplicación que permita a los usuarios consultar productos.
+Student21: Lo primero es que el administrador es el que define cómo debe ejecutarse la aplicación y envía esa configuración a la API Server.
+Student21: El plano de control registra esa configuración y determina qué acciones deben realizarse para alcanzar el estado solicitado.
+Student21: Luego, eh pues la agenda selecciona los nodos donde se ejecutarán las instancias de la aplicación y los nodos de trabajo reciben las instrucciones correspondientes y ejecutan los contenedores.
+Student21: Finalmente, la aplicación queda disponible para recibir pues la solicitud de los usuarios.
+Student21: Si luego necesitamos más instancias.
+Student25: Oy, compa, no se le está escuchando.
+00:40:00
+Student21: Eh, ahí ya se
+Student22: Sí.
+Student21: escucha, ¿eh?
+Student21: No sé, pongan una manita o algo.
+Student25: Sí, compa.
+Student21: Okay,
+Student25: también lo escucha.
+Student21: gracias por la interrupción.
+Student21: Es que se me descargaron los audífonos.
+Student21: Eh, no sé hasta dónde escucharon.
+Student21: Eh, bueno, resumiendo, eh, básicamente eh el el plano de control es el que me coordina el cluster, mientras que los nodos de trabajo son los que ejecutan las aplicaciones.
+Student21: sé muy bien hasta dónde me me escucharon, pero pues sería como el resumen, digamos, eh siguiente diapositiva.
+Student21: Eh, bueno, en esta en esta diapositiva justamente podemos ver tres de las abstracciones fundamentales que utiliza Cubernetes para administrar las aplicaciones, que eh son los pods, los deployments y los services.
+Student21: Aunque cada uno cumple una función diferente, en realidad trabajan conjuntamente para permitir que las aplicaciones se desplieguen, eh se mantengan funcionando y puedan recibir pues las solicitudes de los usuarios.
+Student21: Empezando por los pods, pues es la unidad más pequeña de cubernetes, puede desplegar y administrar directamente dentro de su modelo de ejecución.
+Student21: Yeah.
+Student21: Un pot, pues puede contener uno o varios contenedores, aunque lo más habitual es que contenga un único contenedor principal.
+Student21: Cuando varios contenedores se encuentran dentro de un mismo pot, significa que están estrechamente relacionados y pues necesitan compartir determinados recursos como almacenamiento o red y ejecutarse pues conjuntamente.
+Student21: Un ejemplo de esto pues podría eh digamos tenemos un contenedor que ejecuta una aplicación web y otro contenedor que se encarga de una tarea pues digamos secundaria o auxiliar como recupar eh información
+Student21: o actualizar determinados archivos utilizados por esta aplicación.
+Student21: Ambos podrían ejecutarse el mismo pod porque pues necesitan trabajar de manera coordinada.
+Student21: Sin embargo, eh pues en la mayoría de los casos cuando tenemos una aplicación sencilla, utilizamos un pot que contiene un único contenedor.
+Student21: Ahora, una característica muy importante de los pods es que pues son relativamente efímeros.
+Student21: Esto, ¿qué significa?
+Student21: Esto significa que no debemos considerarlos pues como máquinas permanentes que siempre conservan su identidad o o dirección IP.
+Student21: Un pot puede dejar de funcionar, ser eliminado, eh reemplazado o trasladado pues a otro nodo.
+Student21: Cuando Cubernetes crea un nuevo pod para reemplazar un anterior, ese nuevo pod no necesariamente conserva la entidad de pues de de red del anterior.
+Student21: Eso digamos puede ser un problema si otras partes de nuestra aplicación necesitan comunicarse con él.
+Student21: Por ejemplo, imaginemos que tenemos una aplicación que ejecuta un pod encargado de procesar pagos.
+Student21: Si ese pot falla y cubernetes crea otro, pues la nueva instancia podría tener una erección IP diferente.
+Student21: Si otros componentes dependan directamente de la dirección IP del anterior, pues podrían perder la comunicación con el servicio.
+Student21: Precisamente por eso existen pues las otras abstracciones que permiten administrar los PS y proporcionar mecanismos de acceso más estables.
+Student21: La segunda primitiva aquí pues que podemos ver en la diapositiva es el deployment.
+Student21: Deployment es un recurso de cubernetes que permite definir y administrar un conjunto de pods especificando características como la cantidad de instancias que queremos ejecutar y la versión de la aplicación que deben utilizar.
+Student21: La principal la digamos la principal ventaja de utilizar un deployment que no debemos preocuparnos por administrar manualmente cada pot.
+Student21: digamos, en en vez de crear individualmente cada instancia, podemos declarar que creemos, digamos, por ejemplo, tres instancias de de nuestra aplicación web y Cubernetes, pues ya se encarga de intentar mantener esa cantidad de instancias funcionando.
+Student21: Si uno de los pots falla, el deployment mediante pues los mecanismos de control asociados detectará que existe una ah pues una diferencia entre la cantidad de instancias deseadas y la cantidad de instancias disponibles y trabajará pues para crear ese reemplazo del pod.
+00:45:00
+Student21: Eso justamente eh pues facilita el escalado.
+Student21: Si nuestra aplicación comienza a recibir más solicitudes y necesitamos aumentar la capacidad, podemos modificar la cantidad de instancias deseadas.
+Student21: Por ejemplo, podemos pasar de tres pots a seis pots, por ejemplo, y ya Cubernetes se encargará de crear la instancia, pues las instancias adicionales y distribuirlas entre los nuevos disponibles, siempre pues que existan los recursos para esto.
+Student21: E bueno, finalmente, pues yendo con los services, como mencionamos anteriormente, los pods pueden ser reemplazados y sus direcciones IP pues pueden cambiar.
+Student21: Eso significa que necesitamos una manera de acceder a nuestras aplicaciones sin depender directamente de pues de de de la dirección IP de un pod específico.
+Student21: Un service permite proporcionar un punto de acceso estable a un conjunto de pods.
+Student21: Además, pues eh este puede distribuir las solicitudes entre las diferentes instancias que se encuentran disponibles.
+Student21: Para comprenderlo un poquito mejor, imaginemos nuevamente nuestra tienda virtual.
+Student21: Supongamos que tenemos tres pods ejecutando la aplicación web y los tres contienen la misma aplicación y están administrados por un deployment.
+Student21: Si un usuario intenta acceder a la tienda, no necesitamos que se comunique directamente con uno de esos tres ports.
+Student21: En vez de eso, podemos utilizar un service que permita acceder a esas instancias de manera estable.
+Student21: Cuando llega una solicitud al service, puede dirigirla hacia uno de los pods disponibles.
+Student21: Si uno de los pods pronto, pues deja de estar disponible reemplazado, el service puede continuar proporcionando acceso a las instancias que pues que están funcionando correctamente sin que los usuarios tengan que conocer los cambios internos.
+Student21: Eso también permite como distribuir las solicitudes entre varias instancias, evitando que pues que toda la carga recaiga sobre un único pot.
+Student21: Por ejemplo, si 100 usuarios eh consultan simultáneamente nuestra tienda virtual, las solicitudes pueden distribuirse entre las diferentes instancias de la aplicación, pues ayudarán ayudando como pues como mejorar la capacidad de respuesta y a utilizar pues los recursos disponibles de manera más eficiente.
+Student21: Ahora pues relacionando los tres conceptos, pues el deployment es el que define cómo queremos que se ejecute la pues la aplicación y cuántas instancias necesitamos.
+Student21: E luego pues Cubernetes crea y administra los pods que ejecutan los contenedores de esa aplicación.
+Student21: Y ya por último, eh pues el service es el que proporciona el mecanismo estable, pues para que para comunicarse con esos pues con esos pods y distribuir el tráfico entre las instancias disponibles.
+Student21: Podemos presumirlo de de digamos los pods son los que ejecutan la aplicación, los deployments son los que administran su ciclo de vida y los services eh permiten acceder a ella.
+Student21: Eh, siguiente diapositiva.
+Student21: Ya pues en esta diapositiva vamos a analizar justamente una de las diferencias más importantes entre cubernetes y las formas tradicionales de administrar aplicaciones y sistemas informáticos, que pues es el cambio de una gestión imperativa a una gestión declarativa.
+Student21: Básicamente pues eh la gestión imperativa es aquella en la que indicamos explícitamente las las acciones que pues que deben ejecutarse para conseguir un determinado resultado.
+Student21: Es nosotros definimos una secuencia de instrucciones, ¿cierto?
+Student21: Y el sistema las ejecuta, pues en en el orden establecido.
+Student21: Por ejemplo, imaginemos que queremos desplegar una aplicación en un servidor tradicional.
+Student21: Podríamos comenzar instalando las dependencias necesarias, después configurar el entorno, descargar los archivos de la aplicación, iniciar el servicio y finalmente pues comprobar que se encuentra pues eh corriendo,
+Student21: digamos que se encuentra funcionando con de de pues de estas acciones representa un paso específico dentro de un procedimiento, ¿cierto?
+Student21: El problema de este enfoque es que depende bastante de pues de que todas las instrucciones se ejecuten el orden esperado.
+Student21: Si alguno de los pasos falla, podríamos terminar con una configuración incompleta.
+Student21: Por ejemplo, si el proceso de instalación se interrumpe después de instalar las dependencias, pero antes de configurar el servicio, tendríamos pues justamente que identificar en qué punto ocurrió el problema y decir cómo continuar.
+Student21: Además, o sea, si necesitamos repetir este procedimiento en 10 servidores diferentes, pues tendríamos que asegurarnos de que todos recian exactamente las mismas instrucciones y que esas instrucciones se ejecutenamente.
+00:50:00
+Student21: Eso pues evidentemente se convertía en una tarea muy compleja, o sea, especialmente cuando administramos sistemas distribuidos que contienen múltiples servidores y aplicaciones, pues es muy muy complicado, o sea, se puede convertir una vaina muy complicada.
+Student21: Eh, ahora pues si vemos el enfoque declarativo que utiliza cubernetes, o sea, es el que utiliza cubernetes, eh pues en lugar de indicar paso a paso pues todas las acciones que deben ejecutarse, nosotros simplemente especificamos el estado final que queremos obtener.
+Student21: ¿Qué quiero decir con esto?
+Student21: O sea, por ejemplo, podemos declarar que queremos tener tres instancias de una aplicación ejecutándose, que todas deben utilizar determinada versión de una imagen y que deben cumplir con determinadas condiciones, pues no necesitamos indicar manualmente en qué Yeah.
+Student21: debe ejecutarse cada instancia ni escribir todas las acciones necesarias para crearla, sino que eh QRnetes pues interpreta esa configuración y utiliza sus mecanismos internos para intentar alcanzar el estado pues que hemos definido.
+Student21: Esto pues representa un cambio importante en la manera de administrar los sistemas.
+Student21: En el enfoque imperativo, nosotros concentramos las eh nosotros nos concentramos en las acciones que debemos ejecutar, mientras que en el enfoque declarativo pues nos concentramos en el resultado que queremos conseguir.
+Student21: ¿Sí?
+Student21: O sea, para comprender mejor pues este concepto podemos utilizar el ejemplo que pues puse ahorita de una pues una tienda virtual.
+Student21: Supongamos que queremos que nuestra aplicación web tenga tres pots funcionando permanentemente en un en un enfoque imperativo, pues podríamos ejecutar instrucciones para crear el primer pod, después crear el segundo y luego pues crear el tercero.
+Student21: Si uno de esos falla, posteriormente pues tendríamos que detectar el problema y ejecutar nuevamente las instrucciones necesarias para recuperarlo.
+Student21: En cambio, pues utilizando cubernetes, simplemente declaramos que queremos tener tres instancias de nuestra aplicación y cubernetes pues supervisa continuamente el estado real del sistema y lo compara con el estado deseado.
+Student21: Como se detecta que solamente existen dos pots funcionando porque uno de ellos falló, pues entonces eh identifica que existe una diferencia entre lo que debería existir y lo que realmente existe.
+Student21: Y a partir de esa diferencia, Cubernetes intenta crear una no instancia para pues para recuperar el estado deseado.
+Student21: Se este proceso específicamente se reconoce como eh reconciliación.
+Student21: Este, digamos, este proceso, la reconciliación es fundamental porque no ocurre únicamente cuando nosotros ejecutamos una instrucción, sino que los componentes de Cubnet supervisan continuamente el el estado del sistema y realizan acciones cuando detectan que existe una diferencia entre la configuración deseada y la situación
+Student21: actual.
+Student21: Digamos, esto significa que Cubnetes no necesita que nosotros estemos interviniendo constantemente para corregir cada problema, sino que eh digamos esto significa que Cubernetes pueda solucionar eh eh pues estos fallos,
+Student21: aunque pues digamos digamos esto no significa que Cubnetes solucione absolutamente cualquier fallo.
+Student21: Si si un servidor pierde completamente la conexión, si no existen los recursos suficientes o si la aplicación tiene un error interno que afecta a pues a todas las instancias, pues cubernantes eh pues no va a poder eh resolver este problema por sí
+Student21: solo.
+Student21: A pesar de esto, digamos, cuando los problemas pueden solucionarse mediante la creación, eliminación o reorganización de los recursos administrados, este mecanismo pues permite como automatizar eh pues estas tareas operativas.
+Student21: Otro beneficio muy importante del enfoque declarativo es que facilita la reproducibilidad.
+Student21: Podemos definir la configuración de nuestra aplicación en archivos posteriormente eh que pueden utilizarse para desplegar el mismo sistema en diferentes entornos.
+Student21: Por ejemplo, podríamos utilizar una configuración similar para desplegar nuestra aplicación en un entorno de desarrollo, en uno de pruebas y, finalmente, en producción, realizando únicamente los ajustes necesarios para cada entorno.
+Student21: Eh, otro beneficio vendría siendo pues el escalado.
+Student21: Digamos, inicialmente declaramos que necesitamos tres instancias y posteriormente decidimos que necesitamos 10, pues podemos modificar el estado deseado.
+Student21: Cubernetes automáticamente pues detectará este cambio y trabajará para crear las instancias adicionales.
+00:55:00
+Student21: Eh, cubernetes, pues básicamente utiliza pues la definición como referencia y supervisa continuamente el estado de los recursos para intentar mantenerlos conforme a lo que hemos solicitado.
+Student21: Justamente esa característica es de las razones por las que cubnetes resulta tan útil por administrar aplicaciones muy grandes o digamos explicamente como para sistemas distribuidosamente porque permite automatizar las tareas.
+Student21: Esto con esto pues ya dejo que el siguiente compañero siga con la exposición.
+Student20: Eh, bueno, noches para todos.
+Student20: Ya para cerrar eh nuestra exposición entramos ya a la etapa de producción, es decir, cuando ya eh este sistema eh la aplicación está en las calles eh atendiendo usuarios reales.
+Student20: Recién vimos que cubernetes eh con con cubernetes nosotros simplemente le decimos qué queremos que ocurra y y él ya se encarga de hacer toda esa administración.
+Student20: Pero pues en la vida real la cantidad de personas usando una aplicación cambia a cada hora y pues no es como que nosotros dejemos programado un horario fijo para que esta aplicación tenga sus maneje sus picos,
+Student20: sus altos y sus bajos, sino que pues necesitamos que esto se haga de manera dinámica porque necesitamos una una escabilidad, una una escalabilidad real en todo momento.
+Student20: Como ustedes ven en pantalla, Cubernetes puede crear desde cero hasta 100 copias o réplicas de nuestra aplicación de forma automática, de manera instantánea y no lo hace adivinando.
+Student20: Yeah.
+Student20: ni como les digo, ni por un horario programado o que le pongamos un ciclo ni nada, sino mirando eh únicamente el gasto de procesador y memoria RAM en ese preciso momento.
+Student20: Fíjense en la cuarta barra h porque muestra exactamente cómo respira este sistema durante el día.
+Student20: Mire, fijen las cuatro barras.
+Student20: Por ejemplo, tenemos un 10%.
+Student20: Digamos que es de madrugada y donde nosotros estamos utilizando esta aplicación, eh, las personas ya están durmiendo, entonces tenemos un 10% de de consumo eh o de tráfico de personas.
+Student20: Entonces, Qernetes lo que hace es mantener al mínimo las copias encendidas para para ahorrar recursos.
+Student20: Ya luego pasamos a un 45%.
+Student20: Digamos que ya es de mañana y y ya el movimiento es mucho mayor, pero pues los contenedores que nosotros tenemos todavía aguantan el tráfico que tenemos sin que se ponga lentos o sin que hayan caídas o que hayan bajones.
+Student20: Ya de repente eh llegamos a la hora pico y el consumo se dispara al 98%.
+Student20: En un sistema tradicional, ya aquí la página se trabaría, colapsaría, empezarían a salir eh marcaciones de errores.
+Student20: Eh, en Cubernetes, al ver que casi llegamos al límite, el sistema crea nuevas copias en segundos al instante para repartir el trabajo entre todas.
+Student20: Ya, finalmente pasa la hora pico y pues baja el tráfico a un 20%.
+Student20: Como ya no hacen falta tantas copias, pues Cubernetes empieza a pagar esas esas copias que están sobrando.
+Student20: Bueno, como saben exactamente eh pues Cubernetes el en todo momento sabe cuál es el porcentaje o cuál es el consumo, pero ¿cómo lo sabe?
+Student20: en sí cómo sabe en qué porcentaje va de tráfico o en qué momento de del curso de la trayectoria de la aplicación está.
+Student20: Entonces esto pues él trabaja con tres simples pasos.
+Student20: Por ejemplo, en cada, como les decía, en cada servidor hay un agente vigilando cuánto procesador o o cuánta memoria RAM está gastando en tiempo real.
+Student20: Segundo, pues que todos estos datos se juntan en un medior central del cluster.
+Student20: Y tercero, pues el eh horizontal pod out scaler revisa ese medidor cada 15 segundos y hace eh unas cuentas rápidas.
+Student20: Si ve que supera el límite que le pusimos, pues calcula cuántas copias hacen falta para eh atender la necesidad en ese momento y obviamente de manera instantánea.
+Student20: No. Un dato, un dato clave pues sería que ese 45 y ese 90% no se mide sobre toda la capacidad de la máquina física, sino sobre la reserva inicial llamada request, que nosotros mismos le asignamos a cada contenedor.
+01:00:00
+Student20: Si un contenedor empieza a a gastar casi toda la reserva, hernetes actúa antes de que de que se ahogue.
+Student20: Bueno, y pues suelen salir algunas dudas lógicas de de cómo funciona Cubernetes o bueno, ¿qué es lo que hace Cubernetes en sí?
+Student20: Y una de esas dudas es, vamos a hablar de dos de esas dudas lógicas y una sería que ¿qué pasa cuando bajamos del del 98% al 20%?
+Student20: Pues entonces Cubernetes eh lo que hace pues es mirar él no primero no va a pagar esos contenedores de golpe que están sobrando.
+Student20: Eh lo que él hace es mirar si el tráfico ya está balanceado.
+Student20: Es decir, espera unos 5 minutos que que todo esté balanceado, equilibrado, que todavía no hayan esos picos, que todo esté calmado, que la calma sea real y empieza ya a pagar esas réplicas de manera escalada y no de manera repentina,
+Student20: porque si no, pues se volvería loco apagando y y encendiendo esas copias.
+Student20: Eh, dependiendo de si sube el tráfico muy poco o mucho o si ya no hay nada.
+Student20: Entonces, con un eh con 5 minutos que viene por defecto, calcula ya cuando la calma es real.
+Student20: Y otra pues duda sería que qué pasa si crean tantas copias que ya no caben en nuestro servidor actual, pues ahí entra ya otro ayudante, el cluster autoscaler, que le pide automáticamente más virtuales a la nueve para que los eh nuevos usuarios tengan
+Student20: dónde estar, tengan dónde vivir.
+Student20: Y todo esto pasa en segundos.
+Student20: Eh, bueno, ya pues con esto ya tenemos un sistema que crece y se encoge solo en cuestión de segundos, pero en un proyecto grande con muchos eh servicios eh esto no es suficiente.
+Student20: También necesitamos una forma más fácil de instalar todo sin enredarnos en cientos de archivos.
+Student20: Necesitamos un panel para vigilar eh qué pasa a detalle y la seguridad que que vamos a manejar.
+Student20: Bueno, siguiente diapositiva.
+Student20: Ya vimos que te sabe apagar y encender.
+Student20: nuestra aplicación, en la aplicación que vayamos a trabajar.
+Student20: Pero en la práctica, cubernetes por sí solo apenas es un motor básico.
+Student20: Eh, cuando una empresa llega o cuando una empresa es muy grande y tiene un sistema de producción grande, necesita herramientas extra que le faciliten la vida al equipo técnico.
+Student20: Puede podríamos hacer nosotros en algún momento.
+Student20: A ese conjunto de herramientas que nacen para trabajar junto a eh cubernetes se le llaman el ecosistema Cloud Notive.
+Student20: En pantalla tenemos tres de las piezas más importantes que hoy son estándar de la industria.
+Student20: Helms, Prometeus, eh, Istio.
+Student20: Bueno, empecemos por por Helms.
+Student20: En cubernetes, para encender una aplicación necesitamos escribir archivo eh de configuración.
+Student20: Cuando el proyecto es pequeño, pues no pasa nada.
+Student20: Pero en un sistema distribuido real, eh podemos tener decenas de microservicios y mantener cientos de archivos a a la mano, pues sería una pesadilla porque tendríamos que estar mirando, eh, copiando, pegando, etcétera.
+Student20: Helms funciona exactamente como un gestor de paquetes o un instalador con con plantillas.
+Student20: En lugar de repetir los mismos archivos una y otra vez para pues pruebas, eh desarrollos y producción, creamos una plantilla que que llamamos health o que llamamos chart y aparte pues dejamos una pequeña hoja de
+Student20: valores donde solo cambiamos lo que necesitamos, lo necesario.
+Student20: Por ejemplo, no sé, algo básico como una contraseña o la cantidad de memoria.
+Student20: Además tiene una ventaja enorme en en la producción, guarda el historial de los cambios.
+Student20: Es decir, si nosotros eh estamos desarrollando una actualización y pues tenemos algunas dudas o de repente vemos la lanzamos sin mirar, sin hacer las pruebas y de repente vemos que que comienza a fallar con un solo comando,
+01:05:00
+Student20: con un simple comando eh como por ejemplo help rad comando básico, podemos devolvernos a esa versión anterior donde todo estaba funcionando y mirar dónde fue que fallamos para pues corregirlo.
+Student20: de manera inmediata.
+Student20: Ya.
+Student20: Eh, pues el segundo, en segundo lugar ya tendríamos a Prometeos o Promitios.
+Student20: Ustedes se preguntan, ¿para qué necesitamos otro medidor?
+Student20: Si en la diapositiva anterior ya teníamos uno que medía la CPU y la memoria.
+Student20: La diferencia es muy clara.
+Student20: Eh, el medior anterior solo miraba el presente y digamos los últimos 15 segundos para decir decir si creaba copias o o no tenía memoria.
+Student20: Prometeus, en cambio, pues es una o es un sistema de monitoreo centralizado y y con historial.
+Student20: Es como una cámara de seguridad y la caja negra de un avión pasa cada cierto tiempo eh por todos los contenedores recogiendo los datos, revisando el rendimiento y los guarda una base de tiempos.
+Student20: Eh, cuando la diapositiva, cuando la presentación dice alertas proactivas dimensionales, significa dos cosas dimensionales, que podemos filtrar los problemas o los podríamos ver con con la lupa.
+Student20: por ejemplo, saber exactamente qué microservicio está fallando, en qué versión y en qué servidor específico para eh ir a solucionar el problema que que tengamos en ese momento.
+Student20: y proactivas que Prometeos puede avisarnos por por correo por slack antes de de que se caiga de que se caiga el este programa,
+Student20: ya sea porque detectó que el disco está fallando o pues que ya no hay respuesta de su vida, de lo que estamos manejando.
+Student20: Y bueno, y llegamos ya eh al tercer pilar que sería ETION, que pertenece a una tecnología llamada server Match o malla de servicios.
+Student20: Imaginen que nuestra aplicación ya no son dos eh contenedores, sino 100 microservicios hablando entre sí en todo momento.
+Student20: Bueno, surgen preguntas críticas de seguridad y redes como cómo evitamos que un intruso eh entre a nuestra red y expli lo que estamos viajando de de un contenedor a otro o qué pasa si un microservicio tarda mucho en responder y
+Student20: deja colgados a las personas, deja colgados a los usuarios.
+Student20: Si obligamos a los programadores a escribir código de seguridad y control de red dentro de la aplicación, el desarrollo sería eterno.
+Student20: Lo que hace Istio es poner un pequeño asistente inteligente, un proxy pegado al lado de cada contenedor, eh, sin tener que tocar ni una línea de código de programación.
+Student20: Todos estos asistentes juntos forman una red inteligente que hace dos cosas.
+Student20: muy importantes.
+Student20: Primero, seguridad interna automatizada.
+Student20: Cifra todas las conversaciones entre un contenedor al otro.
+Student20: Cifra las las conversaciones de punta a punta, garantizando que nadie pueda interrumpir, eh qué pena que nadie pueda interceptar la información que está viajando de manera interna.
+Student20: y dos eh control fino del tráfico.
+Student20: permite hacer pruebas muy seguras en producción.
+Student20: Un ejemplo sería, nosotros tenemos una actualización y queremos hacer sus una las respectivas pruebas, podemos enviar eh esto solo al 5% de los usuarios eh que manejen dicha dicha versión,
+Student20: una versión nueva de la página para ver si está funcionando.
+Student20: la subimos y miramos si funciona y si no, pues seguimos con la actual y seguimos mejorando la aplicación.
+Student20: Bueno, eh ya si juntamos todo lo que hemos visto hasta aquí, ya tenemos contenedores que que escalan solos, una forma ordenada de instalarlos, por ejemplo, como helps y ojo para la ojos que vigilan en todo momento
+Student20: como Prometeus y un SC de red como con Isti pero ahora vamos a ver cómo funciona ya toda esta maquinaria pues en un caso real, en un caso muy prácticamente la vida real que estamos viviendo todos
+01:10:00
+Student20: nosotros como las matrículas eh de la universidad.
+Student20: Siguiente diapositiva.
+Student20: Bueno, para aterrizar ya todo lo que hemos visto, traje un ejemplo que todos eh pues todos aquí en la clase hemos visto o hemos vivido qué serían las matrículas universitarias.
+Student20: Piensen cómo funciona el portal de la universidad.
+Student20: Durante casi todo el año, pues el tráfico es muy poco, es muy pequeño.
+Student20: De vez en cuando entramos, miramos las notas, si nos acordamos, revisamos el horario o el salón que tenemos designado, pero pues ese tráfico es muy breve y tampoco lleva mucho tiempo.
+Student20: También digamos que necesitamos entrar a descargar el certificado, eh, pero como les digo, el tráfico es muy poco, pero dos veces al año, ya digamos en el horario que se que todos nos estamos levantando, tipo 8 de la mañana en punto,
+Student20: miles de estudiantes estamos entrando dando clic al mismo tiempo para eh para no quedarnos sin cupos en las materias que vamos a ver.
+Student20: En la diapositiva podemos ver eh eh que es un evento masivo concentrado temporal.
+Student20: es en una arquitectura antigua con servidores fijos, pues pasaría lo que ya todos conocemos, que la página se congelaría, sale el famoso error de de servidor y pues toca ya programar todas las matrículas, no para toda la universidad,
+Student20: sino solo por facultades y nos dan horarios cuando no tenemos el manejo o cuando Yeah.
+Student20: Eh, la página no tiene cómo soportar todo ese tráfico de golpe.
+Student20: Bueno, eh veamos cómo resuelve este problema exactamente el equipo de programación con las herramientas que acabamos de explicar.
+Student20: Días antes de la matrícula, el equipo de de sistemas prepara todo el todo el portal, ¿sí?
+Student20: el inicio de sesión, eh el buscador de materias, el módulo de descripción y lo crearía usando una plantilla Helms.
+Student20: Con un solo comando deja todo listo, eh, probado y sin ningún error de configuración.
+Student20: Ya digamos, a las 8:1 minuto la avalancha, apenas abre el sistema entran miles de estudiantes al tiempo.
+Student20: El consumo de de procesador y memoria RAM de los contenedores se disparan.
+Student20: Entonces, Cubernetes detecta esta subida en segundos y empieza a crear eh copias eh para que den capacidad o den cabida a las qué pena, a las inscripciones que todos los estudiantes están haciendo en ese preciso momento y
+Student20: protección de la base de datos con ISIO, por ejemplo.
+Student20: Aquí hay un detalle muy importante.
+Student20: Los contenedores de la página web se multiplican muy rápido, pero la base de datos donde se guardan las notas y los cupos no pueden crecer tan rápido.
+Student20: Ahí es donde entra como un guardia de tránsito, regulando el paso de las peticiones para que las bases de datos no se vayan a ahogar, no tengamos ningún fallo en ningún módulo o nos puedan tumbar la plataforma, el portal,
+Student20: que es el ejemplo que estamos dando.
+Student20: y vigilancia en todo momento, vigilancia en vivo, con Prometeos.
+Student20: Mientras todo esto pasa, los ingenieros están mirando paneles en las pantallas, revisando en todo momento cuál es el flujo, dónde hay problemas.
+Student20: Eh, entonces están siendo alimentados por el mismo Prometeos, revisando el tiempo real, eh, que todos los servicios estén en verde y pues estén funcionando de manera rápida y estén brindando las respuestas más rápidas, que es lo que necesitamos en ese momento.
+Student20: Y ya digamos, cuando ya pasa todo esto, tipo 11:30, pues vuelve ya la calma.
+Student20: Una vez que ya la mayoría ya inscribió sus materias, el tráfico ya cae.
+Student20: Entonces, Cubernetes lo que hace es apagar esas copias extras que creó en la mañana, en la hora de pico, y vuelve al mínimo para optimizar y para economizar esos recursos.
+Student20: Así, pues, la universidad no tiene que estar pagando servidores costosos durante todo el semestre, sino que eh lo haría de forma dinámica.
+Student20: Bueno, pero hay algo todavía más importante que mencionan los eh últimos dos puntos de la diapositiva.
+01:15:00
+Student20: Tolerancia a fallos extremos es porqueernetes eh reemplazanos caídos.
+Student20: sin que nosotros mismos lo veamos.
+Student20: Él sí está ya solucionando los problemas y nosotros ni siquiera nos damos cuenta.
+Student20: Imaginen que llegamos a las 8:05 de la mañana, justo en el peor momento, eh, donde estamos donde queda el último cupo para la matrícula, para la materia que vamos a ver, uno de los servidores físicos o sí, uno de los servidores físicos de la nube se daña o o se apaga.
+Student20: Eh, en un sistema tradicional, todos los estudiantes que estaban conectados eh perderían la sesión y les tocaría empezar desde cero.
+Student20: En cubernetes, el cerebro del clúster nota al instante que ese servidor dejó de responder, lo marca como caído y eh mueve automáticamente los contenedores que estaban allí hacia otros servidores sanos que no tengan ningún fallo.
+Student20: Mientras eh pues mientras tanto pues nosotros ni siquiera nos damos cuenta de que el mismo sistema está balanceando el tráfico o está creando copias en ese mismo momento.
+Student20: Entonces, ¿qué qué notan, digamos, nos qué notamos nosotros?
+Student20: ¿Qué notan los estudiantes desde el computador?
+Student20: Como les digo, absolutamente nada.
+Student20: Seguimos escribiendo las materias sin ninguna interrupción.
+Student20: Ya pues con este caso práctico vemos que todas las piezas encajan como un reloj.
+Student20: Ahora sí eh pasemos a la siguiente diapositiva, por favor.
+Student20: Bueno, hemos ya recorrido un largo camino desde que empezó esta presentación.
+Student20: vimos por qué los servidores antiguos se quedaron cortos y pues cómo llegan los contenedores a resolver el problema de las dependencias con cubernetes que tiene un control total de la administración.
+Student20: Bueno, todo ese recorrido se resume en tres frases eh que ustedes están viendo en pantalla.
+Student20: contenedores empaquetan, nos dan la tranquilidad de que nuestro software lleva todo lo que necesita eh ya implementado dentro de él y va a funcionar igual, ya sea en el portátil o en el celular o donde lo vayamos a ver.
+Student20: Cuernetes orquesta se encarga del trabajo pesado y repetitivo.
+Student20: Vigila, eh reparte el tráfico, eh saca copias.
+Student20: como les estábamos explicando y ya pues nosotros innovamos y esta ya es la parte más importante para nosotros como futuros ingenieros como eh cuando ya dejamos de hacer líneas de código, de programar,
+Student20: eh utilizamos estas herramientas, pues cuando ya dejamos que esta infraestructura se administre sola, dejamos de perder ya esas noches es programando y ya pasamos directamente a lo que para lo que estamos nosotros,
+Student20: para resolver problemas, para eh crear y mejorar aplicaciones y para, como les digo, resolver estos problemas reales.
+Student20: Y ya, pues para finalizar eh una frase sería, "El futuro es distribuido. conectemos.
+Student20: Contenedores, empaquetan, cubernetes, orquesta, nosotros innovamos.
+Student20: Ya, eso sería todo.
+Student20: Muchas gracias.
+Student20: Si de pronto tienen alguna duda, alguna inquietud, nos la hacen saber.
+Student20: M.
+Teacher: Dale, jóvenes.
+Teacher: Eh, nada, muy bien.
+Teacher: Eh, una pues una recomendación o para que lo tengan en cuenta, eh, existen dos tipos de diapositivas, las diapositivas descriptivas y las diapositivas explicativas, ¿cierto?
+Teacher: La que ustedes utilizaron en este en esta exposición son las descriptivas.
+Teacher: Solamente tienen títulos, pero no explican nada.
+Teacher: Eh, esas funcionan en otros escenarios.
+Teacher: ¿Por qué?
+Teacher: Porque no sé si el resto de compañeros entendieron cuáles eran lo eh qué es un docker file, cuáles eran los comandos, qué qué son los pods, cuáles eran los servicios, qué es el tubelet, o sea, una serie de elementos que hacen parte de toda la explicación que ustedes hablaron de ello,
+Teacher: pero no se vio por ningún lado.
+Teacher: ¿Listo?
+Teacher: Entonces, esas esas diapositivas eh descriptivas nos sirven como guía para la exposición.
+Teacher: Pero si yo quiero explicar algo para que la gente aprenda, debo dar más información.
+Teacher: No necesariamente tengo que estar escribiendo todo el discurso o todo o toda la investigación o la guía eh de la exposición en en las diapositivas, pero sí al menos algunos casos.
+01:20:00
+Teacher: cuando estaban por ejemplo ahorita en el ejemplo que diste ahora último, donde estabas diciendo, primero vamos a hacer esto, se crea el gelm, hacemos esto, hacemos esto, hacemos esto, ¿por qué no mostraron un gráfico donde digámoslo así visualmente se pudiese ver
+Teacher: el flujo, ¿cierto?
+Teacher: No necesitaba que explicara qué hacía cada flujo, pero al menos cuando yo puedo ver ese esa guía o ese elemento que estamos eh evaluando o que estamos explicando, pues los compañeros van a poder entender qué era antes y qué va después y no quedarse solamente con la idea
+Teacher: mental o con o intentar hacer un diagrama mental de qué es lo que me están explicando.
+Teacher: ¿Listo?
+Teacher: para que lo tengan ahí en cuenta.
+Teacher: Eh, ¿qué otra cosa?
+Teacher: No, la exposición estaba bastante bien.
+Teacher: Lo mismo los compañeros de la exposición número uno no compartieron eh la exposición en el Classroom, entonces va con cero.
+Teacher: Ustedes por favor eh compartan la exposición en el Classroom.
+Teacher: ¿Listo?
+Teacher: E no sé si tienen alguna duda, alguna inquietud, alguna pregunta.
+Teacher: No, listo.
+Teacher: Entonces, espero la exposición.
+Teacher: Eh, estoy terminando de preparar el parcial número dos.
+Teacher: Entonces, eh entre hoy y mañana voy a estar eh publicando el tema del parcial número dos y el cómo vamos a evaluar el parcial número tres.
+Teacher: ¿Listo?
+Teacher: Así que eh pues esperen entre hoy y mañana que yo termine de de ajustar las cosas y que quede todo ya bien coordinadito para que podamos realizar este estas cosas.
+Teacher: Eh, creo que el último taller que había puesto era para fecha de hoy.
+Teacher: Espero que lo hayan podido realizar y los que no lo han podido realizar, háganlo lo más pronto posible porque ya voy a publicar el examen.
+Teacher: ¿Listo?
+Teacher: Y nada, creo que eso es todo por hoy.
+Teacher: No sé si hay alguna duda, inquietud o algo que quieran compartir.
+Student22: Profe,
+Teacher: Dime.
+Student22: ¿puede poner la entrega para dentro de una horita?
+Student22: Es que me faltó una parte del taller y no lo alcancé a
+Teacher: Creo que no está bloqueado para entrega.
+Student22: terminar,
+Teacher: Máximo te llega que lo mandaste tarde, perdón más.
+Student22: o sea, lo puedo alcanzar a terminar.
+Teacher: Sí, claro.
+Student22: Gracias,
+Teacher: Listo.
+Student22: profe.
+Teacher: Dale.
+Teacher: Bueno, bueno, jóvenes, eh, no siendo más, muchísimas gracias por la atención, por asistir y espero, pues que todo salga bien.
+Teacher: Nos vemos en la próxima clase con la exposición del grupo número, la exposición número cuatro, listo.
+Teacher: Creo que es, así que nos vemos pronto.
+Student13: Listo, profe.
+Student13: Muchas gracias.
+Student5: Yes.
+Student18: Profe,
+Teacher: Dale,
+Student18: gracias.
+Student13: Hasta luego.
+Teacher: que est muy bien.
+Teacher: Gón.
+La reunión finalizó después de 01:23:53 👋
+Esta transcripción editable se generó automáticamente y puede contener errores. Los usuarios también pueden cambiar el texto después de que se cree.
+

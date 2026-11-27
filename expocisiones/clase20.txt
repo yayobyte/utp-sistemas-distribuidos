@@ -1,0 +1,789 @@
+Hora de inicio de la reunión: 2026-11-12 18:33 GMT-5
+Asistentes
+Student1, Student2, Student3, Student4, Teacher, Student5, Student6, Student7, Student8, Student9, Student10, Student11, Student13, Student14, Student15, Student16, Student17, Student18, Student19, Student21, Student22, Student23, Student24, Student25, Student26, Student27
+Transcripción
+Teacher: Listo, jóvenes.
+Student22: Listo, ahí se ve bien.
+Teacher: Sí,
+Student27: Sí,
+Teacher: se ve Yeah.
+Student22: Eh, bueno, buenas, buenas noches, buenos días a todos.
+Student22: E bueno, nosotros vamos hoy a exponer acerca de las criptomonedas como un sistema distribuido.
+Student22: Eh, nuestro grupo es Student4, Student14, Student14 e mi persona Student22, Student27 e Student11.
+Student22: Bueno, como nuestros temas son las criptomonedas, nosotros no vamos a a presentar como las criptomonedas como una inversión, sino más como ni ni tampoco como un negocio, sino que las vamos a mirar por dentro como lo que es un sistema distribuido.
+Student22: Eh, bueno, antes de arrancar la idea es como dejar una pregunta, eh, y toda la exposición va a ser acerca de esa pregunta.
+Student22: ¿Cómo hacen miles de computadoras que no se conocen y que no pues que no es posible como que confíen entre sí, eh, para ponerse de acuerdo sobre quién tiene dinero sin que exista un banco central que que lo mande.
+Student22: Eh, por ejemplo, muchas de esas máquinas pueden estar mintiendo a propósito.
+Student22: Eh, bueno, ahora con esta pregunta ya en la cabeza, eh, vamos a empezar con la exposición.
+Student22: Eh, de los temas que vamos a hablar eh va a ser acerca de como el contexto general, como que es una criptomoneda, de dónde salió la criptomoneda, eh sus conceptos básicos, como lo que necesitamos y cómo están el tema de las criptomonedas aquí en Colombia
+Student22: directamente.
+Student22: Después vamos a explicar la arquitectura de las criptomonedas como su grado de acoplamiento, por qué esto es una red de pares y cómo se acoplan las partes en el espacio y tiempo, ¿no?
+Student22: Como tercer punto vamos a a ver las transparencias y los componentes, como que es el esconde de la red al usuario, cómo es un bloque, bueno, como qué y que y cómo se compone un bloque.
+Student22: Y vamos a ver una cosa que es el árbol de mercred.
+Student22: E como cuarto bloque vamos a hablar también de la sincronización y el consenso, que es cómo se cómo se ordenan las cosas sin un reloj global, ya que todos los pues como todos los computadores tienen que estar sincronizados.
+Student22: Vamos a ver cómo cómo lo hacen y esos protocolos e de cómo lo hacen.
+Student22: Y el último bloque es como tolerancia a fallos, que casos reales donde las cosas como donde las cosas fallaron en las criptomonedas, la escalabilidad y conclusiones.
+Student22: Eh, un segundo, un segundo.
+Student22: Listo.
+Student22: Bueno, e entonces para empezar como contexto lo que dijimos del contexto general, eh el problema, el doble gasto sin un tercero.
+Student22: Bueno, el problema se llama doble gasto y es como muy sencillo de entender, solo, bueno, voy a dar como un ejemplo para que lo entiendan.
+Student22: Eh, si yo, por ejemplo, les mando una foto por WhatsApp, eh, yo me sigo quedando con esa foto.
+Student22: copiar un archivo digital no cuesta nada en sí, como solo copiar y pegar.
+Student22: Pero si nos imaginamos que el dinero fuera como por fuera de un archivo, eh, o sea, yo le mando, digamos, una moneda a alguien, eh, pero yo me quedo con una copia de esa moneda y a esa misma moneda también le mando otra copia
+Student22: a otra persona.
+Student22: Eso, eso es justo lo que muestra este dibujo de acá.
+Student22: E, por ejemplo, la persona de la izquierda está afirmando que esa moneda es para la primera persona, que es la de arriba.
+Student22: Eh, y eh si yo intento volver a enviar esa misma moneda para la persona de abajo, no se puede porque ya ya la afirmé que esa moneda es para la persona de arriba.
+00:05:00
+Student22: Entonces, ¿cómo se ha cómo se ha resuelto esto siempre con un tercero de confianza?
+Student22: Eh, o sea, como un banco, el banco lleva eh un único libro de cuentas y si yo intento pagar dos veces con la misma plata, el banco va a mirar ese como ese dataset, ve que yo ya lo gasté y va a rechazar el segundo pago.
+Student22: Eh, eso funciona, pero todo depende de que el banco esté bien configurado y bien auditado.
+Student22: Entonces, la propuesta de las criptomonedas es un poco distinta.
+Student22: En vez de tener un solo libro, un solo eh como un solo dataset, hay miles de computadoras que cada una sería un nodo y cada una tiene una copia completa de de ese dataset del que estamos hablando.
+Student22: El reto sería de que todos se pongan de acuerdo sobre el orden de esas transacciones, o sea, ¿a quién le llegó primero.
+Student22: Si si por ejemplo todas esas computadoras están de acuerdo de que el pago para la persona de arriba fue el primer pago, el segundo pago va a ser el que se rechaza.
+Student22: E entonces, por eso la definición que vamos a dar eh durante toda la exposición va a ser va a ser la siguiente, eh que una criptomoneda es un dinero digital cuyo registro es un Ledger, un libro contable replicado y mantenido por consenso entre
+Student22: pares.
+Student22: Bueno, si se fijan que esta frase ya aparece en los tres como en los tres temas que que vamos a abordar, que sería como replicación, orden y consenso.
+Student22: E bueno, qué pena ya.
+Student22: Eh, bueno, como también otro otra parte de las criptomonedas que sería ya como la parte de la de la historia.
+Student22: Ay, qué pena.
+Student22: Espera.
+Student22: Eh, bueno, ahora sí la parte de la historia de las criptomonedas.
+Student22: eh 40 años de ideas antes del Bitcoin, como de dónde se desarrolló todo esto.
+Student22: Entonces, muchas personas creen que el Bitcoin salió de la nada, como en el 2008 alguien eso salió de la nada y todo el mundo empezó a invertir.
+Student22: Pero eso antes hubo muchas personas que empezaron a indagar para que saliera, por ejemplo, Wic.
+Student22: Eh, en 1980 83 David Sh propuso ICH, que era un dinero electrónico que usaba firmas ciegas para que el banco del que yo estaba hablando ahorita no supiera en qué se gastaba uno la plata, pero todavía uno necesitaba como un banco central.
+Student22: Eh, bueno, en 1991 eer y Storneta eh propusieron sellos de tiempo encadenados, como la idea era poder demostrar que un documento existía en cierta fecha y
+Student22: cada sello quedaba amarrado al anterior.
+Student22: Eh, eso es en el fondo la idea de la cadena de bloques como el blockchain.
+Student22: Ya después, en 1997, Adam Beck creó Hashcash Hashcash, que era una forma de de frenar el spam obligatorio a cada correo eh a hacer como al hacer un pequeño eh cálculo que que fuera muy costoso.
+Student22: Entonces, esa fue la prueba de trabajo que que es después de Bitcoin que yo voy a llegar a eso.
+Student22: En 1998, Way describió B Money, que era un dinero electrónico sin autoridad central, como Ahí empieza a formarse la idea más acerca de la descentralización de la moneda y más como que cada computador fuera un no.
+Student22: Eh, y Nixao también trabajó en una idea parecida que se llamó Bit Gold.
+Student22: Eh, después en el 2008 eh se creó, bueno, Satoshi Nakamoto el en el creó un documento que ese documento explicaba todo lo que era lo que tenía que ver con
+Student22: con el blockchain.
+Student22: Eh, y ya en 2009 se crea ese primer bloque que se llama el bloque Génesis, ¿no?
+Student22: Entonces ahí ya es donde nace directamente el blockchain.
+Student22: Eh, ese bloque lleva como escrito el titular, el el titular el titular de de cómo se publicó ese día, que era cómo rescatar a los bancos.
+Student22: Eh, ya después pues ahí ya nace eh ya nace directamente como la criptomoneda e nace por ejemplo eh Ethereum y y bueno, las criptomonedas en sí.
+00:10:00
+Student22: Y ya después llegamos como a 2015 en el que sale Ethereum, ¿no?
+Student22: Y agrega programas adentro de la cadena permitiendo permitiendo volverla como mucho más poderosa.
+Student22: Y ya después llegamos aquí ya como más a lo que es como estos tiempos que es 2022 que viene de Merch cuando Ethereum ya deja de usar las pruebas de trabajo y pasan a pruebas de participación que eso es lo que explica a fondo el cuarto punto que vamos a
+Student22: abordar más adelante.
+Student22: Entonces, como el punto principal es que Bitcoin no inventó en realidad el blockchain, todo se fue generando de antes con investigaciones y procesos que se que llevaron mucho tiempo.
+Student22: Y al final Bitcoin eh según todas esas investigaciones vio la oportunidad de formar lo que era el blockchain directamente y crear la moneda.
+Student22: Bueno, ahora si vamos a hablar lo que como bueno, lo que sería como a qué conlleva que esto sea un sistema distribuido.
+Student22: Eh, ese es el documento que les mencioné antes, que era el de Nakamoto, que son solamente nueve eh son solamente nueve páginas y es como muy claro, eh muy enfático a lo que es eh a lo que conlleva ese primer bloque de los que le
+Student22: hablé.
+Student22: Bueno, aquí está simplemente citado en inglés, pero básicamente lo que dice eh una versión peer to
+Student2: Yeah.
+Student22: peer.
+Student22: Alguien habló, ¿no?
+Student22: Una versión per to de dinero digital va a permitir pagos online enviados directamente de una persona a otra sin necesidad de ir a través de una institución financiera.
+Student22: Esa esa fue como la frase más importante de esto, ya que en esos tiempos no había tanto, digamos, lo que pues como hoy en día tenemos y directamente se envía, aunque eso no es blockchain directamente, pero de ahí es como donde nace toda la idea.
+Student22: Entonces, lo interesante lo interesante de este documento directamente como para nosotros es que se plantea como un sistema como un problema en sistemas distribuidos, ya que propone cuatro piezas, una un peer to peer, eh un servidor de sellos de tiempo,
+Student22: pero en este caso sería distribuido, ¿no?, en una sola máquina, la prueba de trabajo y una regla para decidir qué versión de la historia vale, ¿no?
+Student22: como que eh sí, como una historia de a quién de quién era el dueño en ese momento de de ese bloque.
+Student22: E cada una de estas piezas ya las vamos a ver entonces en los siguientes bloques.
+Student22: ¿Listo?
+Student22: Entonces vamos a empezar con lo que es el hash eh que es la la huella digital de los datos.
+Student22: E bueno, un hash es como la huella digital de un dato.
+Student22: Eh, es directamente es una función que recibe cualquier cosa, una palabra, un documento o una imagen, un video, una película, lo que sea, eh, y devuelve un número de 256 bits.
+Student22: Eh, siempre lo devuelve del mismo tamaño.
+Student22: Eh, en este caso, Bitcoin usa una función que se llama SH 256 y Ethereum usa otra que se llama Kikc 256, que permite esto crear como unas contraseñas únicas,
+Student22: más bien como unos datos únicos que van a cambiar directamente con el dato que le entre a esa función.
+Student22: Entonces, es lo como lo que es un un hash.
+Student22: E bueno, eh como ejemplo e si quiere, profe, puedo mostrar, digamos, un ejemplo aquí de lo que de cómo se puede ver un hash en la terminal, si es posible.
+Student22: Bueno, voy a hacer eso entonces.
+Student22: Eh, ¿cómo cambió?
+Student22: Bueno, antes de empezar, ¿hay alguien que no sepa que es un hash?
+Student22: No, bueno, no hay problema.
+Student22: Eh, aquí lo único que voy a hacer es voy a mostrar directamente cómo funciona ese comando que utilizan ellos, que sería por ejempo vamos a aquí hacer esto.
+00:15:00
+Student22: E h la pipe y vamos a utilizar el comando 256. Entonces, ¿qué es lo que estamos haciendo?
+Student22: Estamos escribiéndole a la función hola y ese hola va a generar un hash que sería este, ese sería el número que va a generar e en este caso puede ser por ejemplo Bitcoin o cualquiera de ellos.
+Student22: Ellos utilizan unos algoritmos mucho más complejos, pero esto es, digamos, la esencia, como la esencia donde empieza esto, ¿no?
+Student22: Eh, este, bueno, ahora si podemos ver aquí este número empieza por b2 2 1. Ahora voy a hacer otro ejemplo, eh, pero con la h mayúscula.
+Student22: Con la h mayúscula.
+Student22: Ahora pueden ver que el que el hash cambia y ahora está eh pues cambió totalmente el como la encriptación de esto, ya que es un valor único dependiendo del eh lo que se le ingrese.
+Student22: Eh, ¿a quién a qué nos referimos con esto?
+Student22: Que si los valores no coinciden con lo que yo les estaba mostrando ahorita en la diapositiva, eso no va a importar.
+Student22: Lo importante es que una letra, por ejemplo, puede cambiar todo ese valor.
+Student22: Bueno, ahora sí vamos a seguir con la presentación.
+Student22: Bueno, e entonces, ¿para qué para qué es lo que nos sirve esto?
+Student22: que si alguien nos cambia un solo dato, por ejemplo, en una transacción vieja, aunque sea, por ejemplo, solo por ejemplo un centavo o o quién lo envió o la hora o cualquier tipo de dato, el hash va a cambiar y todos los nodos que ya han detectado que esa transacción se hizo van a
+Student22: notar que esa transacción cambió.
+Student22: Eh, digamos que en el curso de esa transacción el hash es redundancia de información, parecido como a la paridad que vemos en en los sistemas de archivos en en los sistemas de archivos, pero hay una diferencia,
+Student22: ya que el hash detecta que algo sí cambió y no va a reparar como ese cambio.
+Student22: Eh, la reparación ya vendría como de otra copia, de otro nodo que detecta que cuál es el nodo.
+Student22: Bueno, eso sería ya como la reparación, pero eso ya es parte de otro sistema.
+Student22: Bueno, ahora vamos a hablar de claves, firmas y direcciones, eh, que sería el segundo concepto.
+Student22: Y ese concepto es cómo se sabe quién es el dueño de qué.
+Student22: Entonces, aquí no hay ningún usuario ni contraseña, solamente hay tres cosas que van en cadena.
+Student22: La primera es la clave privada.
+Student22: Eh, la clave privada es un número secreto de 256 bits.
+Student22: Quien tiene esa clave va a controlar el dinero y es como tener la llave de, digamos, de la caja fuerte.
+Student22: Eh, de la clave privada se va a sacar una llave pública eh con una operación matemática que se llama curva elíptica.
+Student22: para para ir al para ir a la clave de la clave privada a la a la clave pública es muy fácil, eh, pero volver a la pública, la privada no es pues, o sea, no es posible en la práctica o se necesita un computador cuántico,
+Student22: pero no, o sea, en la práctica no es posible.
+Student22: Eh, entonces de la clave privada sería una clave pública con un algoritmo matemático.
+Student22: Eh, y ahora de esa llave pública se eh aplicando un hash de los que ya hemos sacado, vamos a sacar la dirección.
+Student22: Y la dirección es lo que uno va a compartir para que le paguen, como el número de la cuenta de uno.
+Student22: Eh, en, bueno, ya eh si nos fijamos en esos tres pasos es que es solamente de un sentido y por ejemplo con mi dirección nadie puede llegar a mi a mi clave privada, por lo tanto, nadie va a poder llegar a controlar mi dinero.
+Student22: Lo único que van a poder hacer es saber a qué cuenta va a llegar ese dinero.
+Student22: Eh, pero ¿cómo se comprueba que ese pago fue mío?
+Student22: Por ejemplo, bueno, eso se confirma con una firma digital.
+Student22: Yo firmo esa transacción con la clave privada y cualquier nodo puede verificar esa firma eh utilizando mi llave pública.
+Student22: Recuerden que la llave pública se puede convertir para verificar que la llave privada sea correcta más no volver de la privada a la pública.
+Student22: Y eso sin tener que mostrar la clave, o sea, que esa llave pública va a viajar es a simplemente al no que tenga la llave pública y y solo eso.
+Student22: Bueno, entonces aquí es donde ya llegaríamos, por ejemplo.
+00:20:00
+Student22: Ah, no, mentira.
+Student22: Eh, antes de eso sería como esa esa llave sería lo que es clave para todo lo que vamos a explicar de ahora en adelante, ya que sería simplemente como la autenticación sin un servidor.
+Student22: Por ejemplo, nosotros, ¿cómo cómo iniciamos sesión?
+Student22: Usualmente con AWS, con Cloudflare, con cualquier herramienta que nos que está en un servidor central y nos permite iniciar sesión, ¿cierto?
+Student22: Eh, en este caso nosotros hasta podemos saber dónde está ese servidor.
+Student22: Para el caso de de las criptomonedas no es así.
+Student22: Es en cada cada nodo eh va a participar en entregar esa llave pública solamente al quien corresponde, ¿no?
+Student22: Nada más.
+Student22: De aquí podemos llegar a dos aclaraciones que, por ejemplo, todos nosotros escuchamos que es lo que es la wallet y la billetera.
+Student22: La bollet y la billetera en realidad no guardan monedas.
+Student22: Lo que guarda son claves y las monedas están registradas en ese libro compartido a la Wallet.
+Student22: Entonces, si yo pierdo la clave privada, pierdo la plata.
+Student22: Entonces, ahí es donde cuando uno pierde la wallet, lo que está perdiendo es esa llave privada y no hay forma, digamos, de recuperarla con una contraseña.
+Student22: La única forma es teniendo la llave privada.
+Student22: Eh, bueno, ¿qué pasó?
+Student22: Eh, bueno, el tercer concepto es cómo se lleva eh, digamos como un libro de cuentas.
+Student22: Bueno, eh hay dos formas, en Bitcoin y en Ethereum se usa cada una de las formas que voy a explicar.
+Student22: Eh, bueno, Bitcoin usa lo que se llama UTXO, que en inglés significa salidas de transacción no gastadas.
+Student22: La mejor comparación es con billetes.
+Student22: Si yo tengo un billete de 50,000 y quiero pagar 30 eh pues como 30,000, yo no puedo partir ese billete.
+Student22: Lo único que puedo hacer es entregar el billete completo y a mí me van a devolver el cambio.
+Student22: En Bitcoin pasa lo mismo.
+Student22: Eh, en el ejemplo que están viendo en la diapositiva, uno tiene dos monedas, una de 0.6 y otra de 0.5.
+Student22: Las dos monedas van a entrar completas en la transacción y va a salir un eh 1, de cambio, en este caso, por ejemplo, a Bob para B, eh ah, no, sí, uno para Bob y va a entrar 0.09 de cambio para uno mismo.
+Student22: La diferencia de 0.01 01 se lo va a quedar el minero como comisión y las cifras son simplemente como cifras de ejemplo, no no son datos reales, es eh eso ya depende, por ejemplo, del sistema con el que estemos eh trabajando.
+Student22: Bueno, aquí el saldo no está guardado, por ejemplo, en ningún lado.
+Student22: El saldo simplemente va a ser una suma de las salidas que todavía no he gastado.
+Student22: Y el doble del gasto en este modelo es intentar la misma salida dos veces y los nodos van a rechazar la segunda salida.
+Student22: Ahora, para Ethereum, Etherium utilizas, que es lo que todos conocemos, por ejemplo, en un banco, que es lo normal.
+Student22: Hay una tabla con la dirección y el saldo.
+Student22: Si si la persona pagó o si yo pago, eso se va a restar desde mi cuenta y esa suma se va a la otra con la que se hizo la transacción, eso se va a restar desde mi cuenta directamente.
+Student22: mente.
+Student22: Además, cada una de ellas va a tener eh como uns, que es como un contador de transacciones.
+Student22: Eso sirve para que nadie pueda repetir una transacción como la que yo ya acabé de hacer, como robarme.
+Student22: Si si ya por ejemplo hice hice una con el número 17 y hice una transacción con el número 17, pues con el ID 17 la próxima transacción tiene que ser con el ID 18. E de esto hay un ejemplo que ya se les voy a comentar,
+Student22: eh, pero bueno.
+Student22: Entonces, ¿por qué Ethereum usa usa este tipo de cuentas y no lo hace como Bitcoin?
+Student22: Porque en realidad es más fácil cuando hay programas adentro de la cadena que manejan los saldos.
+Student22: Como ahorita les mencioné, yo mencioné que una de esas investigaciones decía que empezaron con unos bloques que era simplemente el bloque con el hash, pero después permitieron que el bloque pudiera integrar programas adentro del mismo.
+Student22: Eso es de lo que está hablando ahorita y eso es lo que plantea Etherium.
+00:25:00
+Student22: Eh, hace un tiempo pasó algo similar con una cuenta de la DI web que hace mucho tiempo que lo que estaban haciendo era ellos pagaban por Bitcoin y en el caso de que alguien de
+Student22: eh de que alguien pagara podía intentar repetir la transacción y como ellos no estaban cambiando este ID que yo les estoy mencionando que es el NS como que no lo estaban cambiando correctamente.
+Student22: La transacción se estaba repitiendo y repitiendo y repitiendo y es y y esa persona logró logró robar cientos de millones de dólares.
+Student22: Eh, cabe mencionar que era una página de drogas y cosas ilegales, pero pues es algo interesante para ver cómo cómo han ido arreglando este tipo de cosas y todas las personas que están metidas en el blockchain saben de este tipo de
+Student22: cosas.
+Student22: Bueno, eh, ahora eh del dinero electrónico a una plataforma, ¿cómo cómo funciona esto?
+Student22: Bueno, hoy esto ya no es solamente dinero.
+Student22: Eh, por ejemplo, yo ya puedo pasar esto muy rápido a través de cuatro tarjetas, por ejemplo, pero en sí serían como cuatro conceptos que ya varios de acá me imagino que conocen muchos de estos, pero por ejemplo el primero sería minería,
+Student22: que son nodos que compiten para eh proponer el siguiente bloque que se va a crear.
+Student22: y el que crea ese bloque, o sea, el que gana la llave privada, es el que va a cobrar una recompensa.
+Student22: Ya más adelante lo vamos a explicar más a detalle, pero bueno, eso sería básicamente lo que es la minería, los contratos intelig inteligentes.
+Student22: Son programas guardados en cadena, todos los nodos los ejecutan igual y llegan al mismo resultado.
+Student22: Eh, por ejemplo, un programa que libera un pago eh solamente lo va a liberar cuando se cumple una condición.
+Student22: Eso sería como un contrato inteligente.
+Student22: Eh, los tokens y las stable coins, los tokens son activos creados por esos contratos de los contratos inteligentes.
+Student22: Y las stable coins son tokens que siguen el precio de una moneda normal, por ejemplo, como de dó.
+Student22: Eh, y el CBDC eh que es que una moneda digital de un banco central en este caso, eh, bueno, es eso, es como es una moneda de un banco central y para este es tienen que tener mucho
+Student22: cuidado utilizándola, ya que es una tecnología muy parecida, pero solamente hay un emisor que controla el libro, o sea, tiene una parte que sí es eh centralizada.
+Student22: O sea, que significa que es una moneda, una criptomoneda descentralizada que lo controla el banco que lo está manejando.
+Student22: Eh, sobre el tamaño del mercado, eh, a la fecha de lectura, por ejemplo, a la fecha en la que se está leyendo cada una de las criptomonedas, digamos que vamos a poner un ejemplo, este mismo noviembre,
+Student22: el valor total de las criptomonedas es alrededor de 2.5 5 a 2.7 billones dó y en Bitcoin es más o menos 57 al 60% de ese valor.
+Student22: Y esos son estimados que se sacan de eh bueno, de esos bancos que están centralizados y descentralizados de las criptomonedas.
+Student22: Eh, y esos son los que manejan esto que estoy hablando, la minería, los contratos inteligentes, los tokens y los CBDCs.
+Student22: Bueno, en Colombia la legal, ¿cómo funciona?
+Student22: como en Colombia la legalidad y esto eso es muy interesante porque esto nos va a permitir como ver en realidad esto como cómo funciona para nuestro bueno para lo que nos rodea realmente porque nosotros nos basamos mucho a veces en lo que
+Student22: es el en el extranjero, pero es muy importante ver cómo funciona en realidad acá.
+Student22: Eh, bueno, para el 2022, el Banco de la República eh y también la Superintendencia Financiera dijeron que las criptomonedas no son una moneda de uso legal.
+Student22: ¿Qué significa eso?
+Student22: que nadie puede estar eh obligado a recibirlas como pago.
+Student22: Entre el 2020 y el 2024, la superfinanciera hizo una piloto, pues como un sandbox para probar qué bancos y qué plataformas de criptomoneda podían trabajar juntos.
+00:30:00
+Student22: Eh, eso se anunció como en el 2020 y se cerró en el 2024 para como para empezar a probar eso y empezar a actualizar todo.
+Student22: Lo más reciente fue en el 2025, hace un año, eh, que la Dian sacó una resolución que obligaba a reportar las operaciones de criptomoneda eh desde este año.
+Student22: Entonces, desde este año ya, por ejemplo, nos empieza los que se manejan en criptomonedas, la Dian puede llegar a mirar si uno está haciendo transacciones con criptomonedas o si no las mira uno las tiene que reportar.
+Student22: Entonces, por a qué voy con esto que hoy en día no hay una ley eh directa sobre las criptomonedas, pero es algo como que se está apenas planteando, o sea, la verdad estamos como un poco atrás con eso,
+Student22: pues como legalmente.
+Student22: Eh, pero eso, ¿cómo se mueve aquí en Colombia?
+Student22: Se supone que entre julio 2025 y junio del 2026, Colombia recibió alrededor de 29,100 millones de dólares en criptomonedas.
+Student22: y es el quinto país de toda Latinoamérica con un crecimiento del 13.8% anual, eh, que que en toda la región esto sumó, por ejemplo, como está acá, sí,
+Student22: sumó 593.8,000 8000 millones de dólares.
+Student22: Eh, eso simplemente mide la plata que se que se movió, por ejemplo, en cadena, no la plata que tiene cada una de las personas, sino como todos los movimientos que se hizo, porque de usuarios eso no hay una cifra oficial,
+Student22: porque eso no se puede medir, es algo muy difícil de cuantificar.
+Student22: Eh, bueno, como esto ya sabemos como ya como para terminar aquí la primera parte, ya sabemos como qué problema resuelven las criptomonedas, de dónde salieron, cómo están construidas eh estructuralmente,
+Student22: eh sus piezas básicas como los pilares de de la misma.
+Student22: Y ahora ya vamos a ver cómo cómo están organizados todos esos computadores para trabajar juntos.
+Student22: Eh, listo.
+Student22: Eso sería como de de la parte uno de lo que es la parte básica de las criptomonedas.
+Student22: Amén.
+Student14: Eh, bueno, ya con lo que explicó Student22, ya sabemos como tal que es una criptomoneda y de dónde salió.
+Student14: Ahora sí, pues vamos a hablar como ya lo que le interesa al profe y es eh dejar de verla como dinero y ahora sí analizarla como ya como un sistema distribuido.
+Student14: Eh, pues, o sea, que miremos su arquitectura, eh, cómo se conectan sus partes y como qué tan acopladas están.
+Student14: Y para Ah, para analizarlo de esa manera, vamos a usar las herramientas, por decirlo así, que vimos en clase, que son los cuatro modelos arquitecturales, eh, que son pues gente de servidor, peer to peer, eh, maestro esclavo,
+Student14: maestro trabajador y editor suscriptor.
+Student14: E vamos a ver también pues los dos ejes de acoplamiento que es el el espacio del temporal.
+Student14: Eh, y por último el formato como con el formato que lo vimos en clase, eh, donde pues no basta decir como qué modelo es, sino pues que justifiquemos eh su acoplamiento y y que demos como el por qué no utilizamos los demás modelos.
+Student14: En este caso, el modelo Pir to Pir domina la red, pero pues ya vamos a ver que no es el único.
+Student14: Entonces, bueno, una vez uno no está dentro de la red, es cliente y servidor al mismo tiempo, eh, porque este pues pide bloques y lo sirve a sus vecinos sin que nadie sea el jefe,
+Student14: pues como en el caso de que fuera eh maestro esclavo.
+Student14: Pero cuando instaló Bitcoin por primera vez, mi computador no conoce a nadie y ahí es donde entra la semilla DNS, es que es un servidor conocido que solo la que solo le entrega una lista de direcciones IP
+Student14: iniciales y pues ya de ahí en adelante el nodo habla solo con pares, eh, ya casi la semilla cae, la red sigue funcionando normal porque eh solo se afecta un nodo nuevo sin dirección.
+Student14: guardadas e es igual como al pirtupir híbrido que vimos en clases anteriores y por eso Tanen Baum eh como ubica las cómo es que
+00:35:00
+Student14: las las blockchains en en arquitecturas híbridas que son como centralizadas en procesos y recursos, aunque pues esto no garantiza pues que que el poder esté repartido.
+Student14: Eh, siguiente.
+Student14: Bueno, dentro del peer to peer, eh, Bitcoin y Ethereum caen como en en lados distintos porque Bitcoin es una red no estructurada, ya que cada no tiene vecinos al azar y los bloques eh se difunden por
+Student14: por por inundación, por decirlo así.
+Student14: Eh, es como un ejemplo, puede ser como un chisme en un salón, como que yo llego y le cuento a alguien, le cuento a tres personas y a estas personas le cuentan otras tres on.
+Student14: Y entonces en un momento se va regando de la nada y a eso se refiere como por inundación.
+Student14: Mientras que Ethereum es es una red estructurada mediante mediante una tabla hash distribuida, eh, como lo que hablaba mi compañero ahorita, pero un detalle importante es que la la DHT solo sirve para encontrar
+Student14: pares.
+Student14: Eh, el libro como tal contable no se guarda ahí.
+Student14: Eh, pero acá también los bloques se difunden por inundación, solo que en en Etherum se llaman gosip.
+Student14: siguiente.
+Student14: Eh, siguiente.
+Student14: Bueno, aunque todos son iguales comunicándose, no todos hacen el mismo trabajo, está el nodo completo y podado que ellos validan cada regla por sí mismos.
+Student14: Eh, acá el podado borra bloques viejos eh con el fin como de de ahorrar disco mientras mientras el de archivo guarda todos los estados históricos.
+Student14: el nodo ligero, el el SPV, que es el como el más común, el del de los celulares, que solo guarda cabeceras y pide pruebas de de Meria a un nodo completo.
+Student14: Mm.
+Student14: Mineros y validadores que proponen bloques nuevos mediante como mediante prueba de trabajo en Bitcoin o prueba de participación en en Ethereum.
+Student14: Eh, según Bitnote, pues eso es un dato, al 8 de noviembre de este año hay unos 20700 no de Bitcoin alcanzables.
+Student14: Eh, muchos de esos son ocultos detrás de de Thor y de y dos peces, no sé cómo se diga.
+Student14: Y en Ethereum cada corre dos programas al mismo tiempo, que es un cliente de ejecución y uno de consenso.
+Student14: Siguiente.
+Student14: Bueno, eh vemos las interacciones en un formato eh en como un buen formato.
+Student14: Eh, primero propagar bloques y transacciones entre nodos.
+Student14: Este es peer to peer, es acoplamiento especial alto, pero flexible porque necesito la IP del vecino, pero los vecinos cambian todo el tiempo y temporal flexible, eh, porque si estaba apagado, me pongo el día al volver y y las pendientes esperan Yeah.
+Student14: en el MPOL.
+Student14: Este no es cliente servidor ni maestro trabajador porque nadie manda ni reparte tareas y no es editor suscriptor porque porque acá no hay broker y quien recibe también reenvía.
+Student14: Eh, ahora pues vamos con el wallet del celular.
+Student14: Eh, este es cliente servidor, es puro vía Jason RPC, espacial alto porque conoce la el proveedor y temporal alto, eh, porque es una pregunta y respuesta síncrona.
+Student14: Eh, este no es pe to porque la wallet solo pide y no le ofrece nada como tal a la red.
+Student14: Eh, un matiz.
+Student14: Eh, si la Waller es SPB y habla directo con pares, eh, sí sería peer to, pero la mayoría usa como un proveedor que que en un bloque más adelante con otro compañero, pues veremos cómo cómo es el único punto de falla.
+00:40:00
+Student14: Eh, siguiente.
+Student14: Bueno, seguimos con la segunda parte de la tabla.
+Student14: Eh, el tercero, eh, mineros con pool.
+Student14: Este es maestro trabajador mediante un protocolo que es Stratum.
+Student14: Eh, el pull reparte en su función de trabajador.
+Student14: Este, el pull reparte como las plantillas de trabajo y los mineros lo que hacen es devolverle los resultados parciales que son shares.
+Student14: Es porque sí es ahí.
+Student14: Eh, bueno, eh, es espacial alto y temporal flexible porque si un minero se desconecta el el pool sigue con lo demás.
+Student14: No es que servidor porque los mineros son procesadores de información ni tampoco es pirupir porque aquí si hay un maestro.
+Student14: El cuarto, eventos de contratos inteligentes, que pues cambia según como se lean.
+Student14: Si me suscribo en vivo con el que dice ahí suscrip es editor suscriptor espacial bajo temporal alto eh porque pues si me desconecto pierdo el evento como un partido en vivo.
+Student14: Si los leo después con Edg, el acoplamiento ahí sería abajo en en los dos en los dos ejes y aquí el actúa como como una sola cola persistente.
+Student14: es similar a un AFK, que fue lo que vimos en una clase anterior, o un shared data dataspace de Tanemba eh hacer todo gente servente servidor centralizaría el orden e eliminando como tal el propósito de la de la
+Student14: blockchain.
+Student14: Siguiente.
+Student14: Bueno, acá como conectando con las con las clases anteriores que fueron como dos o tres clases que tuvimos sobre el tema.
+Student14: Eh, un momento, eh, entre nos pues todo es como como un pase de mensajes asíncrono, es como mandar un WhatsApp eh,
+Student14: y más no como hacer una llamada.
+Student14: La difusión de este es broadcast.
+Student14: Hm.
+Student14: Vamos con la siguiente siguiente diapositiva.
+Student14: Bueno, eh miremos datos a noviembre de este año.
+Student14: En Bitcoin, eh tres pulsundry, pool y fupol eh suman acerca del 62% del poder del cálculo.
+Student14: El coeficiente de de Nakamoto es tres.
+Student14: En Etherum hay unos 800000 validadores y 44 millones de de ETH en stake, pero pero solamente hay un cliente de ejecución que es Get.
+Student14: corren el 43% entre el 43 y el 50% de los nodos y pues sí falla casi la mitad de la red seca ca el tiempo.
+Student14: Mm, mi respuesta sería que si es descentralizado en el sentido técnico de Tanenbound, porque los procesos están están repartidos en miles de máquinas, pero el poder de decisión está concentrado.
+Student14: Acá pues ya vimos cómo es armada la red y qué tan acoplada está en sus partes.
+Student14: Ahora pues le doy la palabra al al siguiente compañero, quien ya no mostrará más como lo que esconde todo esto el usuario y cómo es un bloque por dentro.
+Student14: M.
+Student4: Buenas noches.
+Student4: Hablar un poco sobre lo que oculta la red del usuario.
+Student4: Primero vamos a hablar lo que es una transparencia.
+Student4: Le definimos como esconderle al usuario que el sistema está repartido en muchas máquinas, o sea, que yo use el sistema como si fuera uno solo, aunque por debajo haya miles de computadores.
+Student4: Las definiciones son las siete.
+Student4: tanu, pero aclaro que desde ya la columna de evaluación donde sí o parcial es como juicio a nosotros que lo evaluamos.
+00:45:00
+Student4: La primera es la transparencia de acceso.
+Student4: Quiere decir que yo accedo a los datos de la misma forma, sin importar cómo estén guardados por dentro.
+Student4: En Ethereum hay varios programas distintos que hacen de nodo, por ejemplo, GET y Neterm, pero todos hablan el mismo idioma hacia afuera que se llama Jason RPC.
+Student4: La segunda es la ubicación, quiere decir que yo no sé en qué máquina está el dato.
+Student4: Aquí decimos que sí.
+Student4: Para los datos, mi dirección es como un número de cuenta que sale de mi clave.
+Student4: Esa dirección no dice en qué nodo vive mi saldo.
+Student4: De hecho, mi saldo está en todos los nodos completos al mismo tiempo.
+Student4: La tercera es la de reubicación.
+Student4: Es poder mover algo mientras alguien lo está usando sin que se note.
+Student4: Aquí decimos parcial.
+Student4: Si yo ya firmé una transacción y el nodo al que está conectado se cae, podemos mandar una misma transacción por otro nodo y sigue siendo válida porque la firma va con ella, pero la conexión que tenía en ese momento se pierde y el usuario si un error o tiene que
+Student4: reintentar.
+Student4: Ya en la cuarta de la mitad de este cuadro es la de migración.
+Student4: Es poder mover en un recurso de un lugar a otro sin que cambie el nombre.
+Student4: Esta sí se cumple y me parece una de las mejores en cripto la cuenta es la clave.
+Student4: Si yo cambio billetera de celular o de nodo, mi dirección sigue siendo la misma.
+Student4: siguiente.
+Student4: Listo.
+Student4: Lo que se expone a propósito.
+Student4: La quinta sería la replicación.
+Student4: Quiere decir que hay varias copias y el usuario no sabe cuánto ni dónde.
+Student4: Aquí decimos sí, pero con una matiz.
+Student4: Cuando uso mi billetera, yo no en qué copia del libro hablo.
+Student4: Hay miles de copias y todas deberían decir lo mismo.
+Student4: La sexta, que es la de concurrencia, quiere decir que muchos usuarios usan lo mismo al tiempo y no se estorban.
+Student4: En Crypto, miles de personas mandan transacciones al mismo tiempo.
+Student4: El sistema la pone en una sala de espera que se llama Menpol y después las ordena dentro de los bloques.
+Student4: Entonces, en general uno no se da cuenta, pero a veces se filtra.
+Student4: Ya la séptima, que sería la última, es la de fallos.
+Student4: M. que quiere decir que si algo se daña, el usuario no se entera.
+Student4: La red sigue funcionando aunque se caiga muchos nodos, eso sí, pero el usuario ve que su transacción está pendiente o que le falta confirmaciones.
+Student4: Y aquí tan en bound dice, esconder los fallos por completo es imposible porque uno no puede distinguir un computador lento de uno que se dañó.
+Student4: Si yo espero y no llega la respuesta, no sé si está lento o se dañó el computador.
+Student4: Siguiente.
+Student4: Listo.
+Student4: Cada uno apunta al anterior, el bloque apunta al anterior bloque y así como explicaba el compañero las primeras presentación.
+Student4: Un bloco tiene dos partes.
+Student4: Una es la lista de transacciones, o sea, ¿quién le pagó a quién?
+Student4: La otra es una cabecera, que es como la etiqueta del paquete.
+Student4: En la cabecera van cuatro cosas importantes que están en la pantalla.
+Student4: la huella del bloque anterior, un resumen de todas las transacciones, la fecha y la hora y un número que usan los mineros para la prueba de trabajo.
+Student4: Ese número se llama y lo va a explicar el compañero en el siguiente bloque.
+Student4: La parte clave es la primera.
+Student4: Cada bloque guarda la huella del bloque anterior.
+Student4: La huella es el has, como lo explicó el primer compañero.
+Student4: Entonces cada bloque está amarrado al anterior y ese al anterior y así hasta llegar al primero.
+Student4: ¿Y para qué sirve eso?
+Student4: Imagine que alguien quiere cambiar una transacción vieja, por ejemplo, para quitarse una deuda.
+Student4: Si cambia esa transacción, cambia el resumen.
+Student4: Y si cambia el resumen, cambiaría como esa huella que explicó el compañero con el hash y las transacciones que todavía no entran a ningún bloque esperan en Minol y la sala espera que se mencionó.
+00:50:00
+Student4: siguiente.
+Student4: Listo.
+Student4: Ahora seguimos con el árbol de Merkel, que como le dije anterior que la cabecera tiene un resumen de transacciones.
+Student4: Ese resumen se hace con algo que se llama árbol de Mercy.
+Student4: Funciona así.
+Student4: Se saca el hash de cada transacción, después se juntan de a dos y se saca el hash de par.
+Student4: Después se juntan esos de dos otra vez y así hasta que queda uno solo arriba, que eso se llama raíz.
+Student4: Cada papá es el hash de sus dos hijos.
+Student4: Ahora lo interesante, supongamos que yo tengo un celular y quiero saber si mi transacción, la número dos, está en el bloque.
+Student4: No quiero bajarme de todo el bloque, pues no hace falta.
+Student4: No, va a con que el has de la transacción 3 y con h.
+Student4: Con eso yo mismo calculo hacia arriba y comparo con la raíz.
+Student4: Si da igual, mi transacción está ahí.
+Student4: Siguiente.
+Student4: La vida de una transacción.
+Student4: Ya vimos las piezas, ahora juntémoslas con un ejemplo.
+Student4: Alicia quiere pagar a bot.
+Student4: Paso uno.
+Student4: Alicia abre su billetera y firma la transacción con su clave privada.
+Student4: Esa firma prueba que la plata es de ella y el componente es la billetera.
+Student4: Ya vamos en el paso segundo.
+Student4: La transacción se manda a la red y se difunde de nodo a nodo como un chisme.
+Student4: Cada nodo se le pasa a sus vecinos.
+Student4: Ese componente es la red P2P.
+Student4: Paso tres, la transacción llega a la sala de espera, el MP.
+Student4: En cada nodo ahí espera su turno.
+Student4: En el paso cuatro, un minero o en etéreo, un baleador, la meten un bloque nuevo, ese bloque se difunde y todos los nodos lo agregan a su copia.
+Student4: En el último paso, en el cinco, la transacción empieza a sumar confirmaciones.
+Student4: Cada bloque nuevo que llega encima es una confirmación más.
+Student4: Mientras más confirmaciones, más difícil es echar para atrás el proceso.
+Student4: Y aquí vamos para la siguiente diapositiva.
+Student4: Siguiente.
+Student4: Listo.
+Student4: Buscar por contenido y no por ubicación.
+Student4: Como podemos ver, tenemos dos recuadros.
+Student4: uno que dice NFS en que es que el que vimos en clase, yo pido un archivo por su ubicación, digo servidor tal, carpeta tal, archivo tal y este servidor se cae, no hay ningún archivo.
+Student4: Es como pedir un libro diciendo el de la tercera repisa de la biblioteca.
+Student4: Si cierran esa biblioteca me quedo sin libro.
+Student4: y en IPFS y también en la blockchain yo pido el dato por su contenido, el nombre del dato en su propio hash.
+Student4: Entonces le pregunto a cualquiera que lo tenga y cuando me llega saco el hash y verifico que llegó intacto.
+Student4: Es como pedir el libro por su ISBN, me lo pueden prestar cualquiera y yo compruebo que es el mismo en la blockchain.
+Student4: hace igual un bloque o una transacción se piden por su hash.
+Student4: Lo dejo con el siguiente compañero para el siguiente bloque.
+Student27: Bueno, buenas noches para todos.
+Student27: Bueno, mi compañero pues nos mostró cómo es por dentro un bloque y cómo viaja una transanción, ¿cierto?
+Student27: Eh, ya sabemos qué se guarda y dónde, pero queda una pregunta grande, ¿no?
+Student27: Eh, si hay miles de computadoras repartidos por todo el mundo y nadie manda nada.
+Student27: En este caso, ¿cómo se ponen de acuerdo y en qué paso y qué pasó primero y en cuál es la versión correcta del libro?
+Student27: No, de eso se trata se trata esta sesión, ¿no?
+Student27: Que voy a hablar sobre sincronización y consenso, ¿cierto?
+Student27: En esta diapositiva pues se habla sobre que no hay un reloj global en quien confiar, ¿no?
+Student27: En este caso, pues si un computador tiene su propio reloj y ningún reloj es y como sabemos que ningún reloj es perfecto, eh unos se adelantan y pues otros están atrasados, ¿cierto?
+Student27: Ejemplo, si yo tengo eh las 10 de la noche y alguno de ustedes tienen las 10:2 de la noche, en este caso la pregunta es, ¿qué tiene la razón en la hora, cierto?
+Student27: Eh, en la en la clase en las clases anteriores vimos dos formas clásicas de arreglar esto, ¿cierto?
+Student27: La primera hablamos sobre el tema del NTP y su versión más sencilla, ¿cierto?
+Student27: En este caso, como podemos observar en la en la diapositiva, el algoritmo de Cristian, pues la idea es muy simple, ¿no?
+Student27: Eh, cada computador le pregunta como tal eh la hora un servidor de referencia que tiene pues la hora oficial.
+00:55:00
+Student27: Eh, en este caso pues es la hora UTC y pues ajusta su reloj.
+Student27: Es como cuando uno pone pues el celular en automática, ¿cierto?
+Student27: Y la segunda que observamos es el Verkeley.
+Student27: Aquí pues no hay una obra oficial, sino que hay un coordinador que pues que le pregunta la la obra a todos, saca un promedio y pues le dice a cada uno eh cómo cuándo debe adelantar o atrasar su reloj para pues que
+Student27: así todos tengan la misma hora.
+Student27: Por ejemplo, es como decir que un grupo de amigos pues se ponen de acuerdo pues para todos tener el la misma obra en sus dispositivos.
+Student27: En este caso, eh podemos observar que pues las dos funcionan bien en una empresa, pero se pueden fijar que en lo que tienen en común eh las dos pues suponen que hay alguien alguien confiable, ¿no?
+Student27: En este caso pues puede ser un servidor que no miente o pues un coordinador que es honesto, ¿cierto?
+Student27: Eh, como ya hablando en el tema de la criptomoneda, en la criptomoneda eso no existe, ¿no?
+Student27: Eh, cualquier persona puede conectar un un nodo y nadie le pide la cédula, por ejemplo, ¿cierto?
+Student27: Si en ese no miente sobre la hora, pues no hay a quien pues eh quejarse o hacer algún reclamo.
+Student27: Entonces, la solución es otra, ¿no?
+Student27: En vez de ponernos de acuerdo en la hora exacta, pues nos ponemos de acuerdo en el orden de los eventos, ¿no?
+Student27: En este caso, pues no importa si algo pasó a las 10 o a las 10:1, sino que lo importante es que qué pasó primero y pues también qué pasó después.
+Student27: Eh, siguiente, porfa.
+Student27: Aquí hablaremos sobre las reglas de tiempo que toleran mentirosos y y ahora vamos a ahora veamos cómo manejan el tiempo las dos criptomonedas más grandes, ¿no?
+Student27: La idea es entrar en la misma, las dos, obviamente ninguna confiada el reloj del otro, pero por ejemplo en Bitcoin cada bloque trae una hora escrita, pero él no pues que recibe el bloque, no se la cree así no más,
+Student27: ¿cierto?
+Student27: Revisa dos cosas, eh, como tal, la primera lo primero que revisa es que la hora sea mayor que la medida de la la mediana de los 11 bloques anteriores, o sea, me explico, que no sea una hora que se devuelve en el tiempo.
+Student27: Eh, la segunda parte es que no esté más de 2 horas por delante de su reloj.
+Student27: El reloj local pues es del nodo como tal.
+Student27: Si el bloque dice que es un que es pasado mañana, pues obviamente lo que hace él es rechazar.
+Student27: Aquí en este parte pues hay un dato curioso que conecta el verkeley, ¿cierto?
+Student27: Antes pues Bitcoin eh hacía algo parecido a Verkeley, pero mediaba pues los relojes de sus vecinos para calcular pues una hora en la red.
+Student27: Eh, en el 2024 pues la versión 27.0 se quitó.
+Student27: ¿Y por qué la quitaron?
+Student27: Porque un vecino mentiroso podía mover ese promedio y engañar al nodo.
+Student27: Y pues esto pues es justo un problema que les acabo de decir, que ver qué ley pues sirve cuando todos los cuando todos son honestos y en una red abierta pues no lo son, obviamente.
+Student27: Eh, también Bitcoin eh también usa el tiempo para otra cosa eh que es la dificultad, ¿no?
+Student27: cada 2016 bloques, la red pues lo que mira es cuánto se demora y ajusta qué tan difícil es es minar ese proceso, ¿cierto?
+Student27: Eh, para que salga más o menos un bloque cada 10 minutos en este caso, ¿no?
+Student27: Eh, es importante pues eh resaltar que aquí los relojes son muy importantes, pero pues solo tienen que estar aproximadamente sincronizados.
+Student27: Eh, la tolerancia es de medio segundo, ¿no?
+Student27: No se necesita pues una predición perfecta, solo que pues todos sepan más o menos en qué turno van.
+Student27: Siguiente, porfa.
+Student27: Centro.
+Student27: En este diapositiva pues se habla sobre la cadena como reloj lógico.
+Student27: Eh, en este caso, pues en 1978 Lampor digo que algo muy importante, ¿no?
+Student27: Que un sistema distribuido no necesitamos pues saber la hora exacta, ¿no?
+Student27: Necesitamos saber qué pasó antes.
+Student27: Eh, él lo llamó la relación sucedido antes.
+Student27: ¿Qué significa con esto?
+Student27: eh que la relación es un orden parcial, ¿no?
+Student27: Hay eventos pues que no se pueden comparar porque pasaron en máquinas distintas sin comunicarse.
+Student27: Por eso pasa esto.
+Student27: Eh, para volverlo un orden, Lampor que lo que hizo fue eh desempatar con el número de procesos, ¿no?
+Student27: Eh, ahora mirando la cadena que se ve en la diapositiva, cada bloque tiene un solo padre, ¿no?
+Student27: La altura del bloque sube de uno en uno, ¿cierto?
+Student27: El hijo es el padre del de de más un en este caso.
+Student27: Entonces, pues la altura funciona como un coordenador lógico.
+Student27: Por ejemplo, el bloque 101 pasa después del 100 y sin necesidad de mirar ningún un reloj, ¿cierto?
+01:00:00
+Student27: Y la pregunta también en este caso es, ¿qué pasa cuando dos mineros se encuentran en un bloque casi al mismo tiempo?
+Student27: ¿Cierto?
+Student27: Eso eso es lo que ven aquí en la imagen, ¿no?
+Student27: En este caso, pues el 102A y el 102B son eventos concurrentes, como se observa, pues ninguno pasa antes que el otro y eso se llama una bifurugación.
+Student27: Y en este caso, cuando son iguales, eh, ¿qué cómo se desempata este caso?
+Student27: En este caso, pues los nodos sigue en la rama que tiene más trabajo acumulado y cuando sale el 103, eh, como se observa en la en la imagen, encima del 102a, pues esa rama gana, ¿no?
+Student27: Y el 102B pues queda huérfano.
+Student27: Eh, la transacción pues que estaban en el bloque de huérfano pues no se pierden.
+Student27: Pues obviamente vuelven al Mempol que esa la salida como que espera y entran en un bloque después.
+Student27: siguiente por acá se habla sobre los tres límites teóricos que hay que respetar, ¿no?
+Student27: Son tres límites teóricos y y ahora la pregunta antes de explicar esto es cómo se ponen de acuerdo miles de nodos cuando alguna algunos pueden mentir, ¿no?
+Student27: Antes de ver las solicitudes a pues hay que conocer tres límites.
+Student27: Eh, son como las reglas del juego, ¿no?
+Student27: Ningún protocolo se las puede saltar.
+Student27: En el primer en el primero, como podemos observar, es el acuerdo bizantino, ¿no?
+Student27: El hombre, pues viene de un ejemplo generales que tienen que ponerse de acuerdo para atacar y pues tiene algunos como traidores, ¿cierto?
+Student27: El resultado es este, pues, por ejemplo, como se observa en la imagen, si quiero tolerar canodos mentirosos, pues necesito al menos 3K + 1, que son nodos en total.
+Student27: Por ejemplo, eh como para aguantar un traidor necesito cuatro, para aguantar dos traidores se necesitan siete, ¿cierto?
+Student27: Eh, dicho de otra forma, un poco más eh sencillo, es cuando más de dos tercios tienen que ser honestos, ¿no?
+Student27: Y aquí sale el famoso dos tercios que vamos a ver en un momento en la prueba de participación.
+Student27: Ya hablando del segundo, que es el límite, que el límite es el FLP por es Fer Leon y Patterson, si no estoy mal.
+Student27: eh que esto eh es de 1985. Eh dice que en un sistema síncrono, pues donde los mensajes pueden demorarse lo que sea, pues basta con con un solo nodo que un solo nodo falle, ¿no?
+Student27: Eh, el tercero que es el cap, que si está en el pan en bound exactamente pues en el capítulo 8, eh, si la red se parte en dos, pues lo que hace es lo que puede es tener el mismo tiempo de consistencia.
+Student27: siguiente, porfa.
+Student27: Bueno, en esta diapositiva se habla sobre pruebas de trabajo, que es una carrera de cálculo, ¿no?
+Student27: El primero pues la prueba de trabajo.
+Student27: trabajo de la de Bitcoin, ¿no?
+Student27: Eh, la idea es es una carrera, ¿no?
+Student27: Los minutos toman la cabecera del bloque, le agregan un número que se llama 11, eh, y calculan el has, en el has, pues ya el compañero Student22 habló anteriormente en las primeras diapositivas y lo explicó.
+Student27: Ejemplo, si el has es menor que un objetivo, o sea, si empieza con suficientes ceros, ganaron.
+Student27: llegaba el caso de que no, pues el el no se cambia y pran otra vez y otra vez y otra vez pueden probar millones de veces hasta que den con el resultado, ¿no?
+Student27: Lo bonito de esto es que encontrarlo pues cuesta muchísimo, pero verificarlo pues cuesta un solo hasz, ¿no?
+Student27: Cuestión de segundos.
+Student27: Ejemplo, para entenderlo mejor, es como cuando un candado que tiene clave, ¿no?
+Student27: Avinar la clave toma horas demasiado tiempo, pero comprobar que el candado abre o funciona, pues es cuestión de segundos, ¿no?
+Student27: Ahora la pregunta sobre este tema, si es que esto da seguridad, ¿no?
+Student27: O ¿por qué da seguridad exactamente?
+Student27: Eh, la red, pues por qué la red sigue la cadena con más trabajo acumulado, ¿cierto?
+Student27: Por ejemplo, si un atacante quiere cambiar un bloque viejo, pues tiene que rehacer ese bloque y todos los que vienen después y también alcanzar como tal esa red honesta, ¿cierto?
+Student27: Así como que observa en la imagen, en el cuadro, perdón.
+Student27: Siguiente, porfa.
+Student27: Bueno, esta parte es prueba de participación, que es comoar con lo que se arriesga, ¿no?
+Student27: En este caso, pues la prueba de trabajo funciona, pero gasta muchísima energía.
+Student27: Eteru se pasa con se pasó en pues en este año en el año 2022 a otra forma eh la prueba de participación, ¿cierto?
+Student27: En este caso pues funciona de tres de tres en tres pasos que es como se observa ahí depositar, votar y final, ¿cierto?
+Student27: La primera parte que es el tema de depositar, pues el el validador bloquea dinero como garantía, ¿no?
+01:05:00
+Student27: Es como dejar un depósito cuando uno arrienda un apartamento.
+Student27: Y el segundo que es votar es cuando un bloque junta los votos de los de dos tercios del dinero depositado y queda al final.
+Student27: Esto más o menos toma unos 15 minutos aproximadamente.
+Student27: Si se pueden fijar, ahí vuelve a aparecer el dos tercios del acuerdo bizantino que había hablado anteriormente.
+Student27: Eh, y en este caso, pues eh si observan mientras más deposita un un baleador, pues más probabilidad tiene de que lo de que toque proponer un bloque como tal.
+Student27: Siguiente.
+Student27: Porf.
+Student27: Acá se habla sobre elegir líderes y lista de miembros.
+Student27: Esta parte, si mal no me equivoco, esto conecta con la unidad 3 del programa, si no me equivoco, algoritmos de elección y eso pues y no es un como un invento nuestro, ¿no?
+Student27: Tan en Bao, que es la en la cuarta edición.
+Student27: eh tiene sesiones que se llaman elecciones por prueba de trabajo y también o si mal no recuerdo es por prueba de participación.
+Student27: En la clases anteriores vimos un tema que es bullying reincierto, que en los dos todos conocen pues eh los identificadores de todos y gana pues el identificador más alto que que siga vivo.
+Student27: Esto pues funciona en un grupo cerrado, pero si hablamos en una red abierta no hay lista de miembros, ¿cierto?
+Student27: Eh, y si se genera el ID más alto, pues yo podría crear 1 identidades falsas y ganar siempre, ¿cierto?
+Student27: Esto se llama un ataque eh civil.
+Student27: Eh, por eso pues lo que hace las criptomonedas lo que hacen es usar una forma como de elegir en Pw, que es como que el primero que resuelve el cálculo eh propone el bloque, ¿no?
+Student27: En POS, en este caso, hay un sorteo ponderado por el depósito y en los dos eh votar cuesta algo escaso, como lo pueden ser el e la energía o el dinero como tal.
+Student27: Y esto pues crear identidades falsas no sirve nada porque pues en redes privadas en este caso es donde sí se sabe quién es quién, ¿no?
+Student27: La siguiente por Bueno, esta parte es una tabla resumida sobre los cuatro procesos de consenso lado al lado, ¿no?
+Student27: Como lo ven, es el modelo fallo, el el umbral, finalidad, rendimiento, energía y permisos.
+Student27: en el modelo de fallo PW o POS y también lo que se ve ahí es PBFT que aguanta fallos arbitrarios.
+Student27: O sea, que pues no, o sea, que nodos que mienten RAF eh que miente, perdón, RAF solo aguanta que los nodos se caigan, ¿no?
+Student27: Por eso RAF pues solo sirve en redes donde son de alta confianza.
+Student27: Ya hablando en el tema del umbral, el PW pues lo que hace es que necesita la mayoría del poder de cálculo, ¿no?
+Student27: Y en POS pues 2 tercios del depósito.
+Student27: Ahí también se habla sobre PBFT 3K + 1 y RAF que es la mitad más 1, ¿no?
+Student27: Ya hablando más abajito sobre la finalidad en PW, que es el probabilístico como tal, que es cada bloque hace más seguro lo anterior y en los otros tres es determinista e cuando se decide y cuando se decide como tal,
+Student27: ¿cierto?
+Student27: Eh, ya la otra es como se observa y el rendimiento.
+Student27: Eh, Bitcoin lo que hace unas siete transacciones por segundo y Ethereum entre 22 y 24 RAF, eh, va de más o menos, si no estoy mal, de 400 a 3,000 según la configuración.
+Student27: Y ya hablando del tema de la energía, que es el PO muy alta y los demás, como se observa, son más bajos.
+Student27: Eh, la conclusión es que pues no hay un protocolo mejor, ¿no?
+Student27: entre más apertura eh cuesta más energía o más tiempo para estar seguros.
+Student27: Ya en este tema ya como tal el resumen de los cuatro protocolos de consenso lado a lado.
+Student27: Ya puede seguir el compañero, la compañera, perdón.
+Student11: Eh, bueno, gracias.
+Student11: Eh, bueno, mi compañero acaba de mostrar cómo se se ponen de acuerdo, pues, miles de nodos.
+Student11: Ahora, la pregunta es la contraria, o sea, ¿qué pasaría cuando algo sale mal?
+Student11: Entonces, porque normalmente, pues como en un sistema distributivo algo sale mal, un computador se puede apagar, un mensaje se pierde o bueno, alguien hace algún tipo de trampa.
+Student11: Entonces yo voy a hablar de tres cosas que es cómo falla una criptomoneda, cómo aguantan esos fallos y por qué le cuesta tanto crecer.
+Student11: Entonces, eh, bueno, voy a empezar con los tipos de falla.
+Student11: Entonces, los cinco nombres que pues que ustedes ven ahí, pues no nos los inventamos nosotros, son los modelos de fallo de Tarb, que están en el capítulo 8o.
+01:10:00
+Student11: Lo que sí es nuestro son los ejemplos eh de las de la columna derecha.
+Student11: Entonces, el primero es como el más fácil,
+Student27: ¿Qué?
+Student11: que es la caída o el crash, que es básicamente que un nodo se apaga, o sea, si se fue la luz, se dañó el disco o alguien cierra el programa, pues el nodo deja de responder y listo.
+Student11: El segundo es la omisión.
+Student11: El nodo sigue prendido, pero no hace parte pues como de su trabajo.
+Student11: Por ejemplo, recibe un bloque y no se lo pasa como a su vecino.
+Student11: Entonces, Etrium eh que es como un validador que que envía pues como que debe votar, lo que llaman es atestar y no vota, entonces está vivo, pero se le olvida como las cosas que debe hacer.
+Student11: El tercero es de temporización.
+Student11: Él no hace bien su trabajo, pero tarde.
+Student11: Entonces, cada bloque tiene su turno de 12 segundos, pero que eso se llama slot.
+Student11: Y si mi bloque o mi voto llega después de de que pasó el turno, pues ya no sirve.
+Student11: Es como, no sé, es como entregar tarde, bien hecho un taller, pero lo entregué tarde, entonces ya no sirve como de nada.
+Student11: El cuarto es el fallo de respuesta.
+Student11: El no responde a tiempo, pero responde mal.
+Student11: Entonces, un ejemplo puede ser un servidor RPC que le dice como a mi wallet que tengo un saldo que no tengo, o sea, que realmente no es.
+Student11: Y de ese de ese de ese ejemplo hay dos casos que son muy famosos que, bueno, eso lo vamos a ver más adelante del 2010 y del 2013. Bueno, el quinto es como el peor, o sea, el fallo arbitrario o también se llama eh bizantino.
+Student11: Aquí el nodo puede hacer cualquier cosa, incluso puede mentir a propósito.
+Student11: Entonces, un validador que firma dos bloques distintos para el mismo turno o alguien que junta más de la mitad del poder del cómputo para recibir la historia, eso también hace parte de un ataque que fue muy famoso que se llama eh
+Student11: ataque del 51%.
+Student11: Eso, eso también lo vamos a hablar más tarde.
+Student11: Un sistema cerrado como lo como la base de datos de un banco puede suponer que sus servidores solamente se caen porque son del mismo banco, pero una criptomoneda pública es una red completamente abierta, entonces cualquiera puede entrar y no sabemos quién es.
+Student11: Entonces, si tiene se tiene como que diseñarse para el peor caso, que es suponer que algún participante miente a propósito, pueden continuar.
+Student11: Bueno, entonces, ¿cómo se defiende?
+Student11: En Talenbout dice que la tolerancia a fallo se logra con redundancia y nombra tres tipos.
+Student11: Eh, lo curioso es que en esa en la criptomoneda normalmente usan esos tres tipos.
+Student11: Entonces, el primero es la redundancia de información.
+Student11: Aquí está el hash y la y la raíz de, ¿cómo se llama esto?
+Student11: de Merkley que vimos en el bloque de componentes anteriormente.
+Student11: Si alguien cambia un solo dato, o sea, o cambia un solo bloque, el hash cambia y todos se dan cuenta.
+Student11: Pero el hash solo detecta el daño, pero no lo arregla.
+Student11: La reparación viene de pedir a otra copia sana de otro nodo completamente diferente.
+Student11: El segundo es la redundancia de tiempo, es repetir o esperar.
+Student11: Si mi transacción no entra, la vuelvo a enviar y si alguien me paga, no doy el pago por hecho, apenas lo veo.
+Student11: Entonces lo que se espera son confirmaciones, que se monte un bloque encima es como es como esperar que el banco confirme una transacción antes de entregar lo que vendí.
+Student11: El tercero es la redundancia física.
+Student11: Miles de nodos completos guardan exactamente la misma copia del libro y y se y se se apagan 100, pero quedan miles.
+Student11: Bueno, abajo pusimos los números de grupo K tolerante, que es la forma de tan bout de decir cuántas fallas aguanta un grupo.
+Student11: Si los nodos solo se caen con K+ con K+ 1, eh, eso basta.
+Student11: mientras que quede una sola copia viva, ese dato no se repite.
+Student11: Y si pueden mentir, eh, si se puede mentir y decimos por voto, pues necesitaríamos un 2k + 1 para que los honestos ganen el voto.
+Student11: Y si además tienen que ponerse de acuerdo en orden, que es el acuerdo bizantino que mencioné anteriormente, se necesita 3K+ 1. Por eso hablamos de esos dos tercios honestos.
+Student11: Eso explica que al guardar el Lenger es más fácil, basta solamente que tengamos una copia y ahí lo caro es ponerse de acuerdo con el orden de las transacciones cuando hay alguien pues que quiere hacer trampa o o bueno,
+Student11: cuando tenemos tramposos en las transacciones.
+Student11: Podemos continuar.
+Student11: Bueno, ahora lo que sigue, pues básicamente no es teoría, es las criptomonedas han fallado de verdad y cada caso cae en uno de los de los modelos que acabamos de ver.
+01:15:00
+Student11: Como lo leo, pues como en las columnas lo vamos a leer de izquierda.
+Student11: que va del 2010 a el 2020 y el área derecha del 2021 al 2026. Entonces, empecemos con el con la columna izquierda.
+Student11: En el 2010, en el bloque 74,638 de Bitcoin, un error de desbordamiento numérico, un overfow, un overflow permitió crear muchísimas monedas de la nada.
+Student11: Esto es un fallo de respuesta.
+Student11: El el software respondió algo que no debería y se corrigió con una nueva versión que se descartó pues que descartó como esa parte de la cadena.
+Student11: En el 2013 la red de Bitcoin se partió en dos.
+Student11: Entonces unos noos usaban una base de datos y la otra versión y y los otros eh lo que hacían era usar la versión vieja.
+Student11: Entonces, un bloque grande fue aceptado por unos y rechazados por otros.
+Student11: Por un rato pues hubo como dos cadenas y otra vez falló, hubo un fallo de respuesta que fue un book y no un ataque.
+Student11: En el 2016 pasó lo de lo de Dao en Etherum, que era un contrato inteligente con un error y le sacaron pues como todos los fondos y la comunidad decidió hacer como un hard f*** o eh también cambiar,
+Student11: o sea, lo que hicieron ellos fue cambiar las reglas para devolver todo el dinero.
+Student11: Lo que no tuvieron de acuerdo fueron que las cadenas originales pasaron pues pasaron a ser de Etherum Classic y ahorita pues nació pues Ethereum Classic en ese mismo año y en ese mismo año hubo ataques de negación de servicio en la época de una de una conferencia en
+Student11: Shangai.
+Student11: En el 2020 ellos mismos sufrieron un ataque, el ataque del 51% que alguien con mucho poder de cómputo recibió miles de bloques y ese sí es un fallo de bizantino de manual.
+Student11: Y también en el 2020 se cayó Infura, un proveedor con muchas wallet que usaban para que usan pues para hablar con Etherum y la cadena siguió funcionando bien, pero las wallets y algunos eh exchargers se quedaron sin servicio.
+Student11: Entonces ese tema pues esos fueron como los casos como más relevantes de pues como de fallos que hubo pues de eso pueden seguir.
+Student11: Bueno, eh bueno, todo eso nos lleva a a los puntos únicos de fallo.
+Student11: El profesor los definió como elementos que si fallan se caen por completo, se cae por completo la solución.
+Student11: Y usamos el mismo formato de tabla que él pidió, que fue componentes, porque es crítico cómo darle resiliencia y transparencia y qué transparencia se ganaría.
+Student11: Pues como en esto, el protocolo peer to peer en sí no tiene un punto único de fallo, pero el ecosistema real sí tiene varios.
+Student11: Esos están al borde en lo que rodea la cadena.
+Student11: El primero es el proveedor de RPC único como infusura.
+Student11: Infura no, infura.
+Student11: Si la wallet solo habla con infura y infura se cae, la wallet no se ve en la red, aunque la red esté perfecta.
+Student11: ¿Cuál sería la solución?
+Student11: pues usar varios proveedores a la vez que que es como la réplica activa.
+Student11: Con esto ganaríamos como la transparencia de ubicación y de réplica al usuario porque realmente a este no le importa qué servidor está hablando, simplemente que le funcione.
+Student11: El segundo son los pulls de minería.
+Student11: Entonces dice que tres puls decide cerca de de 62% de los bloques de Bitcoin.
+Student11: Aquí la resiliencia es que el minero puede cambiarse de pool en caliente sin pagar absolutamente nada.
+Student11: Y el tercero son los puentes entre cadenas, son los que mueven monedas de una red a otra y muchas veces eh o muchas veces pocas claves custodian todo el como toda la red.
+Student11: En el 2022 pues roban ese puente de running justamente así y la solución es tener más firmeza o más firmantes y que sean independientes.
+Student11: El cuarto es el cliente dominante.
+Student11: Get está entre el 43 y el 50% de los nodos de ejecución de Etherum.
+Student11: Si GET tiene un book, la mitad de la red lo tienen lo tienen al mismo tiempo.
+Student11: Por eso se promueve la diversidad de clientes, que es lo que salvó a la red en el caso de PIS.
+Student11: Eh, y abajo, como lo podemos ver, está como el mejor ejemplo de fallo en el borde, que es eh by Bit.
+Student11: En el 21 de febrero del 2025 se robaron 1.5,000 millones de dólares y todo comenzó por la laptop de un desarrollador.
+01:20:00
+Student11: Ninguna cadena falló.
+Student11: El candado era perfecto, pero dejaron la llave en un mal lugar.
+Student11: Podemos seguir.
+Student11: Bueno, el trilema.
+Student11: Bueno, elegir uno de los dos.
+Student11: Bueno, eh, pensemos en la escabilidad.
+Student11: Vitalic Buteri es el creador de Etherum, lo explicó como un trilema.
+Student11: Una cadena quiere ser descentralizada, segura y escalable, pero en la práctica es muy difícil tener esas tres al mismo tiempo.
+Student11: Entonces, eh uno escoge dos.
+Student11: Bitcoin, por ejemplo, escogió descentralización y seguridad.
+Student11: El precio es como la velocidad.
+Student11: Entonces, si podemos ver podemos ver los números, Bitcoin hace unas siete transacciones por segundo y Ethereum a entre 22 y 24. Visa en el 2017 ya tenía capacidad para más de 65,000 mensajes por segundo.
+Student11: ¿Y por qué no hacen los bloques un poquito más grandes y ya?
+Student11: Pues porque los bloques más grandes exigen más discos, más redutor para correr un nodo.
+Student11: Entonces menos gente puede tener un nodo en su casa y la red se centraliza, se arregla una punta del triángulo y pues básicamente se daña la otra.
+Student11: Eh, la salida que se usa hoy es escalarlo por capas.
+Student11: La cadena principal da la seguridad como un juez y una segunda capa como Lightning en Bitcoin o los Rulups en Etherum.
+Student11: Procesan el volumen grande y después anota solamente como el resultado de la cadena.
+Student11: Es como una cuenta, es como una cuenta de tienda de barrio.
+Student11: Una anota todo en un cuaderno y paga una sola vez a fin de mes.
+Student11: Básicamente es eso.
+Student11: Pueden continuar.
+Student11: Bueno, y bueno, todo esto tiene pues un costo de energía según el índice de Cambridge en el en la lectura del 8 de noviembre del 2026, Bitcoin consume unos 165 TW hora al año.
+Student11: Es un estimado central, o sea, es el modelo da un rango entre 86 y 316. Etterum cuando pasó de prueba de trabajo a prueba de participación redujo su consumo de electricidad en un 99.9,
+Student11: bueno,98% según el informe de CRI del 2022. Y si comparamos por transacción un sistema de PBFT o un RAFT, eh gasta pues alrededor de un julio de transacciones, mientras Bitcoin gasta de orden de 1000 millones de julio de julios,
+Student11: pues porque Bitcoin eh pues acepta como estos gastos porque la prueba de trabajo convierte energía en seguridad.
+Student11: Para atacar la red hay que gastar más electricidad que todos los honestos juntos.
+Student11: Entonces, ese es el precio que pues de un consenso abierto entre desconocido sin permiso.
+Student11: Puedes continuar.
+Student11: Santi, ¿puedes pasar la diapositiva?
+Student11: Bueno, ya para cerrar, pues esas son como las conclusiones.
+Student11: En arquitectura es un peer to peer en la operación, pero con el arranque y el borde centralizados.
+Student11: En acoplamiento es flexible entre paredes, pero alto entre wallet y proveedor RPC.
+Student11: En transparencia, pues oculta la ubicación y la migración, pero expone la finalidad a propósito para que el usuario sepa cuando su pago es completamente seguro.
+Student11: En componentes, un ledger replicado, bloques encadenados por hash y el árbol de Merkle y Mempul.
+Student11: En sincronización, usa orden lógico en vez de un reloj común con consenso bizantino y en fallos está diseñado para fallos arbitrarios y sus puntos débiles están en el borde más no en el protocolo.
+Student11: Entonces, con esto pues volveríamos a la idea principal de la exposición, que es que las piezas ya existían desde los años 80 y 90 y lo nuevo del Bitcoin no fueron las piezas, sino que fue lograr un consenso abierto entre nodos que no se conocen y que no puedan mentirse,
+Student11: que no puedan hacerse trampa entre ellos.
+Student11: Entonces, bueno, ya con eso terminaríamos.
+Student11: Eh, continúa.
+Student11: Bueno, les dejamos como esa esa pregunta como en la pantalla, pero no sé si tenemos tiempo, que es realmente pues es realmente descentralizado algo que depende de tres puls y un proveedor de RPC.
+01:25:00
+Student11: Y ya eso es todo.
+Teacher: Dale, jóvenes.
+Teacher: Bien.
+Teacher: Eh, ¿me escuchan ahí?
+Teacher: ¿Cierto?
+Teacher: Dale.
+Teacher: Muy bien.
+Student22: Sí.
+Teacher: Tengo Bueno, una pregunta.
+Teacher: ¿Por qué Student27 dentro de la exposición estaba diciendo de que ya habíamos visto algoritmos de consenso, algoritmos de relojes, si es justo lo que nos hace falta ver del tercer parcial o de dónde sacaste esa información?
+Teacher: Student27 estaba todavía.
+Student22: No.
+Teacher: Sí. Y eh por favor, Student22, comparte las diapositivas en el en el Classroom eh como un anuncio público,
+Teacher: pues de ahí en el tablón para que los compañeros lo tengan ahí de de referencia.
+Teacher: ¿Listo?
+Student22: Eh, profe,
+Teacher: Y se voló Jon.
+Student22: lo de la de lo del lo que faltaba es simplemente algo como mención, que cosas que hemos mencionado en la clase, ¿no?
+Student22: hemos eh atacado directamente solo como cosas que hemos mencionado, o sea, no como que las hemos visto completamente.
+Teacher: Pero es que creo que no hemos hablado de eso.
+Teacher: Es más, algoritmos de consenso, el los problemas bizantinos desafortunadamente hacen parte del tercer parcial y todavía no hemos llegado hasta allá.
+Teacher: Pero no pasa nada.
+Teacher: O sea, si quisiera saber es de dónde sacaron el discurso de que ya lo habíamos
+Student22: Eh, pues yo utilicé mucho para la investigación de toda esta exposición y nuestros compañeros también la
+Teacher: visto.
+Student22: utilizaron, el notebook y ahí salía mucha información acerca,
+Teacher: Sí.
+Student22: pues como que lo mencionaba, entonces esa fue una de las partes que la mencionaba, entonces también por eso lo mencionamos.
+Teacher: Okay.
+Student22: Tal vez ese fue como el error.
+Student11: A mí, por mi parte, a mí por mi parte, o sea, todo lo que investiga hablaba como de los algoritmos bizantinos, entonces porque realmente es tolerante,
+Teacher: Sí.
+Student11: pues como a los fallos bizantinos.
+Student11: Entonces, por mi parte, a mí me tocó que estudiar el algoritmo bizantino como para poder entender como lo de los honestos y lo de los tramposos.
+Student11: Entonces tocaba que investigarlo.
+Teacher: Dale, listo.
+Teacher: No,
+Student22: Sí,
+Teacher: no, no hay
+Student22: yo algo que hago yo algo que hago mucho para esta clase es yo con el es que el notebook que usted nos dios y sirve
+Teacher: problema.
+Student22: mucho.
+Student22: Entonces,
+Teacher: Sí.
+Student22: yo yo también lo he estado alimentando con las nuevas clases.
+Student22: Eh, yo creo que lo hemos mencionado en alguna en alguna clase y tal vez el notebook me lo terminó mencionando y
+Teacher: Okay.
+Student22: eso fue algo pues eso terminó siendo parte de la investigación para la exposición.
+Student22: Entonces, por eso lo
+Teacher: Realmente realmente realmente hacen parte como de de esa generalidad y
+Student22: mencionó.
+Teacher: muchos documentos, libros, por ahí vi que pusieron como referencia el tenen bound y todo.
+Student22: Sí.
+Teacher: Me parece bien, pero pues solamente me quedó ahí la inquietud de que el profe está estuvo hablando y yo fue madre, no me acuerdo de haber pasado el capítulo 3 sin antes estoy en este momento preparando cómo voy a evaluar
+Teacher: el capítulo 3 la tercera parte del curso.
+Student22: con nuestra exposición, profe.
+Teacher: Sí, ya no, ya se da por dado según eso.
+Teacher: E nada, no, muy buena la exposición, chévere.
+Teacher: Se demoraron la hora y media que tenían, me pareció fabuloso.
+Teacher: La profundidad del de la exposición también me pareció bastante buena.
+Teacher: Eh, ahí se notó en algunos casos de que estaban leyendo, pero pues digamos que hace parte como de ese de ese aprendizaje.
+Teacher: Les recomiendo que sigan practicando,
+Student22: Ah.
+Teacher: sigan utilizando la no hagan.
+Teacher: Sigan utilizándolo para enriquecer eh el conocimiento y si encuentran cosas que no conocen, así como dice Student11, eh me tocó aprender, me tocó entrar investigar porque pues todo hablaba de eso, entonces me toca.
+Teacher: Así es como aprendemos, ¿cierto?
+Teacher: Si hay un concepto que que que se termina siendo común dentro de de nuestro discurso o dentro del tema, pues vamos a tener que ir a profundizar de manera particular para poder entender y poder explicar bien ese concepto.
+Teacher: ¿Listo?
+Teacher: Eh, nada, me parece chévere y nada, nos v comparte, por favor, Student22,
+Student22: Sí,
+Teacher: el el la diapositiva y eh
+Student22: señor.
+Student22: Ya la subo.
+Student22: Muchas gracias.
+Teacher: nada, creo que eso es todo.
+Teacher: Nos vemos entonces el martes para la segunda exposición.
+Student22: Listo, profe.
+Student22: Muchas gracias.
+Student22: Eh, la nota la sube ya ahorita o no.
+Teacher: No, no, eso la voy la voy analizando y lo voy revisando.
+Student22: Ah, bueno, no problema.
+Student22: Muchas gracias.
+Student22: Hasta luego.
+Teacher: Vale,
+Student4: Luego, profe.
+Student11: Gracias, profe.
+Student11: Hasta luego.
+Student4: Gracias.
+Student4: M.
+Student11: không?
+Teacher: hasta luego.
+Teacher: No.
+La reunión finalizó después de 01:30:04 👋
+Esta transcripción editable se generó automáticamente y puede contener errores. Los usuarios también pueden cambiar el texto después de que se cree.
+

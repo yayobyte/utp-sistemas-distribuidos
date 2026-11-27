@@ -1,0 +1,742 @@
+Hora de inicio de la reunión: 2026-11-24 18:30 GMT-5
+Asistentes
+Student1, Student2, Student4, Teacher, Student5, Student6, Student7, Student8, Student9, Student10, Student11, Student12, Student13, Student15, Student17, Student18, Student19, Student21, Student22, Student23, Student24, Student25, Student26, Student27
+Transcripción
+Teacher: Listo, jóvenes.
+Teacher: el escenario de ustedes.
+Student5: Muchas gracias.
+Student5: Listo.
+Student5: Un favor.
+Student5: Y disculpen esto por acá arriba tenía una cosita que sea presentar.
+Student5: Ah, ya la vi.
+Student5: Eh, ¿están viendo pantalla?
+Student5: Me confirman, por favor, si el audio está bien.
+Student8: Sí, compañero.
+Student5: Listo.
+Student5: Muchas gracias.
+Student5: Bueno, entonces muy buenas noches.
+Student5: Me presento, mi nombre es Student5 y en esta oportunidad vamos a tener vamos a hablar de las aplicaciones Serveles.
+Student5: Ya, pues a continuación cada uno de mis compañeros irá presentando en su momento.
+Student5: La invitación pues para antes de iniciar la temática fondo es como hacer una analogía, ¿sí?
+Student5: Como entender de una forma más general o de una forma más amigable lo que viene siendo Serbeles, qué es lo que resuelve, qué es lo que hace.
+Student5: Imaginémonos eh que tenemos una receta de la abuela, ¿cierto?, en un papel y sabemos que con esa receta pues nos va a ir bien, pero no tenemos los recursos financieros, no tenemos los eh recursos físicos tampoco para montar un
+Student5: restaurante, para alquilar un salón, que tenemos, nada, está totalmente vacío ese orden de ideas, digamos que hacemos un esfuerzo grande y partimos a alquilar un salón, un qué pena, un local,
+Student5: compramos amos los insumos y nos metemos a cocinar.
+Student5: Pero no solamente se trata de cocinar, sino que también se trata de mantener la cocina, ¿cierto?
+Student5: Nosotros tenemos la receta, bien, sabemos cocinar, sí, sabemos mantener la cocina, no necesariamente.
+Student5: En ese mismo orden de ideas, Cveles, lo que nos ayuda y nos brinda es esa solución que nos dice, vean, yo le dispongo de local, yo le dispongo un cocinero y yo le dispongo de los recursos o de los
+Student5: servicios, por ejemplo, la lacena, por ejemplo, el cuarto frío, una nevera, todo eso dice Servelis, yo lo dispongo, yo se lo suministro y los y lo pongo y la parte más importante es él dice, "Yo los administro." Esa es como una idea general,
+Student5: ¿cierto?
+Student5: de lo que nos vamos a encontrar de que es serveles.
+Student5: Ahora sí, en nuestro campo, ¿a qué se refiere o a qué?
+Student5: Pues eh haciendo la analogía que estábamos hablando, evitamos comprar o alquilar un servidor.
+Student5: Sí. Ah, bueno, en la analogía, la receta de la abuela, ese papelito viene siendo nuestro código, nuestra aplicación y el salón, el el local, todos los servicios, la nevera, el cocinero,
+Student5: todo eso viene siendo serveles, que en sí, ya vamos a verlo más adelantico, pero tengamos una idea por el momento que es como eh es cómputo en la nube, como por así decirlo, entre comillas, es un servidor en la nube,
+Student5: es que no se evita comprar o alquilar, ¿cierto?
+Student5: Eh, puede ser que compremos algo muy grande y no lo usemos o que alquilemos y tampoco se use.
+Student5: Igual ya está y toca pagarlo.
+Student5: En el caso de que eh compremos debemos de de instalar y mantener debemos de mantener eh parches, seguridad, la base de datos, todo eso va a caer sobre nuestra responsabilidad.
+Student5: Y como les decía anteriormente, porque tengamos nuestro proyecto, nuestro código, no quiere decir de que tengamos un conocimiento muy amplio sobre servidores.
+Student5: Dimensionallo para el pico de uso.
+Student5: En este eh es una cosa, es un plus que tiene desde mi eh sí, desde mi punto de vista, pues lo vi así.
+Student5: Realmente es algo que favorece mucho la decisión de optar por serless.
+Student5: Ahorita lo mencionamos, pero hace énfasis en que eh podemos eh, ¿cómo decirlo?
+Student5: Adquirir el servicio poquito pequeño, justo a la medida, pero en un pico de uso que hay muchas peticiones, nuestros clientes se por alguna publicación se se multiplicaron por 10, por 100.
+00:05:00
+Student5: El mismo escala eh el servidor y da servicio a todos para que no sean a quedar colgados.
+Student5: Otro problema de los que resuelve es pagar aunque esté eh ocioso.
+Student5: Es decir, lo que decía acá, si lo compramos, lo alquilamos y no se usó igual nos va a tocar pagarlo.
+Student5: Y acá va de la mano con el que hablamos ahorita, dimensionarlo.
+Student5: Nos toca escalarlo a mano.
+Student5: Todo esto es lo que resuelve serveles.
+Student5: Eh, vamos a ver qué es Serverless.
+Student5: Serves es un modelo de computación en la nube en la que el proveedor se encarga de administrar los servidores, el escalamiento y el mantenimiento, mientras que el usuario solo proporciona su código y apaga y paga por el tiempo de ejecución.
+Student5: en una forma muy eh muy abrevia es esto, lo que estábamos hablando ahorita y lo que les estaba describiendo.
+Student5: Sí, eh serveles implementa eh, ¿cómo decirlo esto?
+Student5: Modelos de de ejecución y de los servicios que vamos a usar.
+Student5: Fast Function Function as a service permite ejecutar funciones o fragmentos de código en la nube sin administrar servidores.
+Student5: Esto lo que quiere decir es que podemos ejecutar nuestro código sin tener un servidor físico.
+Student5: Bueno, aquí hay algo importante.
+Student5: Ya lo vamos a mirar.
+Student5: Serveles, pues como su nombre lo indica, no, no me voy a adelantar.
+Student5: Eh, cuando decimos que se va a administrar servidores, es la parte importante que les decía ahorita, todo eso lo va a administrar Serveles y no necesitamos nosotros eh tener un conocimiento muy amplio, pero si si necesitamos saber del tema,
+Student5: pero como les digo, eso lo hace el servicio que adquirimos.
+Student5: Bas a service eh ofrece servicios de backen listos para usar como bases de datos, autenticación y almacenamiento sin internet que desarrollaros desde cero.
+Student5: Aquí es como cuando nosotros usamos librerías, ¿cierto?
+Student5: o cuando de pronto realmente esto podemos asociarlo mucho al consumo de APIs.
+Student5: Es decir, si necesitamos implementar algo, pues menor idea no es iniciar desde ser un desarrollo, sino aprovechar lo que ya tenemos a la mano, usarlo y el caso pues mejorarlo, pero no iniciar desde cero.
+Student5: características.
+Student5: El cómputo está separado del almacenamiento y eso va relacionado en parte con estos dos conceptos, eh, production asa service y el backend asa service.
+Student5: ¿Qué es lo que hace esta parte?
+Student5: Bueno, esta característica lo que nos permite es que podamos separar el código de de la base de datos y esto nos da una un mejor mantenimiento porque así si la base de datos crece es independiente del código.
+Student5: El código puede ser el mismo, pero la base de datos va a crecer y el código se va a mantener o caso contrario, el código va a crecer la base de datos va a ser pequeña.
+Student5: Entonces, nos permite aumentar uno conservando el tamaño del otro.
+Student5: El código se ejecuta sin que el usuario asigne recursos.
+Student5: No va a depender de nuestra eh los recursos de nuestra máquina, ni la RAM, ni la GPU, ni la CPU, ni el disco.
+Student5: Todo eso es lo que nos va a suministrar Serveles.
+Student5: Se paga por lo que se usa, no por lo que se reserva.
+Student5: Y esa es la característica que les estaba mencionando ahorita.
+Student5: Eh, ¿qué va eh?
+Student5: O sea, la característica les mencioné ahorita, pues que la pasamos es que es de un escalamiento automático, es decir, no vamos a reservar entre por así decirlo, un paquete muy grande cuando nuestro aplicativo es pequeño,
+Student5: pero nuestro aplicativo es pequeño y en algún momento un pico de usuarios, automáticamente él se escala.
+Student5: Ahora lo que le decía sobre el mito del nombre, eso genera pues un poco como de debate en en el campo porque traduciéndolo al español literalmente Serveles es sin servidor,
+00:10:00
+Student5: pero no está haciendo énfasis en que no exista un servidor.
+Student5: lo que está diciendo y la parte importante que le decía al inicio es quién administra el servidor, quién tiene esa responsabilidad.
+Student5: Entonces esa responsabilidad se nos quita a nosotros de la mano y se es transferir hacia ellos.
+Student5: Entonces, cuando dicen serveles sin servido, se refiere a esa responsabilidad de quien administra.
+Student5: Bueno, esta línea del tiempo no son fechas exactas porque pues eh no hay fechas exactas, sino como apojeos de de tecnología, avances tecnológicos.
+Student5: Ustedes son como booms en los momentos en los que se presentando.
+Student5: Eh, hasta mediados de los 2000 servidores propios.
+Student5: Acá es donde iniciamos.
+Student5: Como les decía anteriormente, éramos responsables de toda la infraestructura.
+Student5: como tal, mantenimiento, seguridad y parches.
+Student5: Luego pasamos a las máquinas virtuales.
+Student5: En las máquinas virtuales eh se descentraliza un poco esos servidores físicos propios de cada uno.
+Student5: Inicia Amazon Institute 2 en el 2006. Ya vamos a hablar sobre las sillas.
+Student5: Infraestructura como servicio.
+Student5: Google App Engineer 2008. PAS, plataforma como servicio, inicio del 2010, bas 2012, el nombre, esto salió pues en un, ¿cómo se dice?
+Student5: en no una prensa, no, eso fue una una noticia, una feria pues por así decirlo, de de tecnología en donde salieron a dar el nombre y fue cuando generó tanto conflicto pues en en respecto al nombre que tenía y la traducción que tenía pues literalmente.
+Student5: Y en lo que estamos actualmente es AWS lambda, que esto es lo que lambda, ahorita un compañero va a hablar.
+Student5: En resumen, es como lo que eh consumimos por eventos.
+Student5: En el 2011, eh, National Institute of Standard and Technology lanza o, bueno, ellos fueron a los encargados como de decir, estas son las normalizaciones, estas son como capas de de cómputo y son con las que existen.
+Student5: Pero como les digo, fue en el 2011. Y Serveles como, bueno, Serveles como concepto no es una capa, ¿cierto?
+Student5: No hace parte de de estas de las capas oficiales, sino que nace después.
+Student5: Eh, la ti infraestructura, máquinas virtuales, red de almacenamiento, instalamos el sistema operativo, todo lo demás.
+Student5: Ah, que el sistema operativo y todo lo demás.
+Student5: Ejemplo, Amazon y C2.
+Student5: Eh, pas, una plataforma lista para usar.
+Student5: Subimos las aplicaciones, ejemplo, Google appel, eh Heraku, ISAS, que es como el que más se usa, el que pues más ejemplos podemos tener, es el software terminado y solo le damos uso, ejemplo,
+Student5: Gmail y el paquete Office, eh, FAS y bas, que son los que hablamos ahorita inicialmente, como les decía acá, aparece después de estas estas capas oficiales que lanzaron.
+Student5: Por eso se consideran capas nuevas, pero no son estrictamente eh cómputos, estructuras de cómputo.
+Student5: Acá hay un comparativo de la diferencia entre las capas.
+Student5: Si bien acá, como les decía, no es una capa, pero pues sirve importante la diferencia entre quién administra qué, quién tiene la responsabilidad sobre qué.
+Student5: Entonces acá es donde iniciamos en el 2010, servidores propios, ¿cierto?
+Student5: Todo era responsabilidad del programador.
+Student5: Hardware, visualización, sistema operativo, entornos, escalado, aplicaciones, código, seguridad y las guías.
+Student5: El proveedor tiene como responsabilidades hardware la virtualización.
+Student5: Conforme van avanzando, pues las responsabilidades vistas desde parte de nosotros van disminuyendo.
+Student5: El bas proveedor tener hardware, la red, virtualización, sistema operativo y entorno de ejecución.
+Student5: Y el FAS eh que viene siendo el Servel, eh tiene como el proveedor tiene todos los eh las responsabilidades y nosotros solamente el código o o la aplicación.
+00:15:00
+Student5: Y finalmente pues el SAS que sí es como viéndolo de una manera es como consumir, ¿cierto?
+Student5: Estamos consumiendo algo que ya no ya está terminado.
+Student5: Un momento.
+Student5: Qué pena.
+Student5: Yo creo que una imagen se me perdió acá.
+Student5: Cuando qué pena haberme devuelto cuando estábamos hablando acá de funciona service, acá podemos relacionarlo como haciendo un ejemplo a la analogía de ahorita este vendría siendo nuestro cocinero, ¿cierto?
+Student5: Él ejecuta las funciones, pero siempre y cuando haya una petición.
+Student5: Y el backen, el bas, que es el backend NASA Service, vendría siendo lo que les decía anteriormente, esos servicios que tenemos disponibles.
+Student5: En el otro caso pues estáamos hablando, ¿cierto?
+Student5: De de una lacena, un cuarto de fríos y, en fin.
+Student5: Listo.
+Student5: Eh, el BAS se parece al SAS.
+Student5: Esta parte es curiosa, ¿cierto?
+Student5: Ahorita estábamos diciendo que el BAS son los servicios y lo están comparando con un SAS, que un SAS entrega todo un ser terminado.
+Student5: Mientras que acá lo estamos consumiendo ya en en el frontend, acá lo estamos consumiendo, como les decía ahorita, por medio de apps a través de la del backing, pero en esencia pues es lo mismo, simplemente cambia la forma en que se están consumiendo.
+Student5: ¿Listo?
+Student5: Y para terminar, eh una tabla comparativa de que se puede subir y qué corre en paz, en la plataforma como servicio, perdón, y en en Cerveles que subimos una aplicación completa,
+Student5: funciones pequeñas independientes, cuando corre siempre encendida, esperando peticiones, eh solo cuando ocurre un evento escalado, lo configuras tú, ¿cuánto cuántas instancias necesitas?
+Student5: Automático, incluso hasta cero.
+Student5: Esto de cero, pues es relativo, ¿sí?
+Student5: No quiere decir que se tiene algo ahí, nunca se usa y está pues sin consumo, sin usarse, ¿no?
+Student5: Realmente puede usarse, si bien no está funcionando el código, eh, la aplicación, ¿cierto?
+Student5: Porque no hay ninguna petición, pero puede estar funcionando la base de datos, ¿cierto?
+Student5: porque si no pues no tendríamos eh tenemos esa información eh guardada y el cobro por tiempo encendido, aunque esté ociosa, viene siendo lo que hablamos ahorita, ¿cierto?
+Student5: Use o no se use se paga y por ejecución acá nuevamente pues reitero, ¿no?
+Student5: Que decir es que tenemos el servicio y nunca si nunca se usó no pagamos ni un peso, ¿no?
+Student5: O sea, el servicio pues que están diciendo que es por ejecución es respecto a esas peticiones que se ven, pero de fondo tenemos otros servicios que también adquirimos con ellos y por eso sí nos van a cobrar, como el ejemplo que les daba,
+Student5: la base de datos.
+Student9: Listo.
+Student9: Buenas noches.
+Student9: ¿Se me escucha bien?
+Student5: Sí, compañero.
+Student9: Listo.
+Student9: Mi me presento.
+Student9: Mi nombre es Student9 y pues yo les voy a presentar la parte de cómo funciona Serverlers por por dentro.
+Student9: Siguiente apoyado, por favor.
+Student9: Bueno, entonces nosotros ya vimos qué es server y de dónde viene.
+Student9: Ahora lo que vamos a ver es qué pasa por dentro, o sea, qué ocurre desde que un desde un evento hasta que el sistema responde.
+Student9: Para eso pues vamos a ir resolviendo cuatro preguntas que están arregados a los cuatro apartados que están viendo.
+Student9: La primera es, ¿qué es una función y que la activa?
+Student9: La segunda es qué hace la plataforma cuando le llega un evento.
+Student9: La tercera es porque la primera llamada suele ser más lenta que los demás y la cuarta hasta dónde escala y cuánto cuesta.
+Student9: Lo que vamos a ver es código y números reales para que digamos no se quede solo en teoría.
+Student9: Entonces vamos a empezar por la parte más pequeña que vendría siendo la función.
+Student9: Bueno, la la función que vendría siendo vendría siendo la unidad más pequeña de despliegue y de cobro.
+Student9: Ejemplo de esto es que tenemos este código donde tenemos una función que recibe un evento que viene siendo una lista de productos y lo que hace con esto es multiplicar el precio por la cantidad para dar un total.
+Student9: Luego de esto, pues, ¿qué pasa?
+Student9: Retorna el total y listo.
+Student9: ¿Qué tenemos?
+Student9: Tenemos un eh algunas características, como estamos viendo en el código, en ningún momento se guarda algún estado.
+Student9: Ella como tal no recuerda nada, simplemente Ah, perdóname, ya se me ve, ¿cierto?
+00:20:00
+Student9: Sí. Listo.
+Student9: Ella como tal no no recuerda nada, simplemente cumple con la responsabilidad que tiene, que cuál vendría siendo en esta eh este ejemplo es calcular el total.
+Student9: Además de eso, eh para esta parte vamos a tomar de referencia todo lo que es AW es lambda.
+Student9: Entonces, también tenemos que tener en cuenta el límite de ejecución que es de hasta 15 minutos y que la memoria va de 128 MB hasta 10 GB.
+Student9: Luego, si comparamos lo que ya conocemos, entonces tenemos que el monolito se despliega entero, el microservicio se despliega por dominio y la función se despliega por tarea.
+Student9: por así decirlo, vamos bajando de escalón en escalón hasta llegar a la unidad que vendría siendo la función.
+Student9: Ahora, lo que vamos a continuar es con el disparador.
+Student9: La función como tal, ella siempre se encuentra de cierta forma o colequialmente, pues le va a decir así, se encuentra dormida.
+Student9: Lo que la despierta es un evento.
+Student9: A eso que la activa se le llama disparador o trigger.
+Student9: Entonces, como vemos en la tabla, a la izquierda tenemos lo que pasa en la vía real.
+Student9: Por ejemplo, un usuario pulsa apagar, se sube un archivo, llega un pedido, en el medio, el tipo de disparador a la derecha, como se llama cada proveedor, ya sea en WC o en Asure.
+Student9: Mm, lo importante, o sea, realmente no importa cómo se llame para cada proveedor, lo importante es que los tres tienen el mismo patrón.
+Student9: pasa algo, la plataforma lo detecta, llama la función que necesite y hay que fijarse en la fila de las colas y los tópicos.
+Student9: Siguiente diapositiva, por favor.
+Student9: Esta eh esta fila de los de las colas y los tópicos es la que va a relacionarse con editor y suscriptor, que más adelante se les presentará.
+Student9: Ahora pensemos en un caso completo.
+Student9: Digamos que un usuario sube una foto de perfil, la foto cae en S3.
+Student9: Eso que hace, eso dispara la función.
+Student9: La función crea una miniatura, la guarda y termina.
+Student9: Si ese día solo suben tres fotos, pues la función, ¿qué hace?
+Student9: Se ejecuta tres veces y pare de contar.
+Student9: El resto del día ella no existe, o sea, nadie está pagando por un servidor que se la pasa esperando fotos.
+Student9: Siguiente diapositiva, por favor.
+Student9: Bueno, entonces, ¿qué hace la plataforma cuando llega un evento?
+Student9: Es decir, vamos a mirar lo que es el ciclo de vida.
+Student9: Como vemos en el flujo llega el evento.
+Student9: La plataforma se hace una pregunta.
+Student9: Tengo una instancia libre de esta función.
+Student9: Así.
+Student9: Listo.
+Student9: Entonces, vamos a hacer el proceso lo que es ejecutar, responder y esperar.
+Student9: Cuando dice que no, entonces él tiene que crear todo desde cero, crear un entorno aislado, descargar el código, encender el lenguaje y ahí ya vuelve a hacer todo el proceso que fue con el sí, que es ejecutar, responder y esperar.
+Student9: Es un camino largo, pero hay que tener una cosa en cuenta.
+Student9: Al finalizar, ya sea por el sí o por el no, llega a la misma parte, llega a esperar.
+Student9: Lo que ocurre es que eh cuando quedan esperar, él ya se va a tomar unos minutos, va a tener un tiempo.
+Student9: finalizado ese tiempo, no recibió más evento, lo que va a hacer va a destruir esa instancia, no la va a dejar encendida.
+Student9: Siguiente diapositiva, por favor.
+Student9: Ahora, eh, AWS lo que hace es que, digamos, lo dividen en tres fases oficiales.
+Student9: La primera que es el init donde ella crea el entorno y corre el código fuera del handler, que esto solo ocurre cuando es en Coldstar, que yo les voy a explicar bien que es Coldstar.
+Student9: La segunda es cuando Invoke eh ejecuta la función y ocurre en cada evento.
+Student9: Y finalmente shutdown, que es donde se libera todo cuando ya no se está usando.
+Student9: Yo sé que esto finalmente parece solo teoría, pero pues para fines de entendimiento pues añadí un ejemplo en el código donde como vemos la se crea una instancia que es la conexión a la base de datos afuera del del
+Student9: handler.
+Student9: Esto se hace una sola vez, que vendría siendo solo la parte del init y se reutiliza a partir de ahí en todas las llamadas, mientras que la instancia siga viva.
+00:25:00
+Student9: Si la creamos, digamos que nosotros la vamos a crear dentro, estaríamos abriendo una conexión nueva en cada evento y entonces que tenemos que con miles de eventos esto saldría muy costoso.
+Student9: Siguiente diapositiva, por favor.
+Student9: Ahora sí vamos a hablar de Colst.
+Student9: Básicamente es el costo de preparar el entorno cuando no hay ninguna instancia lista.
+Student9: Yo les voy a hacer una pregunta a ustedes antes de ver pues la parte de los números.
+Student9: Si una función lleva hora sin usarse y alguien la llama, ¿cuánto creen que tarda en responder?
+Student9: ¿Alguno que pueda de pronto intentar responder esta pregunta?
+Student9: Vale, no hay problema.
+Student9: Entonces, como vemos en la comparación y con los valores ilustrativos, en un FSAR, la plataforma tiene que crear todo desde cero, desde el entorno, descargar el código, iniciar el lenguaje, eh correr el Linit y por último ejecutar.
+Student9: Todo eso suma aproximadamente unos 600 milisegundos, ¿cierto?
+Student9: En cambio, en un warm star, que es cuando ya hay una instancia lista, solo se ejecuta la función y son unos 40 milisegundos.
+Student9: O sea, realmente estamos hablando que es más de 10 veces de diferencia y eso realmente un usuario lo llega a sentir.
+Student9: Esto depende mucho realmente del lenguaje.
+Student9: Tenemos, por ejemplo, que Python y Note se llegan a demorar entre 100 y 400 milisegundos.
+Student9: Go y Rus se llegan.
+Student9: Como estos, la compilación de estos es en binarios pequeños, pues es más rápido.
+Student9: En cambio, Java Net tienen que levantar que máquina virtual o tienen que hacer un room más pesado.
+Student9: Estos pueden llegar a tardar.
+Student9: eh desde medio segundo hasta varios segundos.
+Student9: Además de eso, pues tenemos que tener otros factores, factores que pueden llegar a grabar esta situación.
+Student9: Primero, los paquetes grandes con muchas dependencias.
+Student9: Segundo, asignarle muy poca memoria, porque en muchas plataformas entre menos memoria significa también menos CPU.
+Student9: Y finalmente meter la función dentro de una red privada porque esto también agrega tiempo de configuración.
+Student9: Ahora, finalmente, eh, como para no exagerar como un dato importante, AWS dice que los callstar afectan a menos del 1% de las invocaciones en producción.
+Student9: Es decir, es real, ¿cierto?
+Student9: Pero no es que todas las llamadas lo sufran, se nota más es cuando hay poco tráfico o picos repentinos.
+Student9: Siguiente diapositiva.
+Student9: Ahora, ¿cómo vamos a reducir al Colstar?
+Student9: ¿Se puede reducir?
+Student9: Sí, hay varias estrategias, como estamos viendo en la tabla, pero como vemos en la última eh en la última, digo yo, en la columna del medio, cada una tiene como un compromiso.
+Student9: Digamos que la más sencilla es hacer un paquete más liviano, es decir, menos código, menos dependencias.
+Student9: Entonces, digamos que la carga es más rápida.
+Student9: Cuesta trabajo, pero no cuesta plata.
+Student9: Cuesta trabajo en el hecho de que toca hacer una gran optimización, pero no va a costar, no va a tener alto costo.
+Student9: Digamos que también se le puede dar más memoria que de paso, como ya mencioné, hay algunas plataformas donde la memoria es directamente proporcional con la cantidad de CPU que tenemos y la función va a arrancar más rápido, pero cada ejecución va a salir más cara.
+Student9: Luego tenemos la el provision concurrency que vendría siendo que la plataforma te mantiene un número de instancias calientes, listas para responder.
+Student9: Con eso se resuelve casi todo el problema, pero irónicamente se está pagando por instancias encendidas cuando no hay tráfico, que es lo que justamente Serverless quiere evitar.
+Student9: Hay opciones más específicas, por ejemplo, Snapstart, que es en Java WS, toma como por así decirlo una foto del entorno ya iniciado y la reanuda en lugar de empezar desde cero.
+Student9: Los isolates de Cloud Flare workers que ni siquiera crean un contenedor y arrancan en milisegundos a cambio de un entorno más limitado.
+Student9: Y por último, que viene siendo la solución como artesanal, que es un pin programado que llama la función cada pocos minutos para que no se enfríe.
+Student9: Digamos que esto funcionaría medias, aunque tampoco es que sea lo más confiable.
+Student9: Lo más importante en este moment aún no la Lo más importante es saber cuándo vale la pena.
+00:30:00
+Student9: Si la función, ejemplo, proceságenes en segundo plano, el callstar realmente no importa porque nadie está esperando, pero si estamos hablando de una API, hay una persona esperando la respuesta.
+Student9: Ahí sí conviene mitigarlo.
+Student9: Ahora sí pasemos de diapositiva.
+Student9: Hablemos ahora del escalado automático.
+Student9: ¿Cuál sería la regla sencilla?
+Student9: Cada evento simultáneo recibe su propia instancia.
+Student9: Si no hay eventos, no queda ninguna instancia.
+Student9: Como vemos en la tabla, vamos a tomar un ejemplo, que viene siendo una tienda en línea donde a las 3 de la mañana no hay nadie comprando, hay cero peticiones, cero instancias, cero costo.
+Student9: A mediodía hay unas 40 eh 40 al tiempo.
+Student9: Entonces, la plataforma crea 40 instancias, hay 40 solicitudes, ¿cierto?
+Student9: Y luego tenemos un caso que se puede llegar a dar, que es un día sin IVA, donde a las 8 de la noche llegan 3,000 peticiones a la vez.
+Student9: Entonces se tienen que levantar 3,000 instancias en paralelo.
+Student9: En la madrugada vuelve a cero y todo eso sin configurar nada, ni balanceadores, ni reglas de autoescalado, ni servidores de reserva.
+Student9: Eso sí tiene límites.
+Student9: Como yo ya mencioné, estamos tomando de referencia WS lambda.
+Student9: Entonces, en Lambda el tope por defecto es de 1000 ejecuciones concurrentes por región, aunque se puede pues se puede pagar más para que amplíen ese rango.
+Student9: Además crece un ritmo máximo.
+Student9: Estamos hablando de que tiene un hasta 1000 instancias nuevas cada 10 segundos por función.
+Student9: Estamos hablando de que es rápido, tiene un escalado rápido, pero no es instantáneo.
+Student9: Y aquí digamos que viene lo más importante de la diapositiva.
+Student9: Estamos hablando de que se están creando 3,000 instancias.
+Student9: Si esas estamos hablando de que pueden ser perfectamente se pueden estar conectando a una base de datos relacional, son 3,000 conexiones abiertas.
+Student9: La mayoría de bases de datos no aguantan eso.
+Student9: La función escaló bien, ¿cierto?
+Student9: Pero, ¿cuál es el problema ahorita?
+Student9: La base de datos se cayó, se saturó.
+Student9: Entonces, ¿hay soluciones para esto?
+Student9: Sí. Por ejemplo, un pull de conexiones de con RDS proxy, una cola que amortigüe los picos o bases de datos que también escalan solas.
+Student9: Pero la idea es que lo que yo quiero dejar como claro es que no basta con solo escalar la función, sino que hay que pensar toda la arquitectura que hay por detrás.
+Student9: Vamos con la siguiente, por favor.
+Student9: Listo, tenemos la parte del costo.
+Student9: La parte del costo es una de las razones principales por las que se adopta server.
+Student9: Como vemos en la fórmula.
+Student9: El costo tiene dos partes.
+Student9: ¿Cuántas veces se ejecuta la función y cuánto tiempo y memoria consume en cada ejecución?
+Student9: Y esa segunda parte que se mide en gigabytes por segundo que vendré eh por segundo.
+Student9: Entonces, tomando de referencia nuevamente a Wanda, se cobran unos 20 centavos de dólar por millón de invocaciones y unos 0,00 1666 dólares por gigabyte por
+Student9: segundo.
+Student9: Hay una capa gratuita, sí, que es de mensualmente es de 1 millón de invocaciones y son 400,000 GB por segundo.
+Student9: Digamos que estos precios pues van cambiando, ¿cierto?
+Student9: Ahora vamos a la siguiente diapositiva.
+Student9: Tenemos primero el caso, tenemos el caso número A, que es una tienda pequeña, donde acá tenemos 3 millones de invocaciones al mes, cada una de 200 milisegundos y 512 megas.
+Student9: El cómputo da como tal 300,000 GB por segundo, que entra dentro de la capa gratuita que ya mencioné.
+Student9: Entonces, solo se pagan las invocaciones, que sería 3,000ones menos la menos el millón que da mensual, estamos hablando de 2 m0000 por 20 centavos da 40 centavos de dólar al mes.
+Student9: Sale rentable, ¿cierto?
+Student9: sale bien, pero si pasamos a la otra diapositiva, vamos a ver un caso en el que realmente no sale bien.
+Student9: Este es el caso B, lo cual es un servicio con tráfico alto y constante, donde al mes son 100 millones de invocaciones al mes con las mismas características del anterior, pero el cómputo da 10 millones de GB por segundo,
+Student9: quitando los gratuitos son $160 más unos $20 por las invocaciones aproximadamente.
+00:35:00
+Student9: Entonces tenemos que más o menos son 180 al mes.
+Student9: Con este volumen constante un un servidor o un contenedor dedicado probablemente salga más barato que Serverless.
+Student9: Por eso se bueno, por eso decimos nosotros que realmente serverlers conviene más cuando el tráfico es irregular o impredecible y no tanto cuando es alto y estable.
+Student9: Además, una cosa que no se tuvo en cuenta, digamos, a la hora de calcular el precio es que hay costos que se suelen olvidar.
+Student9: El APIGateway, el la parte del almacenamiento, la red, los logs, etcétera.
+Student9: Finalmente, pues vamos con la parte del resumen, ¿cierto?
+Student9: Resumiendo toda esta parte, tenemos finalmente que la función es un código pequeño, no tiene estado, que se activa con un evento, su ciclo es Crear,
+Student5: Yeah.
+Student9: ejecutar, esperar y destruir.
+Student9: El callstar es el costo de la primera llamada y el escalado es una instancia por evento hasta llegar a cero y que se paga por uso, lo cual conviene finalmente con un tráfico irregular, pero no siempre con un tráfico constante.
+Student9: Eso sería todo por mi parte.
+Student9: Amén.
+Student8: Bueno, compañeros, buenas noches.
+Student8: Mi nombre es Student8 y yo voy a continuar hablándoles de de serves.
+Student8: Entonces, vamos a ver serles como sistema distribuido.
+Student8: Eh, entonces, bueno, hasta ahora hemos visto cómo funciona las esas function por dentro.
+Student8: Eh, hemos dado una mirada un poco más cerca y ahora vamos a dar una mirada un poco más de lejos.
+Student8: Entonces, eh vamos a ver eh cómo nos conectamos a decenas de esas functions para formar de verdad un sistema distribuido y cómo todo esto encaja con la teoría que hemos estado viendo en clase.
+Student8: Entonces, todo parte pueden regresar.
+Student8: Ah, se está pasando sola la presentación.
+Student8: Ah, ya.
+Student8: Entonces, todo parte de esta cifra en pantalla es cero bytes de memoria.
+Student8: Eh, entonces entre dos peticiones consecutivas pues no no va a haber una memoria compartida.
+Student8: Entonces, las funciones son estrictamente eh sin estado o stateless eh porque los entornos nacen, se clonan, se distribuyen y se destruyen dinámicamente cuando ya no se necesitan.
+Student8: Entonces, si guardamos, por ejemplo, una variable en RAM eh o un archivo temporal eh en un nodo, pues la siguiente petición del mismo usuario puede crear un nodo, puede ir a un nodo B o a un una function diferente,
+Student8: por así decirlo, que no tiene eh información eh de esa variable, ¿cierto?
+Student8: Entonces, estamos obligados a que cualquier nodo pueda eh atender cualquier evento sin depender de memoria local en las function.
+Student8: Entonces, eh como esas instancias pueden clonarse, destruirse o asignarse, digamos, de manera tan dinámica, es importante que los datos no se pierdan y por eso no se puede almacenar memoria eh entre dos peticiones consecutivas.
+Student8: siguiente diapositiva, por Entonces, surge la pregunta obvia de entonces, ningún sistema real eh mente opera sin datos, ¿cierto?
+Student8: Eh, todos los sistemas que conocemos digamos que dependen de los datos.
+Student8: Entonces, ¿qué le pasa al estado?
+Student8: ¿Dónde se guarda el estado?
+Student5: M.
+Student8: Yeah.
+Student8: Entonces, en Serverless eh aplicamos una separación entre el cómputo efímero, que es el que realiza toda la parte de procesamiento, y el almacenamiento persistente, que está delegado a servicios externos en la red según eh lo que se necesite.
+Student8: Entonces, puede ser cache en memoria, que es cuando necesitamos compartir sesiones activas o tokens entre functions con lectura muy rápida.
+Student8: Entonces, para esto tenemos herramientas como Redis, que es una base de datos de eh de caché en memoria, es una base de datos en memoria RAM prácticamente, eh una base gestionada que puede ser para todos los registros estructurados,
+Student8: documentos y las transacciones a nivel de negocio que necesitan persistencia a largo plazo o un almacen de objetos que es un sistema de almacenamiento distribuido para los binarios más pesados, ¿cierto?
+Student8: cuando tenemos videos de muchos gigas o demás.
+Student8: Entonces, eh este es un eh buen recurso para toda la parte de preservar el estado, ¿cierto?
+00:40:00
+Student8: Entonces, acá vemos esos esos tres ejemplos puntuales de cómo vamos a tercerizar la memoria eh para conservar, digamos, una especie de estado en las funciones.
+Student8: Entonces, la potencia de serverless, siguiente diapositiva.
+Student8: Eh, listo.
+Student8: La potencia de serverless e radica como sistema de distribuido, radica justamente en lo que el compañero nos mencionaba al principio principio, principio de que digamos que es una
+Student8: arquitectura que no requiere tanta microgestión de los servicios.
+Student8: Entonces, haber sacado el estado de los nodos desbloquea todo el lo que tiene que ver con escalador horizontal del procesamiento, ¿cierto?
+Student8: Entonces, eso es lo que llamamos paralelismo puro.
+Student8: Entonces, primero tenemos una clonación inmediata de las de las función, ¿cierto?
+Student8: Si llegan en eventos al mismo tiempo, pues el orquestador no los pone como hacer una filita y a ir atendiendo evento por evento, sino que puede lanzar n réplicas idénticas de la misma function y como no tienen estado,
+Student8: pues eh digamos que esas todas esas réplicas pueden atender a todas esas a todos esos n eventos y se logra prácticamente cero bloqueantes a nivel de atención.
+Student8: eh porque no hay memoria compartida ni hay bloqueos internos entre las instancias, exceptuando pues lo que veremos más adelante de la el acoplamiento que se produce con la base de datos, pero pues hay algunos mecanismos eh para digamos
+Student8: sortear estas dificultades.
+Student8: Yeah.
+Student8: desaparecen las condiciones de carrera también dentro de los nodos de cómputo y es digamos que una forma en la que vamos a poder soportar cualquier eh requerimiento de CPU eh o de RAM para atender a múltiples usuarios al tiempo,
+Student8: ¿cierto?
+Student8: vamos a poder escalar muy fácil.
+Student8: Y generalmente una estrategia que se usa eh a la hora de almacenar, por ejemplo, sesiones o esto es eh apoyarse en los tokens eh JWT.
+Student8: No sé si si los conocen, pero digamos que es un token que puede va es un token que básicamente lleva eh descrito un objeto de tipo Jason con una firma del servidor para verificar que ese Jason
+Student8: fue escrito por el servidor, ¿cierto?
+Student8: Entonces, como no tenemos memoria dentro de las function, eh lo que podemos hacer es, digamos, también delegar un poquito de esa de esa responsabilidad del cliente asignándole información rica a estos tokens.
+Student8: Entonces, cuando un usuario, por ejemplo, eh realiza una autenticación, lo que podemos hacer es asignarle en su token de autenticación toda la información relacionada a su usuario, su rol, eh datos, digamos,
+Student8: a nivel de cuenta que sean relevantes para la gestión de ese usuario.
+Student8: Y las function cuando recuperan, digamos, ese token de la petición entrante tienen acceso a esos datos.
+Student8: Entonces, la función no se guarda nada, pero digamos que tiene acceso rápido a datos que sean muy importantes para todas las peticiones del sistema, como en el caso de la autenticación, de saber quién es el usuario que me pregunta y todo eso.
+Student8: Entonces, básicamente eh aplica este esta arquitectura de paralelismo puro, ¿cierto?
+Student8: Clonación inmediata, cero bloqueos y el límite real pues está trasladado hacia la capacidad que tengamos de transaccionalidad contra la base de datos.
+Student8: algunas formas de mitigar un poco esto.
+Student8: Eh, bueno, la vamos a ver justo a continuación, creo.
+Student8: Siguiente diapositiva, porfa.
+Student8: Ah, vale.
+Student8: No, eh, bueno, es básicamente vamos a a verlo, pero podemos tener algunas colas de eventos o podemos tener popstop eh para todo el tema de eh manejar este tipo de problemas.
+Student8: Entonces, bueno, ¿qué transparencias tenemos eh como sistema distribuido con serverless?
+Student8: Entonces, hay una transparencia de ubicación, pues porque la invocación a nivel lógico no requiere IPs físicas.
+Student8: Yo No conozco la IP de cada function, de eso he hecho eso escala de forma dinámica y digamos que no bajo mi arquitectura.
+00:45:00
+Student8: Entonces en esta, bueno, no bajo mi detalle en la arquitectura.
+Student8: Entonces de esta forma podríamos decir que eso está completamente desacoplado y que la transparencia con ubicación de la función es total.
+Student8: de escalada y replicación, pues la eh clonación de esas function, como hemos ido viendo a lo largo de esta exposición, es automática y para el cliente es totalmente transparente.
+Student8: Él no sabe eh qué réplica exacta lo atendió, qué función lo atendió, sino que todas tienen un comportamiento idéntico.
+Student8: Entonces, eh esta transparencia pues también es total.
+Student8: En concurrencia, eh tenemos un entorno aislado exclusivo para cada petición.
+Student8: Por lo que les decía, si llegan 1000 usuarios, yo puedo abrir 1000 functions que cada una tienda un usuario, entonces se logra una alta transparencia a nivel de cómputo.
+Student8: Digamos que un una falla en una function no va a afectar más que a ese usuario de esa petición en concreto.
+Student8: Y pues eso también eh le da lo que viene a continuación, que es una tolerancia a fallos eh muy chévere.
+Student8: Entonces, vamos a ver que podemos tener cosas como de reintentos automáticos para la creación de de algún tipo de dato en base de datos o una cola de mensajes fallidos.
+Student8: Eso, pues, como hemos hablado anteriormente, requiere en potencia, que es la capacidad de reconocer una petición igual, ¿cierto?
+Student8: Si una persona, digamos, presiona dos veces un botón, eh podemos entender que esa es la misma petición y el usuario está desesperado, por decir algo.
+Student8: Eh, ¿qué es lo que generalmente pasa?
+Student8: Entonces, podemos implementar eh un sistema que nos permita reconocer este tipo de peticiones y generar en potencia.
+Student8: Y de esta forma podemos implementar reintentos automáticos y una cola de mensajes fallidos para gestionar eh los errores que puedan ocurrir en los function.
+Student8: Entonces, de este lado, pues también las la transparencia frente a los fallos es alta, dado que podamos eh generar reintentos y para el usuario es totalmente transparente este tipo de fallos.
+Student8: siguiente diapositivo, por listo.
+Student8: Eh, tenemos también los mecanismos de difusión.
+Student8: Entonces, ¿qué era lo que veníamos hablando?
+Student8: Finalmente, para coordinar múltiples functions sin acoplarlas en llamadas directas, pues vamos a necesitar lograr un desacoplamiento espacial y temporal importante.
+Student8: Entonces, nos vamos a a apoyar de algo que pues también vimos que era el middle war orientado a mensajes o MOM con dos características, ¿cierto?
+Student8: Entonces tenemos eh para las conexiones que requieren punto a punto de comunicación entre functions, vamos a tener una cola de mensajes que garantizan una entrega única de un solo consumidor y el objetivo es amortiguar los picos bruscos de tráfico o repartir las cargas de trabajo pesadas para no hogar
+Student8: eh la base de datos externa que mencionamos antes.
+Student8: Entonces, una de las estrategias de mitigación que podemos implementar.
+Student8: Eh, por otro lado tenemos los temas o tópicos o editor suscriptor, que es cuando necesitamos eh realizar una difusión de una function a muchas function.
+Student8: Entonces, estas pues entregan una copia simultánea del evento a todos los suscriptores y nos dan una extensibilidad pura.
+Student8: Eh, si ocurre, por ejemplo, una compra, ¿cierto?
+Student8: Entonces, necesitamos que reaccionen en paralelo una function para generar la factura.
+Student8: una function para el inventario, una function que envíe un correo y pues no sé, el día de mañana podríamos tener una una función nueva que haga otra cosa y pues eh en este tipo de mecanismo de difusión podemos agregarla sin ningún problema porque todas
+Student8: las function van a recibir una copia del evento.
+Student8: Entonces, estos son como los dos mecanismos de difusión que tenemos para orquestar eh este tipo de arquitectura eh serverless,
+Student8: eh dado que pues no vamos a tener nada de estado dentro de las eh funciones.
+Student8: y tenemos, por ejemplo, una función que requiere, digamos, que el proceso de datos pase por otra, pues la función no se va a quedar colgada esperando hasta que la otra termine de procesar y responder, sino que en este caso,
+00:50:00
+Student8: por ejemplo, podría utilizar valerse la cola de mensajes para que eh la otra function, o sea, ella genera genera el mensaje, lo envía la cola y da por finalizado su trabajo.
+Student8: Y ahí puede morir esa función hasta que el eh ya pues la otra que está completamente desacoplada puede tomar ese mensaje y terminar de procesar los datos.
+Student8: Listo.
+Student8: Ah.
+Student15: Bueno, buenas noches, compañeros.
+Student15: Pues en yo en esta parte les voy a explicar algunas eh digamos algunos proveedores, ¿cierto?, y que ofrecen cada uno en la práctica y pues qué empresas son conocidas que lo aplican.
+Student5: Bueno,
+Student15: Eh, pues Pues como ya hemos visto, sabemos que este modelo permite ejecutar códigos sin en la NU sin tener que administrar directamente los servidores.
+Student15: Eh, actualmente varias empresas tecnológicas eh nos ofrecen sus propias soluciones como lo son Amazon Web Service, Asure, eh Microsoft y Cloudrare.
+Student15: cada una tiene sus propios servicios y herramientas de integración, pero pues básicamente todas las permiten ejecutar el código para responder a solicitudes o eventos de determinadas áreas.
+Student15: Eh eh ya eh siguiente, porfa.
+Student15: En este caso empezamos con el de Amazon Web Service, que pues eh Amazon Web Service Lambda, que básicamente eh su funcionamiento eh se basa a través de una función que se activa por medio de un evento específico.
+Student15: Eh, por ejemplo, a la hora de validar información o procesar una un archivo o consultar una base de datos, pues esta se activa.
+Student15: Eh, entonces un ejemplo es pues puede ser cuando un usuario su una fotografía, ¿cierto?
+Student15: Car una imagen, ese archivo se almacena en un servicio de Amazon llamado S3.
+Student15: Eh, este almacenamiento es lo que genera el evento y activa automática la automáticamente la función Lambda.
+Student15: Eh, lo que hace esta función puede recibir la información del archivo eh y puedes traer tareas como cambiar de tamaño, generar una miniatura o extraer datos.
+Student15: Eh, también se puede utilizar con APIs en bueno, eh, con APIs para procesar mensajes y ejecutar tareas mediante eventos programados.
+Student15: Eh, básicamente lo que permite AWS pues es programar procesos backend mediante funciones que ejecutan cuando lo requiera la aplicación.
+Student15: Ahora sí, siguiente, por favor.
+Student15: Eh, tema Azur, pues básicamente es similar.
+Student15: eh nos ofrece una solución serveless, pero pues en este caso por medio de Microsoft con con Asur.
+Student15: Eh, como le como mencionaba, su aplicación es parecido a W AWS, ya que también maneja funciones, pero pues en este caso eh se le conocen como triggers o disparadores.
+Student15: Por ejemplo, pues puede ejecutar una función cuando cuando llega una solicitud
+Student5: M.
+Student15: http o cuando se almacen pues un archivo o cuando se recibe un mensaje.
+Student15: Pues una parte clave de Azur es que pues se integra con los servicios con otros servicios de Microsoft como la Bob Storage que es un almacenamiento de archivos o Azur Ioth Hubop que permite
+Student15: gestionar la comunicación con con dispositivos conectados en la a internet.
+Student15: Eh, pues eh otro ejemplo de esos pues puede ser eh una fábrica, ¿cierto?, donde tenga sensores instalados en sus máquinas, donde estos envían información como temperatura, funcionamiento de otros datos.
+Student15: Entonces, lo que hace Asure es recibir estos eventos, los procesa y ejecuta una acción, pues según la condición dada.
+00:55:00
+Student15: Eh, siguiente.
+Student15: Eh, por parte de Google tiene dos eh dos servicios, ¿cierto?, que es Google Chrom Function y Google Cloud.
+Student15: con función lo eh pues hubo un cambio, digamos, de nomenclatura que antes era no más Google Function y pues ahora se es Google Room Functions.
+Student15: Eh, por si se encuentran diferentes en la red, pues básicamente es están nombrando lo mismo debido a que pues manejaban tutoriales que todavía utilizan el nombre anterior.
+Student15: Esto permite pues ejecutar funciones cuando ocurre un evento, como lo decía, eh, donde por ejemplo se sube en este caso a la plataforma de Google Cloud Storage con cuando en este caso el disparador llamada
+Student15: Firebase recibe la determinada acción o cuando llega la información eh mediante la un editor suscriptor que es el sistema de mensajería de Google.
+Student15: Eh, por otro lado tenemos a Cloudrun, que que a diferencia del otro este permite desplegar pues aplicaciones completas mediante contenedores.
+Student15: Es decir, que pues en vez de implementar solo una función puede desplegar todo la aplicar una función podemos desplegar todo el servicio que contiene nuestra aplicación o backen.
+Student15: Por otro ejemplo puede ser crear un API que reciud una página web o desde una aplicación móvil y este se encargue de consultar información, validar los datos o comunicarse con una eh base de datos.
+Student15: H pues ya como en general sería que mientras uno se enfoca en responder eventos es el otro pues permite ejecutar básicamente todo el servicio completo y las aplicaciones eh por medio de los contenedores con siguiente,
+Student15: porfa eh con lowfare workers, pues este sí es un poco más diferente porque trabaja con por medio de de seres en el Edge.
+Student15: Eh, básicamente pues recordando un poco las aplicaciones, pues normalmente se ejecutan en servidores, ¿cierto?, donde están ubicados nuestros datos.
+Student15: Dependiendo pues donde se encuentren estos datos, pues la solitud de viajar un de viajar y pues esto puede ser generar retrasos en la comunicación.
+Student15: En este caso, Cloud lo que hace es un enfoque de permitir que el código se ejecute en una red que ellos tienen a nivel mundial.
+Student15: eh eh donde tiene sus centros de datos, lo que permite pues al usuario realizar una solicitud en menor tiempo debido a que se se ejecuta en un punto cercano donde se realizó la solicitud.
+Student15: Hm.
+Student15: Eh, por ejemplo, podemos utilizarlo para una API utilizando Word para recibir solitudes, validar la información, realizar autenticaciones o devolver respuestas.
+Student15: También podemos modificar solitudes, gestionar eh contenido, ejecutar tareas programadas.
+Student15: Hm.
+Student15: La principal diferencia con las plataformas anteriores, como mencioné, es que se ejecuta en el o sea, básicamente la mayor parte de la lógica están los puntos de red más cercanos al usuario.
+Student15: Siguiente, porfa.
+Student15: Eh, pues acá está una comparación, una comparación en donde podemos observar pues la diferencia de cada proveedor por eh donde podemos ver que AWS Cloud e trabajan principalmente con funciones a partir de eventos o
+Student15: solito es eh por otra parte también eh Google tiene Cloud Run que permite desplegar las aplicaciones y el servicio completo por contenedores o cloud que tiene el enfoque más relacionado con en la
+Student15: ejecución de ex por medio de su red distribuida.
+Student15: Eh, pues a pesar de que todas tienen sus características diferentes, la les se enfoca principalmente en la parte del backend de una aplicación.
+Student15: Eh, siguiente, casos de uso, pues básicamente eh los ejemplos cuidados en el procesamiento de imágenes, eh como lo puede ser, como mencionaba antes, subir Yeah.
+01:00:00
+Student15: la fotografía desde, por ejemplo, desde Instagram, donde se carga la la imagen, el servidor la procesa, recibe ese esa activación y hace el las funciones que que va a encargarse como cambiar la imagen,
+Student15: eh las dimensiones de imagen, crear una versión más pequeña o convertirla en otro formato.
+Student15: Después del procesamiento, pues la imagen se guarda y puede ser utilizada por el para mostrarla al usuario.
+Student15: Eh, otro caso son los backends de las aplicaciones móviles.
+Student15: Por ejemplo, cuando una aplicación quiere registrarnos, iniciar una sesión o modificar nuestro prir, eh el FR necesita comunicarse con un backend.
+Student15: Esa puede ser eh construido utilizando funciones serverless que reciben la solicitudes, validan los datos y se comunican con base de datos.
+Student15: Pues y pues en este caso muestra como los servicios de Amazon, Asur y Cloud pueden encargarse estas operaciones que necesita una aplicación móvil.
+Student15: Siga, porfa.
+Student15: Siguiente.
+Student15: No, ese ya listo ahí.
+Student15: Eh, en este caso, los casos reales, eh, se tiene a Netflix y a Coca-Cola.
+Student15: ¿En qué partes lo utiliza Netflix?
+Student15: Eh, lo usa como trabajar de manera constante pues el contenido multimedia y película y series de video que ellos manejan.
+Student15: Entonces, lo que pasa es que para hacer este procedimiento, eh, estos contenidos deben pasar antes por un proceso para estar disponibles por los usuarios.
+Student15: Para gestionar este este proceso, eh Netflix desarrolla una plataforma llamada eh Stratum, que utiliza la freed pura serv.
+Student15: Eh, en una publicación de Netflix Technology Block del 25 de septiembre del 26 nos describe que Strapton se carga de las funciones relacionadas con el procesamiento multimedia.
+Student15: Entre las funciones encontramos codificación de video, empaquetado, la inspección de archivos y la evaluación de calidad.
+Student15: Eh, por ejemplo, cuando es eh Netflix recibe un contenido nuevo, pues es necesario realizar estos diferentes procesos y preparar los archivos y después su distribución.
+Student15: Entonces, lo que Strum permite la ejecución de las en funciones encargadas de esos trabajos dentro de la infraestructura de Netflix.
+Student15: por parte de Coca-Cola.
+Student15: Tenemos el caso de Coca-Cola Freestyle, que es un sistema de máquinas expendedoras que permite a los nosotros los consumidores, eh seleccionar diferentes combinación de de bebida.
+Student15: Eh, en esta parte se vio eh desde la pandemia COVID-19 donde Coca-Cola desarrolló una solución móvil eh una solución llamada Móvilpur, que permitía seleccionar y servir pedidas seleccionando en su en el móvil.
+Student15: sin necesidad de tocar directamente pues la máquina.
+Student15: En este caso, el server se encuentra eh por medio del artículo que de Amazon Web Service, donde el backen, la solución de de esta eh de esta
+Student15: aplicación se fue desarrollado por AWS y Amazon Apigateway, donde el consumidor selecciona la bebida desde su teléfono.
+Student15: digo, donde donde recibe selecciona la vida de su teléfono, la publicación envía la solicitud al backen, AW, el servicio WS lo recibe y pues se ejecuta la lógica lógica necesaria para
+Student15: procesar y gestionar la comunicación con el sistema de de la máquina para de la máquina para dispensar los el producto.
+Student15: De esta manera, pues el consumidor selecciona la bebida dentro de su dispositivo y la máquina reciolito para preparar el dispositivo.
+Student15: En el documento se muestra que fue una solución fue una solución desarrollada en aproximadamente 100 días.
+Student15: ¿Listo?
+Student2: Eh, muy buenas noches.
+01:05:00
+Student2: Eh, ¿me escuchan?
+Student2: Gracias.
+Student2: Eh, bueno, pues muy buenas noches para todos.
+Student2: Eh, pues yo les voy a presentar como la la parte final de la exposición.
+Student2: Eh, hasta este momento pues ya recorrimos el panorama completo de Serbeless.
+Student2: Empezamos entendiendo qué problema resuelve y el mito de que no hay servidores.
+Student2: Luego entramos a la anatomía interna de una función, su ciclo de vida, el callstar, que es muy importante, y cómo se factura.
+Student2: Y acabamos de ver qué plataformas dominan el mercado y como gigantes como Netflix o Coca-Cola pues lo utilizan en producción.
+Student2: Ahora, en esta última parte quiero que cambiemos el sombrero.
+Student2: Dejemos por un momento el discurso comercial de los proveedores de nube y pongámonos el sombrero de ingenieros de sistemas distribuidores.
+Student2: La pregunta que vamos a responder en los próximos minutos es, ¿realmente es Server la solución para toda?
+Student2: Pues para ello vamos a evaluar sus ventajas reales, sus desventajas críticas, cuándo sí y cuándo no conviene adaptarlo y cerraremos con unas conclusiones What?
+Student2: Ahora entonces empecemos por lo que hace tan atractivo a este modelo.
+Student2: Bueno, pueden devolverla.
+Student2: Eso.
+Student2: Eh, empecemos por lo que hace tan atractivo pues a este modelo.
+Student2: Las ventajas de serveres se pueden condensar en tres grandes pilares.
+Student2: El primero es el pago por ejecución.
+Student2: Amos, recordando que en utility computing eh la idea es comprar es cobrar el cómputo como un servicio público, exactamente como funciona pues la el servicio de la electricidad o del agua.
+Student2: Bueno, pues durante décadas, incluso con la llegada de la nube en la IAS o la Paz, eso se cumplía a medias porque seguíamos pagando por una máquina virtual o un contenedor extendido las 24 horas del día, aunque eh digamos que eso se pagaba siempre,
+Student2: aunque a las 3 de la mañana, digamos, nadie estuviera usando la aplicación.
+Student2: Server les lleva el utility computing al extremo.
+Student2: Cero cobro por la inactividad.
+Student2: Como vimos hace unos minutos en el caso A de la de la tienda pequeña, 3 millones de invocaciones al mes terminaron costando apenas 40 centavos de dólar.
+Student2: Vamos con el segundo pilar que es el escalado automático.
+Student2: En el ejemplo del día sin IVA que también vimos anteriormente, eh, el cual explicó mi compañero, la tienda pasaba de cero peticiones a las 3 de la madrugada a 40 al mediodía y de repente saltaba 3,000 peticiones simultáneas a las 8 de la noche.
+Student2: En una arquitectura tradicional, cliente servidor, tendríamos dos caminos igual de malos.
+Student2: o comprar servidores sobredimensionados para soportar ese pico una vez al año y desperdiciar dinero los otros 334 días o quedarnos cortos y que el sistema colapse justo cuando más ventas hay.
+Student2: Aquí el escalamiento es elástico y horizontal.
+Student2: Cada evento dispara instancias en paralelos y cuando el pico pasa todo vuelve a ser.
+Student2: Desde los objetivos de los sistemas distribuidos, Serveles ataca de frente el objetivo de la capacidad de crecimiento o escalabilidad.
+Student2: Y el tercer pilar eh pues es la eh el tercer pilar es el el de menos administración, que volviendo a la analogía del chef que nos mostraba el al compañero al principio, el desarrollador deja de preocuparse por pues por instalar parches del sistema operativo,
+Student2: configurar balanceadores de carga, renovar certificados o vigilar discos llenos y todo ese trabajo operativo se delega al proveedor permitiéndole al equipo eh pues concentrar todo su tiempo casi que al 100% en el código y la lógica del negocio.
+Student2: Eh, siguiente diapositiva, porfa.
+Student2: Listo.
+Student2: Ahora bien, nuestra exposición se titula aplicaciones serveres y muchas veces cuando escuchamos la palabra pues pensamos únicamente en funciones en el servidor como AWS lambda.
+Student2: Pero hoy en día este paradigma transforma por completo.
+Student5: M.
+Student2: las dos caras de una aplicación moderna que son el front, el frontend y el backend.
+Student2: Miramos primero el lado del del frontend servales, que es el que sostiene a las aplicaciones web modernas, incluyendo las single page applications o spa y las progressive web apps, las PA.
+Student2: Cuando hoy publicamos una interface en plataformas como Versel, Nel Lifi o Cloudfare Page, ya no alquilamos un servidor en jeans o apache en un único centro de datos esperando peticiones.
+Student2: En su lugar obtenemos tres beneficios inmediatos.
+Student2: Primero, un CDN global.
+Student2: Nuestros archivos estáticos como el HTML, el CSS, el JavaScript, las imágenes, pues se replican automáticamente en cientos de nodos repartidos por todo el planeta.
+Student2: Entonces así, si un usuario pues se conecta desde Pereira y otro desde Madrid, cada uno descarga la la pues la interfaz que más le convenga desde un servidor geográficamente cercano y esto pues reduce drásticamente la latencia física.
+01:10:00
+Student2: Segundo, el despliegue atómico que basta con hacer un pus a un repositorio de Git para que la plataforma pues compile y publique una versión inmutable en segundos.
+Student2: Y la ventaja es que si algo sale mal, pues puede volverse a la a la a la versión anterior antes de la instalación, eh, y eso es casi instantáneo y sin tiempo fuera de línea.
+Student2: Y tercero, el computing, que como vimos con Cloud Firewores, hoy podemos ejecutar pequeñas funciones de autenticación, redirecciones o renderizado en el borde de una red y a pocos milesegundos del usuario sin tener que viajar hasta un servidor central en Estados Unidos.
+Student2: Esto es el computing puro aplicado al frontend.
+Student2: Ahora pasemos al otro lado.
+Student2: Miremos el lado del backend serveress que combina fast con bas.
+Student2: Aquí ganamos alta disponibilidad por defecto porque el proveedor replica y distribuye la ejecución de nuestras funciones en múltiples zonas de disponibilidad sin que nosotros tengamos que programar ni configurar manualmente un cluster de respaldo.
+Student2: Esto en términos de nuestra materia eh contribuye directamente al objetivo de fiabilidad porque reduce los puntos únicos de fallo a nivel de infraestructura.
+Student2: Además, pues nos da una salida veloz a producción reduciendo el time to market de meses a días, porque pues nos apoyamos en un ecosistema base en lugar de construir desde cero la gestión de usuarios, el almacenamiento de archivos o la base de datos.
+Student2: Eh, en resumen, en esta diapositiva vemos por qué tantas empresas nuevas arrancan 100% en serverless.
+Student2: Con un equipo muy pequeño pueden desplegar una aplicación global rápida y altamente disponible.
+Student2: tanto en frontend como en backend.
+Student2: Siguiente diapositiva, porfa.
+Student2: Bueno, pero y aquí viene,
+Student5: M.
+Student2: digamos la parte más importante del análisis crítico.
+Student2: En sistemas distribuidos siempre hay una regla de oro y es que no existen los almuerzos gratis.
+Student2: Cada vez que ganamos abstracción y comodidad estamos cediendo control y asumiendo nuevos riesgos.
+Student2: Veamos los cuatro límites críticos del modelo servers.
+Student2: El primero es el arranque en frío o callstar, el cual pues eh mi compañero en la exposición pues lo mostró eh un poco y pues nos mostró mecánicamente qué ocurre cuando no hay una instancia libre y cómo puede añadir desde 100
+Student2: milisegundos en en nodo Python hasta varios segundos en Java o pun net.
+Student2: Pero ahora analicémoslo con ojo crítico.
+Student2: AWS suele decir que el callstar afecta del 1% de las invocaciones en producción.
+Student2: Y ese dato es cierto, pero en promedio global, donde millones de peticiones ocurren sobre funciones muy activas.
+Student2: Pero si tú, por ejemplo, tienes, no sé, una pica con tráfico intermitente o una operación crítica de pago que pues se llama, no sé, cada 20 minutos, entonces pues ese porcentaje de usuarios que sufren esa demora sube bastante y pues si
+Student2: intentas eh eliminarlo usando previous net concurrency, es decir, pagando por instancias siempre calientes, pues acabas rompiendo la promesa principal del servel porque pues vuelves a pagar por recursos ociosos.
+Student2: El segundo límite eh y quizás el más peligroso a mediano plazo es el vendor lockin, es decir, la fuerte dependencia del proveedor.
+Student2: Eh, si recordamos, uno de los cinco objetivos fundamentales de un sistema distribuido es el carácter abierto, eh, que en sí es pues como la importancia de usar estándares que permitan interoperar y migrar sin quedarnos atados a una sola marca.
+Student2: Perdón.
+Student2: Eh, pues en serverales el código de tu función puede ser estándar, por ejemplo, JavaScript o Python, pero todo lo que lo rodea es propietario.
+Student2: El formato del evento que envía la API, el getway, los permisos de Yam, los triggers de los eh los triggers del dinamo de Ben, las reglas del evangur.
+Student2: Si mañana el proveedor sube precios un 40% o sube una caída regional prolongada, migrar toda esta arquitectura de, por ejemplo, de AWS a Google Cow o a servidores propios implica prácticamente reescribir la capa de de integración y de eventos.
+Student2: El tercer límite eh son los límites estrictos de tiempo y recursos, que eh pues vamos a ver a continuación eh con datos exactos en la siguiente diapositiva.
+Student2: Eh, básicamente es que las funciones están diseñadas para vivir poco tiempo y se detienen de golpe si superan el tope.
+01:15:00
+Student2: Y el cuarto reto es la depuración y observabilidad difícil.
+Student2: Es un monolito tradicional.
+Student2: Si algo falla, abres un eh en pues, o sea, normalmente como funciona, digamos los sistemas, pues si algo falla, tú abres un depurador en tu computador, pones un breakp y ves toda la trasa en un solo proceso.
+Student2: En serveres, una sola acción del usuario pues puede atravesar una gateway, disparar la función A, publicar un mensaje en una cola SQS, activar la función B, escribir una base de datos y disparar una función C. Entonces, eh,
+Student2: ¿se acuerdan de la definición de George Coloris sobre sistemas distribuidos que coordinan todo por paso de mensajes y la famosa frase de Lamport de que un sistema distribuido es aquel donde no puede trabajar por el fallo de una máquina que ni sabías que existía?
+Student2: Pues aquí se vive literalmente porque reproducir localmente toda la nube de del proveedor es muy difícil y y rastrear dónde se perdió un evento exige invertir en herramientas especializadas de trazabilidad eh como pueden ser AWCX trade,
+Student2: Cloudwatch o Open Telemage.
+Student2: Siguiente diapositor para todos.
+Student2: Bueno, aquí vamos a profundizar en el tercer límite que acabamos de mencionar, que es el tiempo máximo por ejecución.
+Student2: En esta tabla comparamos cuánto tiempo te permite vivir una sola petición en cuatro plataformas reales de industria, todas bajo modelos de pago por consumo.
+Student2: Miren el contraste tan grande en Versel Functions, eh pintado para el backend ligero de aplicaciones frontend como Next.js, js el PR pro que pues digamos que es el de pago, permite normalmente hasta un minuto para ejecución y en el plan gratuito llega a ser de apenas 10
+Student2: segundos.
+Student2: En Azure Fuctions bajo el plan de consumo estándar, el tope máximo es de 10 minutos y por defecto vienen cinco.
+Student2: Hm.
+Student2: Acá en la AWS Lambda, como mencionó mi compañero, el techo absoluto e inamovible son 15 minutos y en Google eh Cloudrun sube hasta 60 minutos.
+Student2: Eh, y ustedes se preguntarán, ¿por qué esa diferencia tan marcada?
+Student2: Y es porque Cloudr no es fast puro de funciones pequeñas, sino contenedores docker ejecutados de format serverless, lo que le da más flexibilidad para tareas un poco más largas.
+Student2: ¿Y por qué es tan crítico entender esto desde sistemas distribuidos?
+Student2: Porque si tu función está procesando un archivo masivo o tal vez generando un reportejo complejo o haciendo una migración de datos y llega al minuto 15 con un segundo, la plataforma pues no te va a preguntar si ya terminaste,
+Student2: sino que simplemente mata el proceso de forma abrupta.
+Student2: Recordemos el quinto aspecto de diseño que vimos sobre comportamiento antefallos.
+Student2: Cuando una ejecución se corta a mitad de camino, puedes dejar el sistema en un estado inconsistente.
+Student2: Por ejemplo, cobrar una tarjeta, pero no registrar el pedido.
+Student2: Por eso en Sérveles los procesos largos no pueden correr en una sola función y esto nos obliga a rediseñar la arquitectura dividiendo el trabajo en pasos pequeños, usando puede ser colas o máquinas de estado y garantizando la idempotencia.
+Student2: Es decir, que si un paso falla y se reintenta, no duplique resultados.
+Student2: Hm.
+Student2: Siguiente diapositiva, porfa.
+Student2: Bueno, y ahora llegamos a la diapositiva que mejor demuestra por qué necesitamos criterio crítico.
+Student2: Hace unos minutos vimos dos casos reales espectaculares donde Server les brilló, que fueron Netflix procesando archivos nuevos y Coca-Cola procesando transacciones puntuales de máquinas expendedores.
+Student2: Y también vimos en la presentación del compañero con el caso B que cuando pues un servicio llega a 100 millones de invocaciones constantes al mes, un servidor dedicado puede empezar a salir más barato.
+Student2: Pues bien, el ejemplo más famoso en la industria que confirma exactamente esto le ocurrió nada más que a Amazon Prime Video dentro de la misma casa que inventó AWS Lambda.
+Student2: ¿Qué estaban haciendo ellos?
+Student2: pues tenían un servicio encargado de monitorear en tiempo real la calidad de audio y video de miles de transmisiones en vivo para pues detectar eh si habían congelamientos de imagen o de pronto si se desincronizaba el el audio,
+Student2: ¿cierto?
+Student2: Inicialmente construyeron toda esta arquitectura de manera distribuida y sers usaban AWSS Functions para orquestar el flujo, AW eh AWS lambda para analizar los segmentos y Amazon S3
+Student2: eh como almacenamiento intermedio donde se guardaban y leían constantemente pues los fotogramas del video entre un paso y otro.
+Student2: ¿Cuál fue el resultado cuando intentaron escalar esto?
+Student2: Pues a miles de transmisiones continuas.
+Student2: dos cuellos de botella brutales.
+Student2: Primero, el costo pagar por cada transacción de estado en este fusction y por millones de lecturas y escrituras por segundo en S3 disparó la factura pues a niveles insostenibles.
+01:20:00
+Student2: Y segundo, los límites duros de escalado de escalado en el orquestador.
+Student2: Fíjense como aquí se estrellaron contra dos de las ocho falacias de la computación distribuida.
+Student2: Eh, la falacia número siete, que es creer que el costo de transporte es cero y la falacia número dos, eh, que es creer que la latencia es cero.
+Student2: Siempre mover gigabytes de fotogramas de video por red hacia S3 y volverlos a leer en cada función costaba muchísim eh costaba muchísimo dinero y pues también tiempo.
+Student2: Entonces, ¿qué hizo el equipo de ingeniería de Prime Video?
+Student2: tomó una decisión que sorprendió a toda la industria.
+Student2: Sacaron ese procesamiento continuo de lambda y este fucions y consolidaron los componentes dentro de un servicio en contenedores tradicionales en SS y en S2, donde pues los módulos se pasaban los fotogramas directamente en memoria local sin pasar por ese
+Student2: tres.
+Student2: El resultado está ahí grande en la pantalla.
+Student5: Yeah.
+Student2: redujeron sus costos de infraestructura en un 90% y además lograron escalar mucho más.
+Student2: Significa esto que Serveres no sirve para nada.
+Student2: Significa que Prime Video estaba usando una herramienta diseñada para elementos eh discretos y tráfico variable en una carga de trabajo continua, pesada y con altísimo tráfico de datos entre componentes.
+Student2: Eh, siguiente diapositiva, porfa.
+Student2: Listo.
+Student2: Ahora, con toda esta evidencia sobre la mesa, ¿cómo tomamos una buena decisión de arquitectura en un proyecto real?
+Student2: Pues aquí tenemos una pequeña guía clara de cuándo sí conviene y cuándo no conviene apostar por seres.
+Student2: Veamos primero cuándo sí conviene.
+Student2: Mando hay tráfico variable o impredecible en aplicaciones con picos con picos abruptos como por ejemplo el día sin IVA, inscripciones universitarias o campañas de marketing combinados con largas horas de inactividad.
+Student2: Ahí el escalado hasta cero ahorra muchísimo dinero.
+Student2: Hm.
+Student2: Segundo, cargas orientadas a eventos.
+Student2: Procesar imágenes al subirlas, recibir webhogs de pasarelas de pago, responder mensajes de chatbox o ingerir lecturas de sensores IoT.
+Student2: Pues aquí Server les encaja de forma natural con la arquitectura editor suscriptor, eh, la cual pues vimos en clase, aprovechando el desacoplamiento espacial y temporal.
+Student2: El productor emite el evento y no le importa qué función ni cuántas instancias lo procesen después.
+Student2: Tercero, equipos ágiles y prototipos rápidos.
+Student2: Eh, startups o equipos pequeños que no tienen eh ingenieros deps dedicados y necesitan validar un producto en el mercado lo más rápido posible.
+Student2: Cuarto, eh cuando se tiene un front en moderno, sitios estáticos, tiendas web o aplicaciones con renderizado en el servidor enge, donde una CDN y pequeñas funciones, pues ofrecen velocidad global casi sin mantenimiento.
+Student2: Ahora veamos el otro lado.
+Student2: ¿Cuándo no conviene usar seresses?
+Student2: Cuando eh primero cuando el tráfico es constante y alto 247. Pues si tus servidores van a estar al 80% de carga todo el día, todos los días, pues reservar capacidad en contenedores o máquinas virtuales siempre va a ser más económico por unidad de
+Student2: cómputo como tal, eh como lo vimos pues con el ejemplo de Prime Video.
+Student2: Eh, segundo, procesos largos o cómputo pesado, entrenamiento de modelos de inteligencia artificial, renderizada de video pesado o procesos CTL masivos que toman horas.
+Student2: Para eso existen pues los modelos de cluster, grid o contenedores dedicados con GPU sin cortes a los 15 minutos.
+Student2: Latencia ultrabaja estricta.
+Student2: Sistemas críticos en tiempo real como transacciones bursátiles de alta frecuencia o control industrial donde un colestar ocasional de medio segundo es inaceptable.
+Student2: Y pues cuarto el estado de persistencia y conexiones largas.
+Student2: Recordemos la diferencia vista en clase entre servidores con estado y sin estado, como las Serveres son efímeras y sta list no son cómodas para mantener sesiones pesadas en memoria o miles de conexiones websocks abiertas durante horas como un
+Student2: juego eh multijugador en tiempo real sin que toque añadir pues capas estas que encarecen y complican el diseño.
+Student2: Eh, siguiente diapositiva, perdón.
+Student2: Gracias.
+Student2: Para aterrizar la comparación frente a la alternativa más popular hoy en día, eh pues que son los contenedores, eh miremos eh pues esta tabla, ¿cierto?
+Student2: Ah, bueno, que son los contenedores eh Docker y Cobernets.
+Student2: En facturación, Server les cobra por miles segundo ejecutado, contenedores o IAS cobran por capacidad reservada, horas o meses de CPU y rama asignada.
+01:25:00
+Student2: En costo socio, Server llega a 0. En contenedores, eh, mientras el cluster esté prendido esperando tráfico, la factura sigue corriendo.
+Student2: En portabilidad, la balanza se invierte por completo.
+Student2: Serveres tiene portabilidad baja por el ventor lockin de sus disparadores y servicios propietarios.
+Student2: En cambio, un contenedor de sigue pues estándares abiertos, cumpliendo el objetivo de carácter abierto.
+Student2: Eh, y pues lo puedes mover fácilmente de AWS a Google Cloud o a Zure o a un servidor físico en la en la UTP, casi sin cambiar el código.
+Student2: En tiempo límite, eh, FAS puro te restringe entre 1 y 15 minutos, mientras que un contenedor puede correr un proceso durante horas o días sin que nadie lo corte.
+Student2: Y en control técnico, en server les delegas casi todo al proveedor.
+Student2: Máxima eh transparencia operativa.
+Student2: En contenedores tienes control granular sobre el sistema operativo, eh la red, la memoria, las conexiones persistentes y la optimización fina de rendimiento.
+Student2: Y aquí volvemos a una a una idea central que vimos en la introducción de la materia.
+Student2: Ningún sistema distribuido cumple los cinco objetivos que pues son transparencia, rendimiento, escalabilidad, carácter abierto y y fiabilidad al 100% al mismo tiempo.
+Student2: Todo diseño en ingeniería es un juego de compromisos o tradeoff.
+Student2: Serveres maximiza la transparencia operativa y la escalabilidad elástica, pero a cambio sacrifica carácter abierto y control fino.
+Student2: En cambio, los contenedores maximizan el carácter abierto y el control, pero exigen más presupuesto fijo y más administración técnica.
+Student2: Eh, siguiente diapositiva, porro.
+Student2: Listo.
+Student2: Hm.
+Student2: Ahora pues para cerrar digamos todo este recorrido que que hemos hecho hoy, recogemos cuatro conclusiones fundamentales que conectan directamente las aplicaciones serverless con lo que estamos aprendiendo en sistemas distribuidos.
+Student2: Primera conclusión, abstracción operativa.
+Student5: Yeah.
+Student2: Los servidores nunca desaparecieron, tal como vimos desde la primera sección, siguen existiendo eh pues grandes centros de datos ejecutando nuestro código.
+Student2: Lo que cambió es la frontera de responsabilidad.
+Student2: Pasamos de administrar fierros y máquinas virtuales a delegar toda la infraestructura al proveedor para concentrarnos en la lógica del negocio.
+Student2: Segunda, el escalado distribuido.
+Student2: La verdadera magia detrás del server no es solo un modelo de facturación, sino un diseño arquitectónico distribuido.
+Student2: Hacer las funciones pequeñas, independientes y sin estado, o sea, STL list conectadas mediante eventos y servicios base externos es lo que permite lograr el escalador horizontal automático.
+Student2: el bajo acoplamiento y la alta disponibilidad.
+Student2: Tercera, no existe una bala de plata.
+Student2: Ningún paradigma sirve para todo.
+Student2: Elegir serveres siempre implica balancear costo, latencia, portabilidad y control.
+Student2: Usarlo sin analizar el patrón de tráfico o el volumen de datos entre componentes puede convertir un supuesto ahorro en una factura 10 veces más cara.
+Student2: Cuarta, el futuro es híbrido.
+Student2: En la industria real rara vez se elige un eh un extremo puro.
+Student2: Sí. Las arquitecturas más maduras combinan ambos mundos.
+Student2: Usan serveres para el fronten y el edge, las APIs de tráfico variable, las tareas programadas y los flujos por eventos y también usan contenedores o servidores dedicados para el núcleo de tráfico constante, el cómputo pesado o los procesos que exigen estado persistente y control total.
+Student2: Eh, siguiente diapositiva, porfa.
+Student2: Bueno, pues ya con esto pues damos por terminado nuestro nuestra exposición sobre aplicaciones Serbeless.
+Student2: Eh, pues esperamos haberles dado no solo el panorama técnico de cómo funcionan por dentro y qué plataformas existen, sino también los criterios críticos para decidir cuándo usarlas y cuándo no.
+Student2: Eh, como futuros ingenieros, muchas gracias.
+Student2: Eh, y pues feliz noche
+Teacher: Bien,
+Student5: Bueno, compañeros, una una pregunta,
+Teacher: jóvenes.
+Student5: ¿tienen algo para alguna inquietud?
+Student5: Con mucho gusto.
+Teacher: No, ya se durmieron.
+Teacher: ¿Qué les iba a decir?
+Teacher: Nada, estuvo bien el la exposición.
+Teacher: Eh, ahí eh les como recomendación general, recuerden que en las exposiciones es más la interpretación o qué es lo que ustedes entienden del problema o de o de lo que están explicando más que leer.
+Teacher: Entonces, bajémosle a la lectura.
+Teacher: Listo.
+Teacher: Pero el guion que generó Student2 me pareció fabuloso, o sea, explicó y hizo una, digámoslo así, una correlación con todo lo que habíamos visto.
+01:30:00
+Teacher: Me pareció chévere como como lo guió.
+Teacher: ¿Qué no me gustó?
+Teacher: Pues eso de que fue completamente lectura.
+Teacher: Sí. O sea, habían conceptos que yo estoy completamente seguro de que ustedes no lo manejan, no que no lo manejen, sino que no lo usen diariamente y que estuvieron dentro de la lectura.
+Teacher: Entonces, digamos que si puedes crear un guion, al menos personalízalo a tu a tu forma de hablar o a la forma como estamos hablando.
+Teacher: Y lo mismo los otros compañeros, hubo unos que se notó bastante que estaban leyendo las diapositivas.
+Teacher: Listo, voy a parar la grabación y hago una pregunta sobre el proyecto por el segundo parcial y continuamos.
+Teacher: ¿Listo?
+La reunión finalizó después de 01:30:51 👋
+Esta transcripción editable se generó automáticamente y puede contener errores. Los usuarios también pueden cambiar el texto después de que se cree.
+

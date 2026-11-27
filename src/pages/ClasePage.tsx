@@ -17,7 +17,7 @@ export const RichText: React.FC<{ text: string }> = ({ text }) => (
   </>
 );
 
-const BlockView: React.FC<{ block: Block }> = ({ block }) => {
+export const BlockView: React.FC<{ block: Block }> = ({ block }) => {
   switch (block.type) {
     case 'p':
       return <p className="clase-p"><RichText text={block.text} /></p>;
