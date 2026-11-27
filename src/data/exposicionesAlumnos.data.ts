@@ -752,6 +752,322 @@ export const exposicionesAlumnos: ExposicionAlumno[] = [
       { label: 'Clase 16 · Comunicación a grupo, colas de mensajes y RPC', to: '/clases/16' },
     ],
   },
+  {
+    slug: 'grpc-event-sourcing',
+    menuLabel: 'gRPC y Event Sourcing',
+    menuMeta: 'Comunicación y persistencia · 26 nov',
+    title: 'gRPC y Event Sourcing en una tienda virtual',
+    date: '26 de noviembre de 2026',
+    equipo: 'Equipo de 5 integrantes',
+    idea: 'gRPC resuelve cómo se comunican los servicios; Event Sourcing resuelve cómo se guarda lo que les pasa a los datos. El ejemplo que recorre toda la exposición es el pedido 42 de una tienda virtual.',
+    keyTerms: [
+      'RPC', 'Stub', 'gRPC', 'Protocol Buffers', '.proto', 'HTTP/2', 'Streaming', 'Idempotencia',
+      'Event Sourcing', 'Evento de dominio', 'Comando', 'Agregado', 'Event store', 'Stream', 'Proyección',
+      'Snapshot', 'CQRS', 'Concurrencia optimista', 'Saga', 'Outbox',
+    ],
+    sections: [
+      {
+        heading: 'Introducción: la tienda virtual',
+        expone: 'Camilo Ruiz Toro',
+        blocks: [
+          { type: 'p', text: 'Una compra pasa por inventario, pedidos y pagos. En un monolito todo ocurre dentro del mismo programa. Al dividir el sistema en servicios, cada uno puede correr en un servidor distinto, y aparece la **red**, con sus demoras, fallos momentáneos y respuestas que tardan más de la cuenta.' },
+          { type: 'p', text: 'Además, cada servicio suele tener su propia base de datos. Por eso no basta con partir el sistema: hay que definir cómo se hablan los servicios y cómo se cuidan los datos. gRPC ayuda con lo primero; Event Sourcing, con lo segundo. Ninguno resuelve por sí solo todos los problemas de la red.' },
+        ],
+      },
+      {
+        heading: 'Comunicación síncrona y asíncrona',
+        expone: 'Camilo Ruiz Toro',
+        blocks: [
+          { type: 'list', items: [
+            '**Síncrona:** el servicio envía una petición y espera la respuesta antes de seguir. Ejemplo: consultar si queda stock, porque no se quiere vender algo que no existe.',
+            '**Asíncrona:** el mensaje se envía y el servicio sigue trabajando sin esperar respuesta inmediata. Ejemplo: enviar un correo de confirmación.',
+          ] },
+          { type: 'p', text: 'En la red, una llamada a otro servicio no es igual que una llamada a una función local. Si no llega la respuesta, no se sabe si el otro servicio nunca recibió el mensaje, lo recibió y falló, o hizo el trabajo y solo se perdió la respuesta.' },
+          { type: 'callout', text: 'Ejemplo del equipo: se cobró la tarjeta, pero no llegó la confirmación. Si el sistema reintenta el pago a ciegas, puede cobrar dos veces. Por eso importan los tiempos de espera, los identificadores de operación y el manejo de errores.' },
+        ],
+      },
+      {
+        heading: 'RPC y gRPC',
+        expone: 'Camilo Ruiz Toro',
+        blocks: [
+          { type: 'p', text: 'RPC (llamada a procedimiento remoto) permite llamar a una función como si estuviera en el mismo programa, aunque se ejecute en otro proceso o en otra máquina. Los datos deben empaquetarse, viajar por la red y armarse de nuevo del otro lado. Para eso existe el **stub**, un representante local del servicio remoto que se encarga de ese viaje.' },
+          { type: 'p', text: 'El stub hace el código más cómodo, pero no convierte una llamada de red en una llamada local: la red puede fallar o ser lenta.' },
+          { type: 'p', text: '**gRPC** es un framework abierto, nacido en Google, para llamadas remotas. Se define un contrato con servicios y métodos, y de ahí se genera código para distintos lenguajes. Por defecto usa **Protocol Buffers** para empaquetar los datos y **HTTP/2** para transportarlos. Un pedido en Java puede hablar con un servicio de pagos en Python, siempre que ambos respeten el mismo contrato.' },
+          { type: 'callout', text: 'gRPC no es una base de datos, ni una cola de mensajes, ni guarda datos por sí mismo: es una herramienta de comunicación. Su uso más natural son los servicios internos que se hablan mucho y necesitan reglas claras.' },
+          { type: 'p', text: 'Ejemplo: consultar el pedido 42. El cliente arma la petición con ese número, gRPC la serializa y la envía por HTTP/2, y el servidor de pedidos la atiende con su propia lógica. Del lado del servidor, la infraestructura recibe el mensaje, ubica el método, deserializa los datos y los pasa a la implementación. La respuesta, o un error, regresa por el mismo camino.' },
+          { type: 'p', text: 'Separar el **contrato** de la **implementación** es clave: el contrato dice qué se puede llamar y con qué datos, pero no cómo consulta el servidor su base de datos ni qué reglas aplica. Se pueden agregar interceptores para logs, métricas o autenticación, y en producción conviene usar TLS.' },
+        ],
+      },
+      {
+        heading: 'gRPC frente a REST',
+        expone: 'Camilo Ruiz Toro',
+        blocks: [
+          { type: 'table', headers: ['Criterio', 'REST', 'gRPC'], rows: [
+            ['Modelo', 'Recursos y rutas (GET /orders/42)', 'Invocar métodos definidos en un contrato (GetOrder)'],
+            ['Formato', 'Habitualmente JSON (texto)', 'Mensajes binarios con Protocol Buffers'],
+            ['Navegadores', 'Compatibilidad directa', 'Necesita gRPC-Web o un proxy'],
+            ['Mejor uso', 'APIs públicas y clientes web', 'Comunicación entre servicios internos, contratos estrictos y streaming'],
+          ] },
+          { type: 'p', text: 'Ninguno es "mejor" en general. Muchas arquitecturas exponen REST hacia afuera (navegadores y clientes) y usan gRPC por dentro, entre microservicios.' },
+        ],
+      },
+      {
+        heading: 'El contrato .proto y Protocol Buffers',
+        expone: 'Justin Andres Garcia Ocampo',
+        blocks: [
+          { type: 'p', text: 'En JSON, cada mensaje repite los nombres de los campos (ID, total, nombre). Si se envían miles de mensajes, esos nombres se repiten miles de veces. Protocol Buffers asigna a cada campo un **número** en el contrato, y en el mensaje viajan solo los valores, sin los nombres.' },
+          { type: 'list', items: [
+            'Resultado: mensajes más cortos, más rápidos de procesar y en formato binario.',
+            'Binario **no significa cifrado ni más seguridad**: quien intercepte el mensaje con herramientas adecuadas puede leerlo. La protección se logra con TLS y otros mecanismos.',
+          ] },
+          { type: 'p', text: 'El acuerdo entre servicios queda escrito en un archivo `.proto`, el contrato. Por ejemplo, `service OrderService` ofrece `rpc GetOrder`, que recibe un `OrderRequest` con el campo `id` (número 1) y responde con un `OrderReply`. El número 1 no es el valor del ID: es la etiqueta del campo.' },
+          { type: 'callout', text: 'El contrato hay que cuidarlo. Si el campo total pasa de pesos a dólares sin avisar, el mensaje sigue siendo válido, pero los clientes muestran valores equivocados. Por eso los contratos se versionan y se revisan como cualquier código.' },
+        ],
+      },
+      {
+        heading: 'HTTP/2 y multiplexación',
+        expone: 'Justin Andres Garcia Ocampo',
+        blocks: [
+          { type: 'p', text: 'gRPC usa HTTP/2, la versión moderna del protocolo de la web. Su mejora principal es la **multiplexación**: varias consultas viajan al mismo tiempo por una sola conexión, mezcladas, y cada respuesta vuelve cuando está lista.' },
+          { type: 'p', text: 'Ejemplo: un pedido necesita consultar el stock de camisetas, zapatos y gorras. Con la forma antigua, las consultas esperaban turno o abrían varias conexiones. Con HTTP/2, las tres viajan a la vez, y una consulta lenta no bloquea a las demás.' },
+          { type: 'callout', text: 'Multiplexar no elimina las demoras de la red: si se pierden paquetes, puede haber retrasos. Es una forma más eficiente de usar la conexión, no una solución total.' },
+        ],
+      },
+      {
+        heading: 'Los cuatro tipos de comunicación',
+        expone: 'Justin Andres Garcia Ocampo',
+        blocks: [
+          { type: 'table', headers: ['Tipo', 'Patrón', 'Ejemplo'], rows: [
+            ['Unario', 'Una petición, una respuesta', 'Consultar el pedido 42'],
+            ['Streaming del servidor', 'Una petición, muchas respuestas', 'Seguir un envío en vivo: salió de la bodega, va en camino, llegó'],
+            ['Streaming del cliente', 'Muchos mensajes, una respuesta al final', 'Subir 500 productos al inventario uno por uno'],
+            ['Bidireccional', 'Ambos envían mensajes cuando quieran', 'Un chat entre cliente y tienda'],
+          ] },
+        ],
+      },
+      {
+        heading: 'Errores y el problema del cobro: idempotencia',
+        expone: 'Justin Andres Garcia Ocampo',
+        blocks: [
+          { type: 'p', text: 'gRPC tiene códigos de error estándar. Por ejemplo, `NOT_FOUND` si el pedido no existe, `INVALID_ARGUMENT` si la petición llega mal armada y `DEADLINE_EXCEEDED` si se acabó el tiempo de respuesta.' },
+          { type: 'p', text: 'El caso difícil es el cobro de 50.000 pesos que sale con `DEADLINE_EXCEEDED`. No se sabe si el servidor nunca recibió la orden o si sí cobró y solo se perdió la respuesta. Si el cliente repite la orden, puede cobrar dos veces.' },
+          { type: 'p', text: 'La solución es una **clave de idempotencia**: un identificador único que el cliente envía con cada orden (por ejemplo, `orden-ABC-123`). Si el servidor recibe de nuevo esa clave, no repite el cobro y devuelve el resultado que ya había dado.' },
+          { type: 'callout', text: 'Repetir una consulta no hace daño; repetir un cobro sí. Por eso las operaciones con impacto en el dinero necesitan idempotencia.' },
+        ],
+      },
+      {
+        heading: 'Ventajas y limitaciones de gRPC',
+        expone: 'Justin Andres Garcia Ocampo',
+        blocks: [
+          { type: 'cards', items: [
+            { title: 'Ventajas', text: 'Contratos claros y públicos, código generado automáticamente (menos errores al programar), soporte para varios lenguajes, cuatro tipos de comunicación y mensajes pequeños y rápidos en los casos adecuados.' },
+            { title: 'Limitaciones', text: 'Los mensajes binarios exigen herramientas especiales para inspeccionarlos. Los contratos hay que administrarlos, versionarlos y probarlos. Los navegadores no lo soportan directamente, así que hace falta una adaptación para usarlo desde una página web.' },
+          ] },
+        ],
+      },
+      {
+        heading: 'Persistencia tradicional: solo el estado actual',
+        expone: 'Juan David Roman Marin',
+        blocks: [
+          { type: 'p', text: 'En una base de datos tradicional, el pedido 42 es una fila que se actualiza: primero pendiente, luego pagado y finalmente enviado. Es una forma sencilla que funciona muy bien en muchos sistemas.' },
+          { type: 'p', text: 'El problema aparece al consultar: la fila muestra el estado actual, pero no cuándo se aprobó el pago ni cuándo se preparó el envío. Una tabla de historial o auditoría puede agregar esa información, pero la fuente principal sigue siendo la fila actualizada.' },
+        ],
+      },
+      {
+        heading: 'Event Sourcing: guardar los hechos',
+        expone: 'Juan David Roman Marin',
+        blocks: [
+          { type: 'p', text: 'Event Sourcing es un patrón de persistencia en el que, en lugar de guardar el estado actual, se guarda la **secuencia de eventos** que representan los hechos importantes: pedido creado, pedido aprobado, pedido enviado.' },
+          { type: 'p', text: 'El estado actual se reconstruye aplicando los eventos en el orden en que ocurrieron. Así, pedido creado + pedido aprobado + pedido enviado da como resultado "enviado". Los eventos no se modifican ni se reemplazan.' },
+          { type: 'p', text: 'Cuando hay una corrección, no se borra nada: se registra un nuevo evento. Si el cliente pide una devolución, se agrega **pago reembolsado** a la historia, y así queda trazabilidad completa.' },
+        ],
+      },
+      {
+        heading: 'Eventos de dominio y comandos',
+        expone: 'Juan David Roman Marin',
+        blocks: [
+          { type: 'list', items: [
+            '**Evento de dominio:** un hecho importante para el negocio, escrito en pasado porque ya ocurrió. Ejemplos: pedido creado, pedido aprobado, pedido cancelado.',
+            '**Comando:** una intención o solicitud que todavía no ocurrió. Ejemplo: aprobar pago. Un comando puede ser rechazado; un evento ya no.',
+            '**Contenido del evento:** los datos necesarios para entenderlo, como un identificador, una fecha, el valor aprobado o la moneda.',
+          ] },
+          { type: 'callout', text: 'Más información no siempre es mejor. Un evento cargado de datos innecesarios hace más difícil entender después qué se quería registrar. El ingeniero define qué información es útil.' },
+        ],
+      },
+      {
+        heading: 'Event store, streams y replay',
+        expone: 'Juan David Roman Marin',
+        blocks: [
+          { type: 'p', text: 'El **event store** es el componente que guarda y recupera los eventos de forma confiable. Los eventos se organizan en **streams**: una secuencia de eventos de una misma entidad, como el pedido 42. Cada evento tiene una versión (1, 2, 3…).' },
+          { type: 'p', text: 'El modelo es **append-only**: los cambios se agregan al final de la secuencia y los anteriores se conservan. El event store debe garantizar que no se pierdan eventos ni se altere el orden de cada pedido. Como ahí está toda la historia del negocio, las copias de seguridad y la recuperación son críticas.' },
+          { type: 'p', text: '**Replay (reconstrucción del estado):** se parte de un estado inicial y se aplican los eventos uno por uno, en orden. Así se obtiene el estado actual o el de cualquier versión anterior. Reconstruir el estado no vuelve a ejecutar acciones: no se crea otro pedido, ni se cobra de nuevo, ni se envía de nuevo.' },
+        ],
+      },
+      {
+        heading: 'CRUD frente a Event Sourcing',
+        expone: 'Juan David Roman Marin',
+        blocks: [
+          { type: 'p', text: 'CRUD (crear, consultar, actualizar, eliminar) actualiza el registro cada vez que cambia algo. Para un catálogo de productos donde basta consultar y actualizar precios, CRUD es suficiente y mucho más fácil de mantener.' },
+          { type: 'p', text: 'Cuando importa conocer toda la historia de una operación, como pedidos, pagos o devoluciones, Event Sourcing ofrece ventajas importantes. Su costo es real: más eventos que administrar, versiones que controlar y consultas que diseñar con cuidado, y eso toma tiempo.' },
+        ],
+      },
+      {
+        heading: 'Arquitectura: comando, agregado, event store y proyección',
+        expone: 'Juan Sebastian Sierra Guerrero',
+        blocks: [
+          { type: 'table', headers: ['Componente', 'Qué hace', 'Ejemplo con el pedido 42'], rows: [
+            ['Comando', 'Expresa la intención de alguien', '"Enviar el pedido 42"'],
+            ['Agregado', 'Protege las reglas del negocio: reconstruye el estado y decide si la operación se permite', 'Un pedido no pagado no puede enviarse'],
+            ['Event store', 'Guarda de forma durable los hechos aceptados', 'Registra "pedido enviado" solo si la regla se cumplió'],
+            ['Proyección', 'Construye un modelo fácil de consultar a partir de los eventos', 'Tabla con identificador, estado y total'],
+          ] },
+          { type: 'p', text: 'El agregado es una **frontera de consistencia**: dentro de ese pedido se hacen cumplir las reglas antes de aceptar cualquier cambio. Esto no significa que todos los servicios queden coordinados automáticamente.' },
+        ],
+      },
+      {
+        heading: 'Comandos, eventos y validación antes de persistir',
+        expone: 'Juan Sebastian Sierra Guerrero',
+        blocks: [
+          { type: 'p', text: 'Crear pedido es un **comando**: expresa lo que se quiere hacer. Pedido creado es un **evento**: expresa que el sistema ya aceptó el registro. Pedir algo no garantiza que se pueda hacer.' },
+          { type: 'list', items: [
+            'Primero llega el comando con los productos y los datos necesarios.',
+            'Luego se validan las reglas, por ejemplo, que el pedido tenga productos y cantidades válidas. Esto ocurre antes de guardar.',
+            'Si se cumplen, se genera el evento pedido creado y se guarda en el event store. Si no, se rechaza la solicitud, y no tendría sentido guardar un evento que afirma algo que no pasó.',
+          ] },
+          { type: 'p', text: 'Si la respuesta se pierde en la red, el cliente reintenta con el mismo identificador de operación. El servidor reconoce la clave y devuelve el resultado de la operación original, sin crear un segundo pedido. Eso no significa que dos compras parecidas sean duplicados: una persona puede comprar lo mismo dos veces a propósito. Lo que se identifica es el reintento de la misma operación.' },
+        ],
+      },
+      {
+        heading: 'CQRS: separar escritura y lectura',
+        expone: 'Juan Sebastian Sierra Guerrero',
+        blocks: [
+          { type: 'p', text: '**CQRS** (Command Query Responsibility Segregation) separa el modelo que modifica la información del modelo que la consulta. La escritura cuida las reglas de negocio, como registrar un pago aprobado. La lectura responde rápido preguntas como cuál es el estado del pedido y cuánto vale.' },
+          { type: 'p', text: 'La lectura se alimenta de una **proyección**: una tabla con identificador, estado y total que un proceso mantiene actualizada leyendo los eventos. Como esa actualización ocurre después de guardar el evento, la pantalla puede mostrar "pendiente" un instante después de que el pago ya fue aceptado. Eso es **consistencia eventual**, y hay que vigilar que el retraso sea corto y recuperar la proyección si falla.' },
+          { type: 'callout', text: 'CQRS y Event Sourcing son independientes: CQRS separa lectura y escritura, y Event Sourcing define cómo se persisten los cambios. Se complementan, pero uno no obliga a usar el otro.' },
+        ],
+      },
+      {
+        heading: 'Snapshots: optimizar la reconstrucción',
+        expone: 'Juan Sebastian Sierra Guerrero',
+        blocks: [
+          { type: 'p', text: 'Si un agregado tiene miles de cambios, reconstruirlo desde el primer evento en cada consulta resulta costoso. Un **snapshot** es una foto del estado del agregado en una versión determinada.' },
+          { type: 'p', text: 'Ejemplo ilustrativo: con un snapshot en la versión 100, para llegar a la versión 103 se carga la foto y se aplican solo los eventos 101, 102 y 103, en lugar de los 103 desde el principio. El número 100 es solo un ejemplo; no hay una regla universal.' },
+          { type: 'callout', text: 'El snapshot es una optimización, no la fuente de la verdad. Si se pierde, el estado debe poder reconstruirse con los eventos conservados. No se guarda una foto para borrar después toda la historia.' },
+        ],
+      },
+      {
+        heading: 'Concurrencia optimista',
+        expone: 'Juan Sebastian Sierra Guerrero',
+        blocks: [
+          { type: 'p', text: 'Si dos operaciones intentan cambiar el mismo pedido al mismo tiempo, pueden leer el mismo estado y guardar decisiones incompatibles: enviar y cancelar. Para evitarlo se usa **concurrencia optimista**: cada escritor indica la versión que espera encontrar.' },
+          { type: 'list', items: [
+            'El escritor A espera la versión 3, el event store la comprueba, acepta el evento y el pedido pasa a la versión 4.',
+            'El escritor B también espera la versión 3. Como el historial ya cambió, el event store rechaza la escritura como conflicto.',
+            'B debe recargar el pedido y evaluar de nuevo el comando. Si el pedido ya fue enviado y no se permite cancelarlo, la cancelación se rechaza.',
+          ] },
+          { type: 'p', text: 'Esta protección aplica dentro de un mismo agregado. Entre servicios hacen falta otras estrategias, como sagas y compensaciones, y las proyecciones deben tolerar recibir dos veces el mismo evento sin duplicar su efecto. Guardar eventos no elimina la concurrencia.' },
+        ],
+      },
+      {
+        heading: 'Ventajas y desafíos de Event Sourcing',
+        expone: 'Juan Sebastian Sierra Guerrero',
+        blocks: [
+          { type: 'list', items: [
+            '**Trazabilidad:** se puede explicar cómo llegó un pedido a su estado actual, reconstruir estados anteriores y crear nuevas proyecciones a partir de hechos ya guardados.',
+            '**Evolución de esquemas:** el software cambia, pero los eventos antiguos deben seguir siendo interpretables. Se versionan y se usan transformaciones que adaptan los formatos antiguos, sin reescribir la historia.',
+            '**Operación y privacidad:** las proyecciones necesitan checkpoints, copias de seguridad, observabilidad para detectar errores y retrasos, y decisiones claras sobre qué datos sensibles conservar y por cuánto tiempo.',
+          ] },
+          { type: 'callout', text: 'Conclusión del equipo: vale la pena cuando la historia es parte del negocio. Si solo se necesita consultar y actualizar datos sencillos, una solución convencional puede ser suficiente.' },
+        ],
+      },
+      {
+        heading: 'Integración: gRPC y Event Sourcing en comercio electrónico',
+        expone: 'Cristian Felipe Correa Tamayo',
+        blocks: [
+          { type: 'p', text: 'Las dos tecnologías se complementan. gRPC permite que los servicios se comuniquen: el servicio de pedidos recibe la solicitud de compra por gRPC. Event Sourcing guarda los acontecimientos importantes del pedido, desde que se crea hasta que se confirma, en lugar de solo su estado actual.' },
+          { type: 'p', text: 'Ejemplo: un cliente compra un celular. Se registran los eventos pedido creado, pago aprobado y pedido confirmado. Si la respuesta no llega al cliente, el sistema no debe crear otro pedido: al reintentar, una clave de idempotencia reconoce que es la misma operación.' },
+          { type: 'list', items: [
+            '**Pedidos:** controla todo el proceso de compra y guarda sus eventos.',
+            '**Inventario:** administra la disponibilidad de los productos.',
+            '**Pagos:** procesa las transacciones.',
+            'Cada servicio hace su trabajo sin modificar directamente la base de datos de los demás.',
+          ] },
+          { type: 'callout', text: 'No todos los servicios necesitan Event Sourcing. El catálogo, las búsquedas o el carrito de compras no requieren guardar cada acción; el historial se reserva para lo más importante, como el pedido.' },
+        ],
+      },
+      {
+        heading: 'Flujo de creación de un pedido y saga',
+        expone: 'Cristian Felipe Correa Tamayo',
+        blocks: [
+          { type: 'list', items: [
+            '1. El cliente selecciona productos, los guarda en el carrito y presiona comprar.',
+            '2. El sistema recibe la solicitud y crea el pedido con estado pendiente.',
+            '3. El pedido pide a inventario que reserve los productos y a pagos que procese el cobro.',
+            '4. Si todo sale bien, el pedido queda confirmado.',
+          ] },
+          { type: 'p', text: 'Si el pago es rechazado después de reservar el producto, el sistema solicita liberar la reserva y registra que el pedido fue cancelado. A este proceso se le llama **saga**: coordina varias operaciones entre servicios y ejecuta acciones de compensación para deshacer lo que ya se hizo. No es una transacción única que cubra todos los servicios.' },
+          { type: 'p', text: 'Ejemplo: se reserva el último televisor, pero la tarjeta no tiene saldo. El sistema rechaza el pago y libera el televisor para otro cliente. Así se evitan pedidos incompletos y productos reservados sin pago.' },
+        ],
+      },
+      {
+        heading: 'Fallos: respuesta perdida, servicio caído y evento no publicado',
+        expone: 'Cristian Felipe Correa Tamayo',
+        blocks: [
+          { type: 'cards', items: [
+            { title: 'La respuesta no llega', text: 'El pedido se guardó, pero el cliente no recibe la confirmación y reintenta. El sistema reconoce la operación con la clave de idempotencia y no crea un pedido duplicado.' },
+            { title: 'Un servicio se cae', text: 'Los eventos siguen almacenados. Cuando el servicio se recupera, continúa desde el último punto registrado: el event store permite volver a donde iba el proceso.' },
+            { title: 'Evento guardado, pero no publicado', text: 'El pedido se guarda, pero no alcanza a avisar a inventario. Con el patrón **outbox**, el evento y la intención de publicarlo se guardan en la misma transacción; otro proceso lo envía y reintenta si hay un error.' },
+          ] },
+          { type: 'p', text: 'Como los mensajes pueden llegar repetidos, los servicios deben estar preparados para recibirlos sin ejecutar dos veces la misma operación. Ejemplo: si el servicio de notificaciones está caído cuando se confirma el pedido 42, el pedido no se pierde ni se vuelve a crear; cuando las notificaciones se recuperan, el sistema retoma el proceso.' },
+        ],
+      },
+      {
+        heading: 'Cuándo usar cada tecnología',
+        expone: 'Cristian Felipe Correa Tamayo',
+        blocks: [
+          { type: 'list', items: [
+            '**gRPC:** conviene cuando varios servicios necesitan comunicarse rápido y de forma definida, como pedidos, pagos e inventario.',
+            '**Event Sourcing:** conviene cuando hay que conservar el historial de cambios y saber cómo llegó el sistema a su estado actual, como en un sistema bancario.',
+            '**CRUD tradicional:** suficiente para aplicaciones sencillas que solo consultan o actualizan información.',
+          ] },
+          { type: 'callout', text: 'Lo importante no es usar la tecnología más compleja, sino elegir la que resuelve las necesidades del proyecto, según su tamaño y sus recursos.' },
+        ],
+      },
+      {
+        heading: 'Conclusiones y referencias',
+        expone: 'Cristian Felipe Correa Tamayo',
+        blocks: [
+          { type: 'list', items: [
+            'gRPC es comunicación remota basada en contratos.',
+            'Event Sourcing es la encargada de guardar el historial completo de eventos.',
+            'Hay que diseñar para que falle, no para que nunca falle.',
+          ] },
+          { type: 'p', text: 'El equipo menciona que gRPC lo creó Google y que empresas como Netflix y Spotify lo usan para comunicar sus servicios, y que varias empresas financieras usan Event Sourcing para conservar el historial de operaciones. Son referencias citadas por el equipo, que conviene verificar en su documentación original.' },
+        ],
+      },
+      {
+        heading: 'Preguntas y retroalimentación del docente',
+        expone: 'Docente',
+        blocks: [
+          { type: 'list', items: [
+            'gRPC no reemplaza a REST de forma automática. Hay alternativas como GraphQL, y no existe una receta única: se elige según la necesidad.',
+            'REST se volvió estándar y la industria se acostumbró a él. Su costo principal es el ancho de banda cuando los mensajes son grandes; GraphQL permite pedir solo los campos necesarios.',
+            'Event Sourcing es más una filosofía de trabajo que una herramienta. Busca responder una pregunta que las bases de datos tradicionales no responden: cuál era el estado en una fecha anterior.',
+            'CQRS es un patrón arquitectónico que se ocupa de cómo se procesa la información, más que de cómo se estructura el código.',
+            'Las exposiciones deben mostrar que no todo es REST ni todo es cliente-servidor, y que cada herramienta tiene su lugar.',
+          ] },
+          { type: 'callout', text: 'Correcciones a lo dicho en la sesión: Apache (con mod_http2) y nginx sí soportan HTTP/2 y pueden trabajar con gRPC; la barrera es de configuración, no del protocolo. JSON se escribe en UTF-8, así que un carácter ASCII ocupa 1 byte, no 2; el peso del JSON viene sobre todo de repetir los nombres de los campos. Y el formato binario es más eficiente, pero menos legible para una persona.' },
+        ],
+      },
+    ],
+    relacionadas: [
+      { label: 'Clase 12 · Aspecto 3 y 4: binder, con o sin estado, y leases', to: '/clases/12' },
+      { label: 'Clase 13 · Comportamiento ante fallo y Editor-Suscriptor', to: '/clases/13' },
+      { label: 'Clase 15 · Paso de mensajes, marshalling y sockets', to: '/clases/15' },
+      { label: 'Clase 16 · Comunicación a grupo, colas de mensajes y RPC', to: '/clases/16' },
+      { label: 'Clase 17 · Java RMI, CORBA y servicios web (SOAP y REST)', to: '/clases/17' },
+    ],
+  },
 ];
 
 export const getExposicionAlumno = (slug: string | undefined) =>
