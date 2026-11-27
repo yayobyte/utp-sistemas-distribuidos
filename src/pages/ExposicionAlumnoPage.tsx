@@ -10,12 +10,12 @@ import './ExposicionAlumnoPage.styles.css';
 export const ExposicionAlumnoPage: React.FC = () => {
   const { slug } = useParams();
   const exposicion = getExposicionAlumno(slug);
-  if (!exposicion) return <Navigate to="/" replace />;
+  if (!exposicion) return <Navigate to="/exposiciones" replace />;
 
   return (
     <article className="clase-page container-tight tema-arq">
-      <Link to="/" className="clase-back">
-        <ArrowLeft size={14} /> Inicio
+      <Link to="/exposiciones" className="exp-back">
+        <ArrowLeft size={16} /> Volver a exposiciones
       </Link>
 
       <header className="clase-header">
@@ -45,6 +45,10 @@ export const ExposicionAlumnoPage: React.FC = () => {
           ))}
         </ul>
       </section>
+
+      <Link to="/exposiciones" className="exp-back exp-back-bottom">
+        <ArrowLeft size={16} /> Volver a exposiciones
+      </Link>
     </article>
   );
 };

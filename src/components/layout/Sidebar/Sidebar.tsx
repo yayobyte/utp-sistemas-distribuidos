@@ -44,6 +44,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ id, isOpen, onClose }) => {
         </div>
 
         <div className="sidebar-group">
+          <NavLink to="/exposiciones" className={navClass}>
+            <Presentation size={15} />
+            <span>Exposiciones</span>
+          </NavLink>
+        </div>
+
+        <div className="sidebar-group">
           <h2 className="sidebar-group-title">Guías de estudio</h2>
           {guias.map((g) => (
             <NavLink key={g.to} to={g.to} className={navClass}>
@@ -54,13 +61,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ id, isOpen, onClose }) => {
               </span>
             </NavLink>
           ))}
-        </div>
-
-        <div className="sidebar-group">
-          <NavLink to="/exposiciones" className={navClass}>
-            <Presentation size={15} />
-            <span>Exposiciones</span>
-          </NavLink>
         </div>
 
         <div className="sidebar-group">

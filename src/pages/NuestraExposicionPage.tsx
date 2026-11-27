@@ -7,7 +7,7 @@ import './ExposicionAlumnoPage.styles.css';
 
 export const NuestraExposicionPage: React.FC = () => (
   <article className="clase-page container-tight tema-arq">
-    <Link to="/exposiciones" className="clase-back">
+    <Link to="/exposiciones" className="exp-back">
       <ArrowLeft size={14} /> Exposiciones
     </Link>
 
