@@ -15,6 +15,8 @@ import { GuiaArchivosPage } from './pages/GuiaArchivosPage';
 import { ClasesIndexPage } from './pages/ClasesIndexPage';
 import { ClasePage } from './pages/ClasePage';
 import { ExposicionAlumnoPage } from './pages/ExposicionAlumnoPage';
+import { ExposicionesIndexPage } from './pages/ExposicionesIndexPage';
+import { NuestraExposicionPage } from './pages/NuestraExposicionPage';
 import { ExposicionPage } from './pages/ExposicionPage';
 
 export const App: React.FC = () => {
@@ -30,6 +32,8 @@ export const App: React.FC = () => {
           <Route path="guia/archivos" element={<GuiaArchivosPage />} />
           <Route path="exposicion/guia" element={<GuiaExposicionPage />} />
           <Route path="guia/exposicion" element={<Navigate to="/exposicion/guia" replace />} />
+          <Route path="exposiciones" element={<ExposicionesIndexPage />} />
+          <Route path="nuestra-exposicion" element={<NuestraExposicionPage />} />
           <Route path="exposicion/:slug" element={<ExposicionAlumnoPage />} />
           <Route path="clases" element={<ClasesIndexPage />} />
           <Route path="clases/:numero" element={<ClasePage />} />

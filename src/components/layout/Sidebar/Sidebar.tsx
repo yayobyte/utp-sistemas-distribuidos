@@ -8,7 +8,7 @@ import {
   talleresRegistry,
 } from '../../../data/talleres.registry';
 import { courseInfo } from '../../../data/curso.data';
-import { exposicionLinks, guias } from '../../guia/GuiaParts';
+import { guias } from '../../guia/GuiaParts';
 import type { SidebarProps } from './Sidebar.d';
 import './Sidebar.styles.css';
 
@@ -57,27 +57,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ id, isOpen, onClose }) => {
         </div>
 
         <div className="sidebar-group">
-          <h2 className="sidebar-group-title">Exposición</h2>
-          {exposicionLinks.map((g) => (
-            <NavLink key={g.to} to={g.to} className={navClass}>
-              <Presentation size={15} />
-              <span className="sidebar-taller-text">
-                <span className="sidebar-taller-title">{g.label}</span>
-                <span className="sidebar-taller-meta">{g.meta}</span>
-              </span>
-            </NavLink>
-          ))}
+          <NavLink to="/exposiciones" className={navClass}>
+            <Presentation size={15} />
+            <span>Exposiciones</span>
+          </NavLink>
         </div>
 
         <div className="sidebar-group">
           <h2 className="sidebar-group-title">Nuestra exposición</h2>
-          <div className="sidebar-link is-disabled" aria-disabled="true">
+          <NavLink to="/nuestra-exposicion" className={navClass}>
             <Clock size={15} />
-            <span className="sidebar-taller-text">
-              <span className="sidebar-taller-title">Clase 21</span>
-              <span className="sidebar-taller-meta">Pendiente de presentar</span>
-            </span>
-          </div>
+            <span>Clase 21 · Pendiente</span>
+          </NavLink>
         </div>
 
         <div className="sidebar-group">

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { RichText } from '../../pages/ClasePage';
-import { exposicionesAlumnos } from '../../data/exposicionesAlumnos.data';
 
 export const guias = [
   { to: '/guia/arquitecturas', label: 'Arquitecturas', meta: 'Clases 1–13' },
@@ -12,7 +11,6 @@ export const guias = [
 export const exposicionLinks = [
   { to: '/exposicion/microservicios', label: 'Presentación', meta: 'Microservicios · Grupo C' },
   { to: '/exposicion/guia', label: 'Guía de la exposición', meta: 'Entender para exponer' },
-  ...exposicionesAlumnos.map((e) => ({ to: `/exposicion/${e.slug}`, label: e.menuLabel, meta: e.menuMeta })),
 ];
 
 export const GuiaTabs: React.FC = () => (

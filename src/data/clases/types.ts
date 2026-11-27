@@ -26,7 +26,8 @@ export type Block =
   | { type: 'table'; headers: string[]; rows: string[][] }
   | { type: 'callout'; text: string }
   | { type: 'cards'; items: { title: string; text: string }[] }
-  | { type: 'diagram'; id: DiagramId; caption?: string };
+  | { type: 'diagram'; id: DiagramId; caption?: string }
+  | { type: 'flow'; steps: string[] };
 
 export interface ClaseSection {
   heading: string;

@@ -59,6 +59,12 @@ export const BlockView: React.FC<{ block: Block }> = ({ block }) => {
       );
     case 'diagram':
       return <ClaseDiagram id={block.id} caption={block.caption} />;
+    case 'flow':
+      return (
+        <ol className="exp-flow">
+          {block.steps.map((step) => <li key={step}><RichText text={step} /></li>)}
+        </ol>
+      );
   }
 };
 
