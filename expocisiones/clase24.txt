@@ -1,780 +1,780 @@
 Hora de inicio de la reunión: 2026-11-26 18:29 GMT-5
 Asistentes
-Alex Gómez, Asbel Enrique Duque Vanegas, Camilo Ruiz Toro, Cesar Augusto Diaz Arriaga, Cristhian Andres Mendoza Villegas, Cristian Felipe Correa Tamayo, Daniel Osorio Orozco, Daniel Rico Palacio, David Steven Martin Munoz, Juan David Roman Marin, Juan Felipe Lozano Aristizabal, Juan Manuel Galvis Morales, Juan Pablo Castaño Castro, Juan Sebastian Sierra Guerrero, Justin Andres Garcia Ocampo, Miguel Angel Soto Grajales, Miguel Mejia, Pablo Alejandro Ortiz Perez, Santiago Andres Diaz Vargas, Santiago Valencia Leon, Stephania Duque Arango, Verónica Naranjo Roman, Victor Wilson Rosero Cuatin, Yayo Gutierrez, Yeison Andres Jaramillo Carvajal
+Student1, Student2, Student3, Teacher, Student4, Student5, Student6, Student7, Student8, Student9, Student10, Student11, Student12, Student13, Student14, Student15, Student16, Student17, Student18, Student19, Student20, Student21, Student22, Student23, Student24
 Transcripción
-Cesar Augusto Diaz Arriaga: Espera,
-Camilo Ruiz Toro: Listo.
-Camilo Ruiz Toro: Hola a todos, buenas noches.
-Camilo Ruiz Toro: Eh,
-Cesar Augusto Diaz Arriaga: espera un momento, espera un momento.
-Cesar Augusto Diaz Arriaga: Clase 24 es esta.
-Cesar Augusto Diaz Arriaga: Sí,
-Camilo Ruiz Toro: listo.
-Cesar Augusto Diaz Arriaga: español de México.
-Cesar Augusto Diaz Arriaga: Falta la de YouTube.
-Cesar Augusto Diaz Arriaga: Ahora sí.
-Camilo Ruiz Toro: Listo.
-Camilo Ruiz Toro: Hoy vamos a hablar entonces en este caso de dos herramientas muy útiles en los sistemas distribuidos que son GRPC y Even Sourcing.
-Camilo Ruiz Toro: Eh, cada uno pues resuelve un problema distinto, pero pues para entenderlas en este caso mejor eh podemos usar vamos a usar el ejemplo de una tienda virtual.
-Camilo Ruiz Toro: Entonces, eh en este caso, imaginemos imaginémonos que alguien entra a realizar una compra, el sistema tiene que revisarse inventario, pues crear el prédio y obviamente procesar el pago.
-Camilo Ruiz Toro: Si todo está en un solo bloque, eh lo que llamamos eh un monolito, esas cosas pasan dentro del mismo programa, pero cuando dividimos el sistema eh en servicios separados, cada parte puede correr en un servidor distinto.
-Camilo Ruiz Toro: En ese caso aparece la red y con ella llegan cosas reales como pues las demoras o fallos momentáneos o incluso respuestas que pueden tardar más de la cuenta.
-Camilo Ruiz Toro: Además, cada servicio suele tener eh su propia base de datos.
-Camilo Ruiz Toro: Por eso pues eh partir un sistema de empresas no basta, hay que ver cómo se hablan entre ellas y cómo cuidamos los datos datos para que todo funcione.
-Camilo Ruiz Toro: Eh, a lo largo de pues de esta exposición eh vamos a volver a esta tienda.
-Camilo Ruiz Toro: En el caso de GRPC, eh nos va a servir para entender cómo eh se comunican los servicios y even sourcing para ver cómo guardamos lo que va pasando con el estado de las cosas.
-Camilo Ruiz Toro: Eh, ninguno soluciona pues todos los problemas de la red por sí solo, pero pues en este caso ayudan mucho.
-Camilo Ruiz Toro: Eh, pasamos a la siguiente diapositiva.
-Camilo Ruiz Toro: Eh, eh, fíjense pues en el flujo de esta eh diapositiva.
-Camilo Ruiz Toro: El cliente web habla pues con los pedidos, luego con inventario y por último pues con los pagos.
-Camilo Ruiz Toro: Si todo sale bien, la compra avanza eh sin problema, pero pues en este caso, ¿qué pasaría si se cae o deja responder eh justo cuando pedido sí está funcionando?
-Camilo Ruiz Toro: Ahí es donde pues empieza todo eh lo interesante.
-Camilo Ruiz Toro: Listo.
-Camilo Ruiz Toro: Pasamos a la siguiente eh diapositiva.
-Camilo Ruiz Toro: Eh, en este caso eh cuando dos servicios se comunican eh básicamente tienen dos caminos, hacerlo de forma eh síncrona o asíncrona.
-Camilo Ruiz Toro: en la comunicación eh síncrona, un servicio manda una petición y se queda esperando respuesta antes de seguir adelante.
-Camilo Ruiz Toro: en laíncrona.
-Camilo Ruiz Toro: El mensaje pues se manda y sigue trabajando sin espera que le contesten al instante.
-Camilo Ruiz Toro: Eh, ¿cuál no cuál conviene más?
-Camilo Ruiz Toro: En este caso depende de lo que necesite el negocio.
-Camilo Ruiz Toro: Por ejemplo, si quiero eh saber si se queda sin stock de un producto, necesito la respuesta ya para de pronto no vender algo que no existe.
-Camilo Ruiz Toro: En cambio, mandar un correo de confirmación es algo que sí podría esperar eh un poco el tema de la respuesta.
-Camilo Ruiz Toro: El problema eh es que en la red no es igual que llamar a una a una función dentro del mismo código.
-Camilo Ruiz Toro: Si no me llega, pues en este caso la respuesta, yo en este caso no sabría de entrada si el otro servicio nunca recibió el mensaje, si lo recibió y falló o si sí hizo el trabajo y solo se perdió la respuesta.
-Camilo Ruiz Toro: Eh, para poner un poco más de contexto se puede pensar en un cobro.
-Camilo Ruiz Toro: Si se cobró la tarjeta, pero no llegó a la confirmación y yo de pronto reintento hacer eh el pago nuevamente a ciegas, puedo incluso cobrar dos veces.
-Camilo Ruiz Toro: Por eso en los sistemas distribuidos importan tanto los tiempos de espera, eh los identificadores de pronto para no repetir acciones y el manejo de errores, como en este caso el tema del pago.
-Camilo Ruiz Toro: Y al final es ponernos de acuerdo en qué significa que algo salió bien y qué hacemos cuando hay dudas.
-Camilo Ruiz Toro: Eh, un ejemplo es que no es lo mismo hacer una consulta que solo la información que ejecutar un cobro donde equivocarse o repetir si tiene un impacto directo en la plata pues de el cliente.
-Camilo Ruiz Toro: Eh, bueno, avanzando, eh, RPC significa remote procedure call en la siguiente diapositiva o llamada procedimiento remoto.
-Camilo Ruiz Toro: La idea detrás de esto pues es simple, que un programa pueda llamar a una función como si estuviera eh ahí mismo, aunque en realidad se ejecute en otro proceso o en una máquina.
-Camilo Ruiz Toro: Cuando se hace una llamada local, los datos se pasan directo a la función.
-Camilo Ruiz Toro: En RPC toca pues empaquetar esos datos para que por la red eh armarlos de nuevo en el otro lado y luego devoluver el resultado por el mismo camino para que pues en este caso el programador no tenga que pues estar armando eh mensajes a mano cada vez existe algo
+Teacher: Espera,
+Student3: Listo.
+Student3: Hola a todos, buenas noches.
+Student3: Eh,
+Teacher: espera un momento, espera un momento.
+Teacher: Clase 24 es esta.
+Teacher: Sí,
+Student3: listo.
+Teacher: español de México.
+Teacher: Falta la de YouTube.
+Teacher: Ahora sí.
+Student3: Listo.
+Student3: Hoy vamos a hablar entonces en este caso de dos herramientas muy útiles en los sistemas distribuidos que son GRPC y Even Sourcing.
+Student3: Eh, cada uno pues resuelve un problema distinto, pero pues para entenderlas en este caso mejor eh podemos usar vamos a usar el ejemplo de una tienda virtual.
+Student3: Entonces, eh en este caso, imaginemos imaginémonos que alguien entra a realizar una compra, el sistema tiene que revisarse inventario, pues crear el prédio y obviamente procesar el pago.
+Student3: Si todo está en un solo bloque, eh lo que llamamos eh un monolito, esas cosas pasan dentro del mismo programa, pero cuando dividimos el sistema eh en servicios separados, cada parte puede correr en un servidor distinto.
+Student3: En ese caso aparece la red y con ella llegan cosas reales como pues las demoras o fallos momentáneos o incluso respuestas que pueden tardar más de la cuenta.
+Student3: Además, cada servicio suele tener eh su propia base de datos.
+Student3: Por eso pues eh partir un sistema de empresas no basta, hay que ver cómo se hablan entre ellas y cómo cuidamos los datos datos para que todo funcione.
+Student3: Eh, a lo largo de pues de esta exposición eh vamos a volver a esta tienda.
+Student3: En el caso de GRPC, eh nos va a servir para entender cómo eh se comunican los servicios y even sourcing para ver cómo guardamos lo que va pasando con el estado de las cosas.
+Student3: Eh, ninguno soluciona pues todos los problemas de la red por sí solo, pero pues en este caso ayudan mucho.
+Student3: Eh, pasamos a la siguiente diapositiva.
+Student3: Eh, eh, fíjense pues en el flujo de esta eh diapositiva.
+Student3: El cliente web habla pues con los pedidos, luego con inventario y por último pues con los pagos.
+Student3: Si todo sale bien, la compra avanza eh sin problema, pero pues en este caso, ¿qué pasaría si se cae o deja responder eh justo cuando pedido sí está funcionando?
+Student3: Ahí es donde pues empieza todo eh lo interesante.
+Student3: Listo.
+Student3: Pasamos a la siguiente eh diapositiva.
+Student3: Eh, en este caso eh cuando dos servicios se comunican eh básicamente tienen dos caminos, hacerlo de forma eh síncrona o asíncrona.
+Student3: en la comunicación eh síncrona, un servicio manda una petición y se queda esperando respuesta antes de seguir adelante.
+Student3: en laíncrona.
+Student3: El mensaje pues se manda y sigue trabajando sin espera que le contesten al instante.
+Student3: Eh, ¿cuál no cuál conviene más?
+Student3: En este caso depende de lo que necesite el negocio.
+Student3: Por ejemplo, si quiero eh saber si se queda sin stock de un producto, necesito la respuesta ya para de pronto no vender algo que no existe.
+Student3: En cambio, mandar un correo de confirmación es algo que sí podría esperar eh un poco el tema de la respuesta.
+Student3: El problema eh es que en la red no es igual que llamar a una a una función dentro del mismo código.
+Student3: Si no me llega, pues en este caso la respuesta, yo en este caso no sabría de entrada si el otro servicio nunca recibió el mensaje, si lo recibió y falló o si sí hizo el trabajo y solo se perdió la respuesta.
+Student3: Eh, para poner un poco más de contexto se puede pensar en un cobro.
+Student3: Si se cobró la tarjeta, pero no llegó a la confirmación y yo de pronto reintento hacer eh el pago nuevamente a ciegas, puedo incluso cobrar dos veces.
+Student3: Por eso en los sistemas distribuidos importan tanto los tiempos de espera, eh los identificadores de pronto para no repetir acciones y el manejo de errores, como en este caso el tema del pago.
+Student3: Y al final es ponernos de acuerdo en qué significa que algo salió bien y qué hacemos cuando hay dudas.
+Student3: Eh, un ejemplo es que no es lo mismo hacer una consulta que solo la información que ejecutar un cobro donde equivocarse o repetir si tiene un impacto directo en la plata pues de el cliente.
+Student3: Eh, bueno, avanzando, eh, RPC significa remote procedure call en la siguiente diapositiva o llamada procedimiento remoto.
+Student3: La idea detrás de esto pues es simple, que un programa pueda llamar a una función como si estuviera eh ahí mismo, aunque en realidad se ejecute en otro proceso o en una máquina.
+Student3: Cuando se hace una llamada local, los datos se pasan directo a la función.
+Student3: En RPC toca pues empaquetar esos datos para que por la red eh armarlos de nuevo en el otro lado y luego devoluver el resultado por el mismo camino para que pues en este caso el programador no tenga que pues estar armando eh mensajes a mano cada vez existe algo
 00:05:00
-Camilo Ruiz Toro: llamado STAP que actúa como un representante local de servicio remoto.
-Camilo Ruiz Toro: En este caso se le puede llamar, pues pues podemos llamar a un método normal, un código y pues él se encarga del viaje que va por detrás.
-Camilo Ruiz Toro: Eso hace el código pues en este caso mucho más cómodo, si mucho más cómodo, pero no convierte pues una llamada de red en una llamada local.
-Camilo Ruiz Toro: La red sigue pudiendo pues en este caso fallar o incluso ir lenta.
-Camilo Ruiz Toro: RPC básicamente existe eh desde hace tiempo y el GRPC es como una versión moderna que junta eh los contratos bien definidos, generación automática de código y en este caso un transporte eh rápido.
-Camilo Ruiz Toro: Eh, al recorrer pues el diagrama de la diapositiva de izquierda a derecha, si de pedidos llamamos algo como reservar inventario, en el código aparece pues como una función muy común y corriente, pero lo que entran son los datos del producto y la cantidad.
-Camilo Ruiz Toro: Viaja obviamente por el staff hasta el inventario y lo que sale es la confirmación de si se pudo pues reservar o no.
-Camilo Ruiz Toro: Avanzando a la siguiente eh diapositiva, eh vamos a hablar sobre qué es GRPC.
-Camilo Ruiz Toro: GRPC es básicamente un framework eh abierto para hacer llamadas remotas que nació en Google.
-Camilo Ruiz Toro: Su gracia es que se define un contrato con los eh servicios y métodos y a partir de ahí se genera un código para distintos lenguajes.
-Camilo Ruiz Toro: Eh, por defecto se usa lo que es llamado protocol viewfers para empaquetar los datos y HTTP2 para transportarlos.
-Camilo Ruiz Toro: Una ventaja pues muy práctica es que distintos lenguajes pueden hablarse sin problemas siempre que compran pues con el mismo tipo de contrato.
-Camilo Ruiz Toro: En nuestra tienda pedidos podrían estar en Java y pagos en Python y no tienen que estar hechos igual por dentro, solo que ambos tienen que entenderse en las operaciones y pues los mensajes que se intercambian.
-Camilo Ruiz Toro: Además, eh trae cosas listas como para usar códigos de estado, metadatos o incluso tiempos, límites y streaming.
-Camilo Ruiz Toro: Es importante no confundirlo.
-Camilo Ruiz Toro: GRPC no es una base de datos directamente, ni un gestor de colas, ni guarda eh datos por sí mismo, simplemente es una herramienta de comunicación.
-Camilo Ruiz Toro: Sirve sobre todo eh cuando tenemos servicios internos que se hablan mucho y pues se quieren tener como unas reglas claras.
-Camilo Ruiz Toro: Colocando un ejemplo, sería por ejemplo eh el pedido 42 de de la tienda.
-Camilo Ruiz Toro: ¿Sí?
-Camilo Ruiz Toro: Imaginemos que consultamos el pedido 42. El cliente arma la petición con ese número, la capa de GRPC la serializa y la manda por HTTP2 y el servidor de pedidos atiende pues esa llamada usando su propia lógica.
-Camilo Ruiz Toro: Y en este caso pues cada pieza tiene un rol claro.
-Camilo Ruiz Toro: Eh, avanzando en las siguientes diapositivas, hablemos de arquitectura de GRPC.
-Camilo Ruiz Toro: Y veamos qué pasa por dentro cuando un cliente quiere consultar un pedido.
-Camilo Ruiz Toro: En este diagrama que vemos en la diapositiva, del lado izquierdo está el cliente.
-Camilo Ruiz Toro: Su staff eh toma los parámetros, la librería de GRPC lo serializa y el transporte los manda por red a pasta eh el servidor.
-Camilo Ruiz Toro: del lado del servidor, la infraestructura del GRPC pues recibe en este caso el mensaje, ubica qué método corresponde y deserializa los datos y se los pasa, pues al código que implementa el servicio.
-Camilo Ruiz Toro: Allí corre la lógica de negocio y se devuelve la respuesta o un error en caso de que de pronto algo haya fallado que vuelve hasta la interfaz del cliente.
-Camilo Ruiz Toro: Eh, algo muy clave eh aquí es separar de pronto el contrato de la implementación.
-Camilo Ruiz Toro: El contrato dice qué se puede llamar y con qué datos, pero pues no dice exactamente cómo consulta el servidor su base de datos ni qué reglas aplica.
-Camilo Ruiz Toro: También se pueden meter interceptores para logs, métricas o autenticación y en producción conviene pues utilizar DLS y validar los permisos.
-Camilo Ruiz Toro: Un ejemplo, por ejemplo, en el recorrido con G Order, el cliente no va directo eh a la base de datos de pedidos, le pide el dato al servicio de pedidos y ese servicio desde ahí responde con la eh
-Camilo Ruiz Toro: información que esté autorizada.
-Camilo Ruiz Toro: En cambio, si cambiamos eh el ejemplo de pronto a crear un pedido o consultar un dato, el camino por el stap HTTP2 y el hander se mantiene.
-Camilo Ruiz Toro: Lo que único que cambia pues en este caso sería pues el método y los datos que van y vienen.
-Camilo Ruiz Toro: Eh, ahora pues vamos a hablar sobre GRPC frente a red en la siguiente diapositiva.
-Camilo Ruiz Toro: Aquí para ya cerrar como tal eh esta parte compararemos el GRPC con REST, que es muy conocido.
-Camilo Ruiz Toro: Red suele ser suele pensarse, mejor dicho, alrededor de recursos y rutas, por ejemplo, hacer un get a order 42, mientras que GRPC se enfoca más a en invocar métodos definidos en un contrato, como quizás llamar get order, como lo podemos ver en esta diapositiva.
+Student3: llamado STAP que actúa como un representante local de servicio remoto.
+Student3: En este caso se le puede llamar, pues pues podemos llamar a un método normal, un código y pues él se encarga del viaje que va por detrás.
+Student3: Eso hace el código pues en este caso mucho más cómodo, si mucho más cómodo, pero no convierte pues una llamada de red en una llamada local.
+Student3: La red sigue pudiendo pues en este caso fallar o incluso ir lenta.
+Student3: RPC básicamente existe eh desde hace tiempo y el GRPC es como una versión moderna que junta eh los contratos bien definidos, generación automática de código y en este caso un transporte eh rápido.
+Student3: Eh, al recorrer pues el diagrama de la diapositiva de izquierda a derecha, si de pedidos llamamos algo como reservar inventario, en el código aparece pues como una función muy común y corriente, pero lo que entran son los datos del producto y la cantidad.
+Student3: Viaja obviamente por el staff hasta el inventario y lo que sale es la confirmación de si se pudo pues reservar o no.
+Student3: Avanzando a la siguiente eh diapositiva, eh vamos a hablar sobre qué es GRPC.
+Student3: GRPC es básicamente un framework eh abierto para hacer llamadas remotas que nació en Google.
+Student3: Su gracia es que se define un contrato con los eh servicios y métodos y a partir de ahí se genera un código para distintos lenguajes.
+Student3: Eh, por defecto se usa lo que es llamado protocol viewfers para empaquetar los datos y HTTP2 para transportarlos.
+Student3: Una ventaja pues muy práctica es que distintos lenguajes pueden hablarse sin problemas siempre que compran pues con el mismo tipo de contrato.
+Student3: En nuestra tienda pedidos podrían estar en Java y pagos en Python y no tienen que estar hechos igual por dentro, solo que ambos tienen que entenderse en las operaciones y pues los mensajes que se intercambian.
+Student3: Además, eh trae cosas listas como para usar códigos de estado, metadatos o incluso tiempos, límites y streaming.
+Student3: Es importante no confundirlo.
+Student3: GRPC no es una base de datos directamente, ni un gestor de colas, ni guarda eh datos por sí mismo, simplemente es una herramienta de comunicación.
+Student3: Sirve sobre todo eh cuando tenemos servicios internos que se hablan mucho y pues se quieren tener como unas reglas claras.
+Student3: Colocando un ejemplo, sería por ejemplo eh el pedido 42 de de la tienda.
+Student3: ¿Sí?
+Student3: Imaginemos que consultamos el pedido 42. El cliente arma la petición con ese número, la capa de GRPC la serializa y la manda por HTTP2 y el servidor de pedidos atiende pues esa llamada usando su propia lógica.
+Student3: Y en este caso pues cada pieza tiene un rol claro.
+Student3: Eh, avanzando en las siguientes diapositivas, hablemos de arquitectura de GRPC.
+Student3: Y veamos qué pasa por dentro cuando un cliente quiere consultar un pedido.
+Student3: En este diagrama que vemos en la diapositiva, del lado izquierdo está el cliente.
+Student3: Su staff eh toma los parámetros, la librería de GRPC lo serializa y el transporte los manda por red a pasta eh el servidor.
+Student3: del lado del servidor, la infraestructura del GRPC pues recibe en este caso el mensaje, ubica qué método corresponde y deserializa los datos y se los pasa, pues al código que implementa el servicio.
+Student3: Allí corre la lógica de negocio y se devuelve la respuesta o un error en caso de que de pronto algo haya fallado que vuelve hasta la interfaz del cliente.
+Student3: Eh, algo muy clave eh aquí es separar de pronto el contrato de la implementación.
+Student3: El contrato dice qué se puede llamar y con qué datos, pero pues no dice exactamente cómo consulta el servidor su base de datos ni qué reglas aplica.
+Student3: También se pueden meter interceptores para logs, métricas o autenticación y en producción conviene pues utilizar DLS y validar los permisos.
+Student3: Un ejemplo, por ejemplo, en el recorrido con G Order, el cliente no va directo eh a la base de datos de pedidos, le pide el dato al servicio de pedidos y ese servicio desde ahí responde con la eh
+Student3: información que esté autorizada.
+Student3: En cambio, si cambiamos eh el ejemplo de pronto a crear un pedido o consultar un dato, el camino por el stap HTTP2 y el hander se mantiene.
+Student3: Lo que único que cambia pues en este caso sería pues el método y los datos que van y vienen.
+Student3: Eh, ahora pues vamos a hablar sobre GRPC frente a red en la siguiente diapositiva.
+Student3: Aquí para ya cerrar como tal eh esta parte compararemos el GRPC con REST, que es muy conocido.
+Student3: Red suele ser suele pensarse, mejor dicho, alrededor de recursos y rutas, por ejemplo, hacer un get a order 42, mientras que GRPC se enfoca más a en invocar métodos definidos en un contrato, como quizás llamar get order, como lo podemos ver en esta diapositiva.
 00:10:00
-Camilo Ruiz Toro: En redes muy común usar Jason y en GRPC lo habitual es usar mensajes binarios con protocol viewfers que suelen básicamente ser más compactos y rápidos de procesar,
-Camilo Ruiz Toro: aunque el rendimiento final siempre depende pues del contexto y de cómo esté armado eh el sistema.
-Camilo Ruiz Toro: Rest tiene pues la ventaja de que encaja muy bien con navegadores y herramientas estándar, mientras que RFPC eh brilla mucho en comunicación entre servicios internos y cuando necesitamos eh contratos estrictos o streaming.
-Camilo Ruiz Toro: Para web suele utilizarse algo más o menos como GRPC web o un proxy.
-Camilo Ruiz Toro: No es que de pronto uno sea mejor que lo otro, le gane el otro.
-Camilo Ruiz Toro: Muchas arquitecturas pues usan reds rest hacia afuera con clientes o navegadores y grpc.
-Camilo Ruiz Toro: eh por dentro entre microservicios.
-Camilo Ruiz Toro: Con eso eh cerraríamos los fundamentos de GRPC y ahora Justin les va a contar cómo se escribe el contrato y qué pasa más a detalle cuando ocurre la comunicación.
-Justin Andres Garcia Ocampo: Hola, buenas noches, profe.
-Justin Andres Garcia Ocampo: Uy, creo que eso se me ve feo.
-Justin Andres Garcia Ocampo: Lo tenía tapado, profe, con un sticker para los hackers, pero ya creo que se ve bien.
-Justin Andres Garcia Ocampo: Eh, bueno, profe, entonces Juan Camilo nos explicó qué es el GRPC.
-Justin Andres Garcia Ocampo: También nos di un ejemplo muy bueno que me se me ocurre ahorita tomarlo y continuarlo, que él nos decía el cómo se comunica de pronto un servicio de pedidos.
-Justin Andres Garcia Ocampo: ¿Cómo le cómo el servicio de pedidos le pregunta el servicio de inventarios, ¿cierto?
-Justin Andres Garcia Ocampo: Y nos hizo un ejemplo del del pedido 42 y demás.
-Justin Andres Garcia Ocampo: Entonces, bueno, tomando eso, volvemos a la pregunta.
-Justin Andres Garcia Ocampo: Entonces, ¿cómo el servicio de pedido le pregunta al servicio de inventario?
-Justin Andres Garcia Ocampo: Se le pregunta, como hay stock de este producto, entonces, ¿cómo le envía esa información?
-Justin Andres Garcia Ocampo: Si ese formato Jason le envía ID 2 pun 42, total 50,000 eh nombre, etc.
-Justin Andres Garcia Ocampo: ¿Cierto?
-Justin Andres Garcia Ocampo: Esto funciona bien, es a lo que estamos acostumbrados y pero cada vez que se manda un mensaje tiene que escribir también el nombre, el nombre de los campos, el ID, el total.
-Justin Andres Garcia Ocampo: Entonces, si mando miles de mensajes, repito innecesariamente miles de veces ese nombre, miles de veces digo ID, miles de veces digo total.
-Justin Andres Garcia Ocampo: Entonces, lo que hace esto que ya nos venía contando Juan Camilo, es que usa otro formato, el protocol buffer que está está su forma corta es protobof.
-Justin Andres Garcia Ocampo: Entonces, la idea de protobof ya sabemos cuál es, ¿no?
-Justin Andres Garcia Ocampo: Ahorrar memoria.
-Justin Andres Garcia Ocampo: Entonces, en lugar de decir eh le envío ID total, sino se le pone un nombre o se le pone un número, por ejemplo, ID es número uno y campo total es número dos y nombre es número tres.
-Justin Andres Garcia Ocampo: Entonces, cuando envía o cuando el mensaje viaja, solo viaja el valor correspondiente.
-Justin Andres Garcia Ocampo: Los nombres ya no viajan con él.
-Justin Andres Garcia Ocampo: Entonces, el resultado sería un mensaje más corto, que se procese más rápido y que un punto clave es que es binario, o sea, no son son unos y ceros, ¿no?
-Justin Andres Garcia Ocampo: Texto que se puede leer y demás, ¿verdad?
-Justin Andres Garcia Ocampo: Claramente eso no significa que vaya encriptado, que sea binario, no significa que sea más seguro.
-Justin Andres Garcia Ocampo: Claramente si alguien intercepta el mensaje con herramientas adecuadas, lo va a poder leer, lo va a poder desempaquetar y demás, ¿cierto?
-Justin Andres Garcia Ocampo: Ya protegerlo son otras cosas distintas, pero protegerlo se usan otras cosas que vamos a ver más adelante, aunque bueno, tenemos el detalle, ¿no?
-Justin Andres Garcia Ocampo: Se elimina un campo, podemos eh procesar más rápido y la información viaja más resumida, más comprimida y viaja en binario.
-Justin Andres Garcia Ocampo: Esos tres datos claves.
-Justin Andres Garcia Ocampo: ¿Qué más tenemos por acá de la diapositiva?
-Justin Andres Garcia Ocampo: Bueno, eso sería como lo clave.
-Justin Andres Garcia Ocampo: Si quieres podemos pasar a la siguiente, porfa.
-Justin Andres Garcia Ocampo: Bueno, acá tenemos el tema de ya dijimos cómo dos servicios se ponen de acuerdo, ¿verdad?
-Justin Andres Garcia Ocampo: el servicio de inventario, el servicio de de envío, el no recuerdo cuál fue que puse envío de o de bueno, el otro el otro servicio que se está comunicando en el ejemplo.
-Justin Andres Garcia Ocampo: Entonces acá estamos explicando ya dónde queda escrito ese acuerdo.
-Justin Andres Garcia Ocampo: Este acuerdo queda escrito en un archivo que termina en punto proto.
-Justin Andres Garcia Ocampo: Ese es el archivo que es el contrato.
-Justin Andres Garcia Ocampo: Entonces, si vamos acá, vemos que dice service order service.
+Student3: En redes muy común usar Jason y en GRPC lo habitual es usar mensajes binarios con protocol viewfers que suelen básicamente ser más compactos y rápidos de procesar,
+Student3: aunque el rendimiento final siempre depende pues del contexto y de cómo esté armado eh el sistema.
+Student3: Rest tiene pues la ventaja de que encaja muy bien con navegadores y herramientas estándar, mientras que RFPC eh brilla mucho en comunicación entre servicios internos y cuando necesitamos eh contratos estrictos o streaming.
+Student3: Para web suele utilizarse algo más o menos como GRPC web o un proxy.
+Student3: No es que de pronto uno sea mejor que lo otro, le gane el otro.
+Student3: Muchas arquitecturas pues usan reds rest hacia afuera con clientes o navegadores y grpc.
+Student3: eh por dentro entre microservicios.
+Student3: Con eso eh cerraríamos los fundamentos de GRPC y ahora Student14 les va a contar cómo se escribe el contrato y qué pasa más a detalle cuando ocurre la comunicación.
+Student14: Hola, buenas noches, profe.
+Student14: Uy, creo que eso se me ve feo.
+Student14: Lo tenía tapado, profe, con un sticker para los hackers, pero ya creo que se ve bien.
+Student14: Eh, bueno, profe, entonces Student3 nos explicó qué es el GRPC.
+Student14: También nos di un ejemplo muy bueno que me se me ocurre ahorita tomarlo y continuarlo, que él nos decía el cómo se comunica de pronto un servicio de pedidos.
+Student14: ¿Cómo le cómo el servicio de pedidos le pregunta el servicio de inventarios, ¿cierto?
+Student14: Y nos hizo un ejemplo del del pedido 42 y demás.
+Student14: Entonces, bueno, tomando eso, volvemos a la pregunta.
+Student14: Entonces, ¿cómo el servicio de pedido le pregunta al servicio de inventario?
+Student14: Se le pregunta, como hay stock de este producto, entonces, ¿cómo le envía esa información?
+Student14: Si ese formato Jason le envía ID 2 pun 42, total 50,000 eh nombre, etc.
+Student14: ¿Cierto?
+Student14: Esto funciona bien, es a lo que estamos acostumbrados y pero cada vez que se manda un mensaje tiene que escribir también el nombre, el nombre de los campos, el ID, el total.
+Student14: Entonces, si mando miles de mensajes, repito innecesariamente miles de veces ese nombre, miles de veces digo ID, miles de veces digo total.
+Student14: Entonces, lo que hace esto que ya nos venía contando Student3, es que usa otro formato, el protocol buffer que está está su forma corta es protobof.
+Student14: Entonces, la idea de protobof ya sabemos cuál es, ¿no?
+Student14: Ahorrar memoria.
+Student14: Entonces, en lugar de decir eh le envío ID total, sino se le pone un nombre o se le pone un número, por ejemplo, ID es número uno y campo total es número dos y nombre es número tres.
+Student14: Entonces, cuando envía o cuando el mensaje viaja, solo viaja el valor correspondiente.
+Student14: Los nombres ya no viajan con él.
+Student14: Entonces, el resultado sería un mensaje más corto, que se procese más rápido y que un punto clave es que es binario, o sea, no son son unos y ceros, ¿no?
+Student14: Texto que se puede leer y demás, ¿verdad?
+Student14: Claramente eso no significa que vaya encriptado, que sea binario, no significa que sea más seguro.
+Student14: Claramente si alguien intercepta el mensaje con herramientas adecuadas, lo va a poder leer, lo va a poder desempaquetar y demás, ¿cierto?
+Student14: Ya protegerlo son otras cosas distintas, pero protegerlo se usan otras cosas que vamos a ver más adelante, aunque bueno, tenemos el detalle, ¿no?
+Student14: Se elimina un campo, podemos eh procesar más rápido y la información viaja más resumida, más comprimida y viaja en binario.
+Student14: Esos tres datos claves.
+Student14: ¿Qué más tenemos por acá de la diapositiva?
+Student14: Bueno, eso sería como lo clave.
+Student14: Si quieres podemos pasar a la siguiente, porfa.
+Student14: Bueno, acá tenemos el tema de ya dijimos cómo dos servicios se ponen de acuerdo, ¿verdad?
+Student14: el servicio de inventario, el servicio de de envío, el no recuerdo cuál fue que puse envío de o de bueno, el otro el otro servicio que se está comunicando en el ejemplo.
+Student14: Entonces acá estamos explicando ya dónde queda escrito ese acuerdo.
+Student14: Este acuerdo queda escrito en un archivo que termina en punto proto.
+Student14: Ese es el archivo que es el contrato.
+Student14: Entonces, si vamos acá, vemos que dice service order service.
 00:15:00
-Justin Andres Garcia Ocampo: Entonces service order service básicamente es que existe un servicio que se llama order service, ¿verdad?
-Justin Andres Garcia Ocampo: El servicio del el de pedidos.
-Justin Andres Garcia Ocampo: Entonces, RPC get order.
-Justin Andres Garcia Ocampo: Ese servicio ofrece una operación llamada get order, o sea, consultar un pedido, order request.
-Justin Andres Garcia Ocampo: Para pedirla hay que mandar un mensaje de tipo order request y returns order reply y la respuesta pues la devuelven un tipo order reply.
-Justin Andres Garcia Ocampo: E bueno, el mensaje string ID1, el mensaje orden request tiene un campo que se llama llamado ID y es el campo número uno.
-Justin Andres Garcia Ocampo: Hasta ahí, claro.
-Justin Andres Garcia Ocampo: Entonces, ese uno no es un valor, no significa ID igual a 1. Ese es el número del campo que estamos hablando antes, que para IDs el campo corresponde al valor número uno y es lo que usan para guiarse y eleviar la información.
-Justin Andres Garcia Ocampo: Eh, bueno, entonces acá ya básicamente así que el cliente puede estar hecho en Java, el servicio puede estar hecho en Python y se van a entender problema porque los dos siguen el mismo contrato que es este archivo punto proto.
-Justin Andres Garcia Ocampo: Una cosa importante es que el contrato hay que cuidarlo.
-Justin Andres Garcia Ocampo: Por ejemplo, si el campo total antes era en pesos y alguien lo cambia en dólares sin avisar, el mensaje sigue siendo igual de válido.
-Justin Andres Garcia Ocampo: Pero los clientes van a mostrar valores equivocados.
-Justin Andres Garcia Ocampo: Entonces, ahí donde se empiezan a generar confusiones.
-Justin Andres Garcia Ocampo: Por por eso los contratos se versionan y se revisan como cualquier código.
-Justin Andres Garcia Ocampo: Tal cual.
-Justin Andres Garcia Ocampo: Eh, ¿y qué dato tendríamos ahí para anotar?
-Justin Andres Garcia Ocampo: Bueno, creo que eso sería todo por esa parte.
-Justin Andres Garcia Ocampo: Ah, bueno, acá.
-Justin Andres Garcia Ocampo: Entonces, ya sabemos qué se manda.
-Justin Andres Garcia Ocampo: Ahora tenemos que saber por dónde se manda.
-Justin Andres Garcia Ocampo: Entonces, GP GP GRPC usa HTTP2, que es la versión más moderna del protocolo que que usa la web.
-Justin Andres Garcia Ocampo: Entonces, su mejora principal se llama multiplexación.
-Justin Andres Garcia Ocampo: Término superclejo, pero imaginémonos que que pedido, digamos, pedidos necesita consultar stock de tres productos, camisetas, zapatos, gorras.
-Justin Andres Garcia Ocampo: Entonces, con la forma más antigua de comunicación, esas consultas tenían que esperar un turno.
-Justin Andres Garcia Ocampo: Iba una tras otra.
-Justin Andres Garcia Ocampo: o abrir varias conexiones, ¿verdad?
-Justin Andres Garcia Ocampo: Entonces, con http2 pedimos pedidos, hace solo una conexión y manda las tres consultas al mismo tiempo, las tres mezcladas.
-Justin Andres Garcia Ocampo: Entonces, la respuesta también van a volver mezcladas cada una cuando esté lista.
-Justin Andres Garcia Ocampo: Si la gorra tarda más, pues no va a bloquear a las otras.
-Justin Andres Garcia Ocampo: Si buscar tenis tarda más, no va a bloquear a las otras dos.
-Justin Andres Garcia Ocampo: Entonces, acá lo que vemos en la animación lo vemos como un tubo grande y hace los stream A, stream B y son Son dos consultas diferentes que están viajando al mismo tiempo con diferentes tiempos de envío, tal vez diferentes tiempos de respuesta,
-Justin Andres Garcia Ocampo: dependiendo de que de qué tan compleja sea la consulta, pero ninguna está bloqueando la otra.
-Justin Andres Garcia Ocampo: Entonces, ahí lo que tenemos, ¿no?
-Justin Andres Garcia Ocampo: Eh, claro que si la red pierde paquetes todavía puede haber demoras, ¿verdad?
-Justin Andres Garcia Ocampo: No, no es algo como que estamos solucionando en gran parte un problema.
-Justin Andres Garcia Ocampo: es una forma de trabajo más práctica, pero es como una buena práctica el reutilizar la misma conexión para abrir nuevas u otras consultas.
-Justin Andres Garcia Ocampo: Entonces, bueno, eso tenemos por eso, por ese lado, el cómo viajan.
-Justin Andres Garcia Ocampo: Ya podemos pasar la siguiente.
-Justin Andres Garcia Ocampo: Okay.
-Justin Andres Garcia Ocampo: Entonces, acá vemos los cuatro tipos de comunicación.
-Justin Andres Garcia Ocampo: Entonces, GRPC permite cuatro formas de comunicarse.
-Justin Andres Garcia Ocampo: Entonces, vamos, por ejemplo, la primera, la unitaria, uno a uno.
-Justin Andres Garcia Ocampo: El cliente manda una solicitud y recibe una respuesta.
-Justin Andres Garcia Ocampo: Dame 42 pedidos.
-Justin Andres Garcia Ocampo: Aquí está, está pagado.
-Justin Andres Garcia Ocampo: Tal cual es lo más común.
-Justin Andres Garcia Ocampo: Tenemos la de la dos, el streaming del servidor.
-Justin Andres Garcia Ocampo: Uno a muchos.
-Justin Andres Garcia Ocampo: Un cliente manda una solicitud, el servidor responde con varios mensajes uno tras otro, sin cerrar la llamada.
-Justin Andres Garcia Ocampo: Eh, quiero seguirme en vivo.
-Justin Andres Garcia Ocampo: Salió de la bodega, va en camino, llegó a tu ciudad.
-Justin Andres Garcia Ocampo: Una pregunta, varias respuestas, ¿verdad?
-Justin Andres Garcia Ocampo: El streaming del cliente, mucho a un muchos a unos.
-Justin Andres Garcia Ocampo: El cliente manda varios mensajes y el servidor responde una sola vez al final.
-Justin Andres Garcia Ocampo: Ejemplo, eh, subir 500 productos en inventario, uno por uno.
-Justin Andres Garcia Ocampo: Y al terminar el servidor dice, bueno, recibí los ya recibí los 500. Eh, bidireccional, muchos a muchos.
-Justin Andres Garcia Ocampo: Los dos mandan mensajes cuando quieran todo el tiempo.
-Justin Andres Garcia Ocampo: Ah, bueno, ahí está como el la animación que nos ayuda a entender, imaginarlo un poco mejor.
-Justin Andres Garcia Ocampo: Eh, manda mensajes cuando quieran dentro de la misma llamada, por ejemplo, un chat eh donde un cliente y una tienda, ambos están escribiendo, no están esperando turno, ¿dónde está mi pedido?
+Student14: Entonces service order service básicamente es que existe un servicio que se llama order service, ¿verdad?
+Student14: El servicio del el de pedidos.
+Student14: Entonces, RPC get order.
+Student14: Ese servicio ofrece una operación llamada get order, o sea, consultar un pedido, order request.
+Student14: Para pedirla hay que mandar un mensaje de tipo order request y returns order reply y la respuesta pues la devuelven un tipo order reply.
+Student14: E bueno, el mensaje string ID1, el mensaje orden request tiene un campo que se llama llamado ID y es el campo número uno.
+Student14: Hasta ahí, claro.
+Student14: Entonces, ese uno no es un valor, no significa ID igual a 1. Ese es el número del campo que estamos hablando antes, que para IDs el campo corresponde al valor número uno y es lo que usan para guiarse y eleviar la información.
+Student14: Eh, bueno, entonces acá ya básicamente así que el cliente puede estar hecho en Java, el servicio puede estar hecho en Python y se van a entender problema porque los dos siguen el mismo contrato que es este archivo punto proto.
+Student14: Una cosa importante es que el contrato hay que cuidarlo.
+Student14: Por ejemplo, si el campo total antes era en pesos y alguien lo cambia en dólares sin avisar, el mensaje sigue siendo igual de válido.
+Student14: Pero los clientes van a mostrar valores equivocados.
+Student14: Entonces, ahí donde se empiezan a generar confusiones.
+Student14: Por por eso los contratos se versionan y se revisan como cualquier código.
+Student14: Tal cual.
+Student14: Eh, ¿y qué dato tendríamos ahí para anotar?
+Student14: Bueno, creo que eso sería todo por esa parte.
+Student14: Ah, bueno, acá.
+Student14: Entonces, ya sabemos qué se manda.
+Student14: Ahora tenemos que saber por dónde se manda.
+Student14: Entonces, GP GP GRPC usa HTTP2, que es la versión más moderna del protocolo que que usa la web.
+Student14: Entonces, su mejora principal se llama multiplexación.
+Student14: Término superclejo, pero imaginémonos que que pedido, digamos, pedidos necesita consultar stock de tres productos, camisetas, zapatos, gorras.
+Student14: Entonces, con la forma más antigua de comunicación, esas consultas tenían que esperar un turno.
+Student14: Iba una tras otra.
+Student14: o abrir varias conexiones, ¿verdad?
+Student14: Entonces, con http2 pedimos pedidos, hace solo una conexión y manda las tres consultas al mismo tiempo, las tres mezcladas.
+Student14: Entonces, la respuesta también van a volver mezcladas cada una cuando esté lista.
+Student14: Si la gorra tarda más, pues no va a bloquear a las otras.
+Student14: Si buscar tenis tarda más, no va a bloquear a las otras dos.
+Student14: Entonces, acá lo que vemos en la animación lo vemos como un tubo grande y hace los stream A, stream B y son Son dos consultas diferentes que están viajando al mismo tiempo con diferentes tiempos de envío, tal vez diferentes tiempos de respuesta,
+Student14: dependiendo de que de qué tan compleja sea la consulta, pero ninguna está bloqueando la otra.
+Student14: Entonces, ahí lo que tenemos, ¿no?
+Student14: Eh, claro que si la red pierde paquetes todavía puede haber demoras, ¿verdad?
+Student14: No, no es algo como que estamos solucionando en gran parte un problema.
+Student14: es una forma de trabajo más práctica, pero es como una buena práctica el reutilizar la misma conexión para abrir nuevas u otras consultas.
+Student14: Entonces, bueno, eso tenemos por eso, por ese lado, el cómo viajan.
+Student14: Ya podemos pasar la siguiente.
+Student14: Okay.
+Student14: Entonces, acá vemos los cuatro tipos de comunicación.
+Student14: Entonces, GRPC permite cuatro formas de comunicarse.
+Student14: Entonces, vamos, por ejemplo, la primera, la unitaria, uno a uno.
+Student14: El cliente manda una solicitud y recibe una respuesta.
+Student14: Dame 42 pedidos.
+Student14: Aquí está, está pagado.
+Student14: Tal cual es lo más común.
+Student14: Tenemos la de la dos, el streaming del servidor.
+Student14: Uno a muchos.
+Student14: Un cliente manda una solicitud, el servidor responde con varios mensajes uno tras otro, sin cerrar la llamada.
+Student14: Eh, quiero seguirme en vivo.
+Student14: Salió de la bodega, va en camino, llegó a tu ciudad.
+Student14: Una pregunta, varias respuestas, ¿verdad?
+Student14: El streaming del cliente, mucho a un muchos a unos.
+Student14: El cliente manda varios mensajes y el servidor responde una sola vez al final.
+Student14: Ejemplo, eh, subir 500 productos en inventario, uno por uno.
+Student14: Y al terminar el servidor dice, bueno, recibí los ya recibí los 500. Eh, bidireccional, muchos a muchos.
+Student14: Los dos mandan mensajes cuando quieran todo el tiempo.
+Student14: Ah, bueno, ahí está como el la animación que nos ayuda a entender, imaginarlo un poco mejor.
+Student14: Eh, manda mensajes cuando quieran dentro de la misma llamada, por ejemplo, un chat eh donde un cliente y una tienda, ambos están escribiendo, no están esperando turno, ¿dónde está mi pedido?
 00:20:00
-Justin Andres Garcia Ocampo: Ahí va, no, no veo.
-Justin Andres Garcia Ocampo: Están todo el rato ahí vi direccional, muchos a muchos.
-Justin Andres Garcia Ocampo: Pues ahí tenemos un ejemplo.
-Justin Andres Garcia Ocampo: Esas son las cuatro formas que permite comunicarse eh GRPC, perdón.
-Justin Andres Garcia Ocampo: Eh, bueno, creo que eso ya sería todo por esa.
-Justin Andres Garcia Ocampo: Podemos pasar la siguiente.
-Justin Andres Garcia Ocampo: Bueno, eh, acá tenemos el ejemplo aquí en servidor.
-Justin Andres Garcia Ocampo: Entonces, ahora juntemos todo en un ejemplo completo.
-Justin Andres Garcia Ocampo: Vamos con el mismo pedido, pedido 42. Entonces, el cliente llama get order, el ID 42, se arma el mensaje, lo envía, el servidor recibe el mensaje, lo primero que verifica es quién quién está preguntando y si tiene permiso para ver el pedido,
-Justin Andres Garcia Ocampo: ¿verdad?
-Justin Andres Garcia Ocampo: Luego busca el pedido en su base de datos y responde el estado, está apagado o no está apagado, lo que tenga que responder.
-Justin Andres Garcia Ocampo: Hasta ahí pues salió todo bien, ¿verdad?
-Justin Andres Garcia Ocampo: Entonces, cuando algo falla, eh, GRPC tiene código de error estándar.
-Justin Andres Garcia Ocampo: Entonces, si el pedido no existe, arroja un not found.
-Justin Andres Garcia Ocampo: Si la solicitud viene mal armada, argumento inválido.
-Justin Andres Garcia Ocampo: Si el servidor se demora demasiado, deadline excedido, se acabó el tiempo de respuesta y demás, ¿verdad?
-Justin Andres Garcia Ocampo: Entonces, eh, bueno, ahora un punto importante.
-Justin Andres Garcia Ocampo: Supongamos que el cliente le pide al servidor cobrar 50.000 pesos y sale de se acabó el tiempo de respuesta.
-Justin Andres Garcia Ocampo: Entonces, el cobro se hizo o no se hizo.
-Justin Andres Garcia Ocampo: Entonces, no sabemos, ¿verdad?
-Justin Andres Garcia Ocampo: Porque puede que el servidor nunca recibió la orden, pero puede ser también que sí se cobró y lo que se perdió fue la respuesta.
-Justin Andres Garcia Ocampo: Estamos cobrando.
-Justin Andres Garcia Ocampo: ¿Cómo podemos confirmar si el usuario no pagó o si el usuario pagó, pero no nos llegó la la respuesta de sí, sí pagué, verdad?
-Justin Andres Garcia Ocampo: Entonces, no lo sabemos, ¿cierto?
-Justin Andres Garcia Ocampo: Si el cliente simplemente repite la orden, podíamos que pase algo muy típico, que es que se cobre dos veces.
-Justin Andres Garcia Ocampo: Entonces, la solución acá es la clave de indepotencia, un código único que el cliente manda con cada orden, por ejemplo, orden guio ABC 1 2 3. Si el cliente recibe dos veces la misma clave, entiende como, bueno, esto ya lo hice,
-Justin Andres Garcia Ocampo: no lo repito, te lo devuelvo con lo que ya le había respondido.
-Justin Andres Garcia Ocampo: Y eso pues evitaría también que genere doble cobre o tipo de problemas que se pueden presentar por esas situaciones.
-Justin Andres Garcia Ocampo: Entonces ahí vemos algo importante y es que repetir la consulta no estaría generando el mismo daño, pero repetir un cobro sií estaría generando un problema.
-Justin Andres Garcia Ocampo: Entonces, bueno, eso es lo que llevamos con ese ejemplo y con con el ejemplo del cliente servidor.
-Justin Andres Garcia Ocampo: Vamos a pasar a la siguiente.
-Justin Andres Garcia Ocampo: Okay.
-Justin Andres Garcia Ocampo: Bueno, entonces acá vemos ya ventajas y limitaciones.
-Justin Andres Garcia Ocampo: Entonces, para cerrar, veamos lo bueno o lo malo de GRPC.
-Justin Andres Garcia Ocampo: Entonces, ventajas tenemos unas bien puntuales.
-Justin Andres Garcia Ocampo: Contratos claros.
-Justin Andres Garcia Ocampo: Todos sabemos exactamente qué mensajes y qué operaciones existen en los contratos.
-Justin Andres Garcia Ocampo: Pues tenemos la ventaja de tener contratos y que la información está abierta para todos.
-Justin Andres Garcia Ocampo: Eh, el código generado automáticamente, tenemos menos errores al programar, ya todo prácticamente está como hecho y solo se tiene que seguir los pasos.
-Justin Andres Garcia Ocampo: funciona con distintos lenguajes, Java, Python y nos permite elegir entre los diferentes métodos o formas de streaming queimos en las diapositivas anteriores y la eficiencia que tenemos mensajes más pequeños, más rápidos en casos adecuados.
-Justin Andres Garcia Ocampo: os no siempre va a funcionar pues en diferentes proyectos y proyectos que definitivamente puede que no le resulte funcional este PC.
-Justin Andres Garcia Ocampo: y vemos las limitaciones.
-Justin Andres Garcia Ocampo: Como los mensajes son binarios, resulta mucho más complejo que un ingeniero se siente a leerlo, que un ingeniero se siente a hacer la inspección del código, no va a necesitar, perdón, va a necesitar herramientas especiales para ver qué están enviando,
-Justin Andres Garcia Ocampo: qué está recibiendo y pues necesitamos ya es más complejo hacer una solución.
-Justin Andres Garcia Ocampo: Hay que administrar los contratos, hay que versionarlos, revisarlos, probarlos.
-Justin Andres Garcia Ocampo: reconfirmarlos, recontra de todo, que los contratos son la clave de esta metodología y los navegadores no lo soportan directamente.
-Justin Andres Garcia Ocampo: Entonces, para usarlos desde una página web hace falta tener una adaptación y un desarrollo previo.
-Justin Andres Garcia Ocampo: Eh, creo que sucedía por ese lado y sí, creo que ahí estaríamos.
+Student14: Ahí va, no, no veo.
+Student14: Están todo el rato ahí vi direccional, muchos a muchos.
+Student14: Pues ahí tenemos un ejemplo.
+Student14: Esas son las cuatro formas que permite comunicarse eh GRPC, perdón.
+Student14: Eh, bueno, creo que eso ya sería todo por esa.
+Student14: Podemos pasar la siguiente.
+Student14: Bueno, eh, acá tenemos el ejemplo aquí en servidor.
+Student14: Entonces, ahora juntemos todo en un ejemplo completo.
+Student14: Vamos con el mismo pedido, pedido 42. Entonces, el cliente llama get order, el ID 42, se arma el mensaje, lo envía, el servidor recibe el mensaje, lo primero que verifica es quién quién está preguntando y si tiene permiso para ver el pedido,
+Student14: ¿verdad?
+Student14: Luego busca el pedido en su base de datos y responde el estado, está apagado o no está apagado, lo que tenga que responder.
+Student14: Hasta ahí pues salió todo bien, ¿verdad?
+Student14: Entonces, cuando algo falla, eh, GRPC tiene código de error estándar.
+Student14: Entonces, si el pedido no existe, arroja un not found.
+Student14: Si la solicitud viene mal armada, argumento inválido.
+Student14: Si el servidor se demora demasiado, deadline excedido, se acabó el tiempo de respuesta y demás, ¿verdad?
+Student14: Entonces, eh, bueno, ahora un punto importante.
+Student14: Supongamos que el cliente le pide al servidor cobrar 50.000 pesos y sale de se acabó el tiempo de respuesta.
+Student14: Entonces, el cobro se hizo o no se hizo.
+Student14: Entonces, no sabemos, ¿verdad?
+Student14: Porque puede que el servidor nunca recibió la orden, pero puede ser también que sí se cobró y lo que se perdió fue la respuesta.
+Student14: Estamos cobrando.
+Student14: ¿Cómo podemos confirmar si el usuario no pagó o si el usuario pagó, pero no nos llegó la la respuesta de sí, sí pagué, verdad?
+Student14: Entonces, no lo sabemos, ¿cierto?
+Student14: Si el cliente simplemente repite la orden, podíamos que pase algo muy típico, que es que se cobre dos veces.
+Student14: Entonces, la solución acá es la clave de indepotencia, un código único que el cliente manda con cada orden, por ejemplo, orden guio ABC 1 2 3. Si el cliente recibe dos veces la misma clave, entiende como, bueno, esto ya lo hice,
+Student14: no lo repito, te lo devuelvo con lo que ya le había respondido.
+Student14: Y eso pues evitaría también que genere doble cobre o tipo de problemas que se pueden presentar por esas situaciones.
+Student14: Entonces ahí vemos algo importante y es que repetir la consulta no estaría generando el mismo daño, pero repetir un cobro sií estaría generando un problema.
+Student14: Entonces, bueno, eso es lo que llevamos con ese ejemplo y con con el ejemplo del cliente servidor.
+Student14: Vamos a pasar a la siguiente.
+Student14: Okay.
+Student14: Bueno, entonces acá vemos ya ventajas y limitaciones.
+Student14: Entonces, para cerrar, veamos lo bueno o lo malo de GRPC.
+Student14: Entonces, ventajas tenemos unas bien puntuales.
+Student14: Contratos claros.
+Student14: Todos sabemos exactamente qué mensajes y qué operaciones existen en los contratos.
+Student14: Pues tenemos la ventaja de tener contratos y que la información está abierta para todos.
+Student14: Eh, el código generado automáticamente, tenemos menos errores al programar, ya todo prácticamente está como hecho y solo se tiene que seguir los pasos.
+Student14: funciona con distintos lenguajes, Java, Python y nos permite elegir entre los diferentes métodos o formas de streaming queimos en las diapositivas anteriores y la eficiencia que tenemos mensajes más pequeños, más rápidos en casos adecuados.
+Student14: os no siempre va a funcionar pues en diferentes proyectos y proyectos que definitivamente puede que no le resulte funcional este PC.
+Student14: y vemos las limitaciones.
+Student14: Como los mensajes son binarios, resulta mucho más complejo que un ingeniero se siente a leerlo, que un ingeniero se siente a hacer la inspección del código, no va a necesitar, perdón, va a necesitar herramientas especiales para ver qué están enviando,
+Student14: qué está recibiendo y pues necesitamos ya es más complejo hacer una solución.
+Student14: Hay que administrar los contratos, hay que versionarlos, revisarlos, probarlos.
+Student14: reconfirmarlos, recontra de todo, que los contratos son la clave de esta metodología y los navegadores no lo soportan directamente.
+Student14: Entonces, para usarlos desde una página web hace falta tener una adaptación y un desarrollo previo.
+Student14: Eh, creo que sucedía por ese lado y sí, creo que ahí estaríamos.
 00:25:00
-Justin Andres Garcia Ocampo: Allá los dejo con mi compañero Juan David Román.
-Justin Andres Garcia Ocampo: Muchas gracias.
-Juan David Roman Marin: Bueno, listo, profe.
-Juan David Roman Marin: Pues de antemano pido disculpas porque estoy desde un PC de escritorio y pues no puedo encender cámara porque este PC no tiene cámara así, pero bueno, eh, pues como para sintetizar lo que han dicho hasta ahora mis compañeros,
-Juan David Roman Marin: pues ellos nos han explicado básicamente el cómo se comunican, eh, digamos los diferentes servicios de una aplicación.
-Juan David Roman Marin: Sí, pero entonces ahorita yo ya voy a cambiar como un poquito el enfoque, ¿sí?, en donde voy a hablar eh básicamente de de cómo se guarda esta información, ¿sí?
-Juan David Roman Marin: Lo que se define como la persistencia.
-Juan David Roman Marin: Entonces, pues para entenderlo eh voy a retomar el ejemplo que han dado mis compañeros, en donde eh tenemos una tienda virtual y un cliente acaba de realizar lo que es el pedido número 42. ¿Sí?
-Juan David Roman Marin: Entonces, como lo podemos ver acá en esta diapositiva, en este diagramita, pues inicialmente ese pedido aparece como pendiente.
-Juan David Roman Marin: Sí. Después, pues ya cuando se confirma el pago, actualizamos el estado apagado y ya cuando sale el almacén, pues lo cambiamos a a lo que es el estado de enviado.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: ¿Qué pasa?
-Juan David Roman Marin: Esto es lo que hace normalmente eh una base de datos tradicional.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Eh tenemos un registro del del pedido y vamos actualizando sus datos, pues a medida de que ocurren los cambios.
-Juan David Roman Marin: Eh, digamos que esto es una forma muy sencilla de trabajar.
-Juan David Roman Marin: Ojo ahí al decir sencilla, no quiero decir que sea mala o algo así porque en realidad funciona muy bien para muchísimos sistemas.
-Juan David Roman Marin: Pero entonces acá viene algo muy interesante y es que si nosotros consultamos ese pedido cuando ya está enviado, pues lo que vamos a ver es su estado actual, ¿sí?
-Juan David Roman Marin: Pero cuando vemos estado actualmente sabemos todo lo que pasó antes, ¿sí?
-Juan David Roman Marin: Entonces, por ejemplo, no solamente con ver eh este diagrama, esta fila, pues eh podemos entender o podemos saber eh por ejemplo en qué momento se aproba el pago o cuándo se preparó el envío.
-Juan David Roman Marin: Sí. Entonces, pues, digamos, una posible solución para esto sería eh, por ejemplo, crear otra tabla para guardar estos movimientos, ¿sí?
-Juan David Roman Marin: Como un tipo eh, no sé, historial o un tipo de auditoría.
-Juan David Roman Marin: Sin embargo, pues en este caso ese historial o esa auditoría, pues digamos que sería más bien como una información adicional, pero la fuente principal pues seguiría siendo lo que es el registro eh actualizado del pedido.
-Juan David Roman Marin: Entonces, pues acá la pregunta que se nos queda o que se nos genera es básicamente pues qué pasaría si en lugar de guardar principalmente este último estado, pues guardamos cada cambio importante que ocurre y precisamente pues esa es la idea eh que
-Juan David Roman Marin: propone Evensour en sí.
-Juan David Roman Marin: siguiente diapositiva, porfa.
-Juan David Roman Marin: Eh, bueno, entonces acá, ¿qué es exactamente?
-Juan David Roman Marin: Pues acá, en pocas palabras, eh, digamos que lo quiero definir como un patrón de persistencia en el que, como lo mencioné anteriormente, pues en vez de guardar eh el estado actual de de de esta entidad, pues digamos que almacenamos una secuencia de eventos que básicamente estos lo que hacen es que representan los hechos
-Juan David Roman Marin: importantes que han ocurrido.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Entonces, volviendo al al ejemplo del pedido 42, pues como lo vemos acá otra vez en el diagramita, primero teníamos un evento llamado pedido creado, después ya se registra lo que es el pedido aprobado y finalmente pedido enviado.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Cada uno de estos eventos pues nos representa algo que ya sucedió en el sistema.
-Juan David Roman Marin: Pero entonces ahorita la pues la pregunta que se nos hace es eh ¿cómo sabemos entonces en qué estado se encuentra el pedido?
-Juan David Roman Marin: Sí. Pues acá básicamente eh lo que hacemos es tomar todos estos eventos y aplicarlos en el orden en el que van ocurriendo.
-Juan David Roman Marin: Entonces, de esta manera, pues podemos eh reconstruir el estado actual.
-Juan David Roman Marin: Por ejemplo, en este caso, eh cuando aplicamos los tres eventos, primero pedido creado, después pedido aprobado y después pedido enviado, pues lo que vamos a obtener es que el estado actual es que el pedido ya sea ya se ha enviado.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Eh, hombre, acá una diferencia importante que quiero recalcar nuevamente es que normalmente pues estos eventos no se modifican ni se reemplazan, que pues esta es la base del evensador en sí.
-Juan David Roman Marin: ¿Qué es lo que hace acá?
-Juan David Roman Marin: Que cuando ocurre una corrección lo que hacemos es que registramos un nuevo evento que explique esta situación.
-Juan David Roman Marin: Entonces, en lugar de borrar eh todo lo que pasó anteriormente, pues creamos este nuevo evento que igual ahorita lo explico mejor.
-Juan David Roman Marin: Eh, bueno, acá por otro lado eh recarcar otra cosa y es que cuando aplicamos sourcing nosotros no simplemente estamos eh guardando un historial de movimiento.
-Juan David Roman Marin: Sí. Acá la diferencia principal respecto a los tradicionales es que ese historial se convierte en la fuente de información principal y esta es la que nos debe permitir reconstruir el estado de de la entidad como tal.
-Juan David Roman Marin: Sí. Entonces, pues acá digan, no sé, pensemos en que el cliente eh nos solicita una devolución.
-Juan David Roman Marin: Sí, para entender un ejemplito acá.
-Juan David Roman Marin: Entonces nosotros en lugar de borrar eh el evento desde qué sé yo es de pago aprobado y de ahí tenemos que borrar pedido enviado, pues lo que nosotros hacemos es que registramos un nuevo hecho, por ejemplo, llamémoslo pago reembolsado.
+Student14: Allá los dejo con mi compañero Student9.
+Student14: Muchas gracias.
+Student9: Bueno, listo, profe.
+Student9: Pues de antemano pido disculpas porque estoy desde un PC de escritorio y pues no puedo encender cámara porque este PC no tiene cámara así, pero bueno, eh, pues como para sintetizar lo que han dicho hasta ahora mis compañeros,
+Student9: pues ellos nos han explicado básicamente el cómo se comunican, eh, digamos los diferentes servicios de una aplicación.
+Student9: Sí, pero entonces ahorita yo ya voy a cambiar como un poquito el enfoque, ¿sí?, en donde voy a hablar eh básicamente de de cómo se guarda esta información, ¿sí?
+Student9: Lo que se define como la persistencia.
+Student9: Entonces, pues para entenderlo eh voy a retomar el ejemplo que han dado mis compañeros, en donde eh tenemos una tienda virtual y un cliente acaba de realizar lo que es el pedido número 42. ¿Sí?
+Student9: Entonces, como lo podemos ver acá en esta diapositiva, en este diagramita, pues inicialmente ese pedido aparece como pendiente.
+Student9: Sí. Después, pues ya cuando se confirma el pago, actualizamos el estado apagado y ya cuando sale el almacén, pues lo cambiamos a a lo que es el estado de enviado.
+Student9: ¿Sí?
+Student9: ¿Qué pasa?
+Student9: Esto es lo que hace normalmente eh una base de datos tradicional.
+Student9: ¿Sí?
+Student9: Eh tenemos un registro del del pedido y vamos actualizando sus datos, pues a medida de que ocurren los cambios.
+Student9: Eh, digamos que esto es una forma muy sencilla de trabajar.
+Student9: Ojo ahí al decir sencilla, no quiero decir que sea mala o algo así porque en realidad funciona muy bien para muchísimos sistemas.
+Student9: Pero entonces acá viene algo muy interesante y es que si nosotros consultamos ese pedido cuando ya está enviado, pues lo que vamos a ver es su estado actual, ¿sí?
+Student9: Pero cuando vemos estado actualmente sabemos todo lo que pasó antes, ¿sí?
+Student9: Entonces, por ejemplo, no solamente con ver eh este diagrama, esta fila, pues eh podemos entender o podemos saber eh por ejemplo en qué momento se aproba el pago o cuándo se preparó el envío.
+Student9: Sí. Entonces, pues, digamos, una posible solución para esto sería eh, por ejemplo, crear otra tabla para guardar estos movimientos, ¿sí?
+Student9: Como un tipo eh, no sé, historial o un tipo de auditoría.
+Student9: Sin embargo, pues en este caso ese historial o esa auditoría, pues digamos que sería más bien como una información adicional, pero la fuente principal pues seguiría siendo lo que es el registro eh actualizado del pedido.
+Student9: Entonces, pues acá la pregunta que se nos queda o que se nos genera es básicamente pues qué pasaría si en lugar de guardar principalmente este último estado, pues guardamos cada cambio importante que ocurre y precisamente pues esa es la idea eh que
+Student9: propone Evensour en sí.
+Student9: siguiente diapositiva, porfa.
+Student9: Eh, bueno, entonces acá, ¿qué es exactamente?
+Student9: Pues acá, en pocas palabras, eh, digamos que lo quiero definir como un patrón de persistencia en el que, como lo mencioné anteriormente, pues en vez de guardar eh el estado actual de de de esta entidad, pues digamos que almacenamos una secuencia de eventos que básicamente estos lo que hacen es que representan los hechos
+Student9: importantes que han ocurrido.
+Student9: ¿Sí?
+Student9: Entonces, volviendo al al ejemplo del pedido 42, pues como lo vemos acá otra vez en el diagramita, primero teníamos un evento llamado pedido creado, después ya se registra lo que es el pedido aprobado y finalmente pedido enviado.
+Student9: ¿Sí?
+Student9: Cada uno de estos eventos pues nos representa algo que ya sucedió en el sistema.
+Student9: Pero entonces ahorita la pues la pregunta que se nos hace es eh ¿cómo sabemos entonces en qué estado se encuentra el pedido?
+Student9: Sí. Pues acá básicamente eh lo que hacemos es tomar todos estos eventos y aplicarlos en el orden en el que van ocurriendo.
+Student9: Entonces, de esta manera, pues podemos eh reconstruir el estado actual.
+Student9: Por ejemplo, en este caso, eh cuando aplicamos los tres eventos, primero pedido creado, después pedido aprobado y después pedido enviado, pues lo que vamos a obtener es que el estado actual es que el pedido ya sea ya se ha enviado.
+Student9: ¿Sí?
+Student9: Eh, hombre, acá una diferencia importante que quiero recalcar nuevamente es que normalmente pues estos eventos no se modifican ni se reemplazan, que pues esta es la base del evensador en sí.
+Student9: ¿Qué es lo que hace acá?
+Student9: Que cuando ocurre una corrección lo que hacemos es que registramos un nuevo evento que explique esta situación.
+Student9: Entonces, en lugar de borrar eh todo lo que pasó anteriormente, pues creamos este nuevo evento que igual ahorita lo explico mejor.
+Student9: Eh, bueno, acá por otro lado eh recarcar otra cosa y es que cuando aplicamos sourcing nosotros no simplemente estamos eh guardando un historial de movimiento.
+Student9: Sí. Acá la diferencia principal respecto a los tradicionales es que ese historial se convierte en la fuente de información principal y esta es la que nos debe permitir reconstruir el estado de de la entidad como tal.
+Student9: Sí. Entonces, pues acá digan, no sé, pensemos en que el cliente eh nos solicita una devolución.
+Student9: Sí, para entender un ejemplito acá.
+Student9: Entonces nosotros en lugar de borrar eh el evento desde qué sé yo es de pago aprobado y de ahí tenemos que borrar pedido enviado, pues lo que nosotros hacemos es que registramos un nuevo hecho, por ejemplo, llamémoslo pago reembolsado.
 00:30:00
-Juan David Roman Marin: Sí, pues así ya conservamos, digamos, todo lo que ocurrió y tenemos una traciabilidad completa para poder entender la historia completa de lo que es el pedido.
-Juan David Roman Marin: Sí, siguiente diapositiva, porfa.
-Juan David Roman Marin: Entonces, bueno, ya comprendimos que PC sourcing lo que hace es que funciona almacenando eventos.
-Juan David Roman Marin: Sí, básicamente, pero ahorita necesitamos entender pues qué información debe tener cada uno de estos eventos y muy importante el cómo nombrarlos.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Entonces, primero entendamos que es un evento de dominio.
-Juan David Roman Marin: Sí, básicamente un evento de dominio lo que hace es que eh digamos que nos representa un nicho importante para el negocio.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Entonces, como nos representa algo importante para el negocio, normalmente lo escribimos en pasado, ¿sí?
-Juan David Roman Marin: Porque, pues, repito, es algo que describe eh algo que ya ocurrió.
-Juan David Roman Marin: Entonces, un ejemplo de esto está pedido creado, pedido aprobado o pedido cancelado.
-Juan David Roman Marin: Sí. Eh, algo muy importante es no confundir un evento con un comando.
-Juan David Roman Marin: Sí, un evento de dominio, pues ya les expliqué qué es, pero ahorita les explico un comando.
-Juan David Roman Marin: Eh, básicamente un comando lo que nos expresa es algo que queremos que suceda.
-Juan David Roman Marin: Entonces, por ejemplo, acá en la primera etiqueta, en el primer ítem de de esta diapositiva, tengo aprobar pago.
-Juan David Roman Marin: Sí, pues este ya no es como algo que pasó, sino que este más bien sería como una solicitud o una intención que queremos.
-Juan David Roman Marin: Eh, acá sí.
-Juan David Roman Marin: Eh, bueno, además de esto, pues como les dije, quiero que sepan también que puede tener incluido un evento.
-Juan David Roman Marin: Entonces, este puede tener, bueno, la información que debe tener esa información que nos permita, bien sea identificarlo o entenderlo o las dos.
-Juan David Roman Marin: Eh, entonces, por ejemplo, cosas que hemos trabajado mucho como lo es un identificador, un identificador único o bien sea el número del pedido o qué sé yo, una fecha.
-Juan David Roman Marin: En general, lo que va a tener es como eh los datos relacionados con toda la operación que tenga ese evento.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Entonces, pongamos el caso, volvamos al caso de de pago aprobado.
-Juan David Roman Marin: Acá, por ejemplo, podríamos tener, qué sé yo, eh el identificador del pago, eh, por ejemplo, el valor aprobado o incluso si estamos trabajando con comercio internacional, la moneda utilizada.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Entonces, ¿qué pasa de pues con esto, con toda esta información, pues más adelante cuando revisemos eh este evento, pues vamos a tener la información suficiente para comprender qué va a ocurrir exactamente con ese evento o con todo el
-Juan David Roman Marin: proceso que llevamos.
-Juan David Roman Marin: Sí, ojo, y acá también aclarar algo, eh, muchas veces nosotros pensamos que más es mejor, ¿sí?
-Juan David Roman Marin: A que entre más información tenga pues va a ser mucho mejor, pero realmente no siempre es así.
-Juan David Roman Marin: Y ahí es donde venimos nosotros como ingenieros podemos decirlo a definir realmente qué información es útil.
-Juan David Roman Marin: Porque si tenemos también un chorrero de información, pues más adelante no vamos a entender ni siquiera qué es lo que queríamos hacer como tal con ese evento.
-Juan David Roman Marin: Sí. Eh, listo.
-Juan David Roman Marin: Yo creo que eso es todo por esta diapositiva.
-Juan David Roman Marin: Siguiente, por favor.
-Juan David Roman Marin: Bueno, entonces, pues hasta acá digamos que un repasito, ya sabemos qué eh son los eventos y qué información pueden contener.
-Juan David Roman Marin: Sí, pero ahorita viene otra pregunta que es fundamental y es dónde guardamos todos estos eventos.
-Juan David Roman Marin: Pues para esto tenemos lo que es el event stor, ¿sí?
-Juan David Roman Marin: Que básicamente este es el componente encargado de almacenar y muy importante recuperar los eventos de manera confiable.
-Juan David Roman Marin: Sí. Eh, bueno, una de las formas que utilizamos, la principal forma que utilizamos para para organizar esta información es lo que llamamos los streams.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: ¿Qué es un stream?
-Juan David Roman Marin: Pues básicamente un stream es como una secuencia de eventos relacionados con una misma entidad.
-Juan David Roman Marin: Sí, para entenderlo básicamente.
-Juan David Roman Marin: Entonces, volviendo al ejemplo del pedido número 42, pues digamos que este evento eh digo, este pedido, pues podemos decir que tiene su propio stream.
-Juan David Roman Marin: Sí. Y así, ¿qué vamos a hacer?
-Juan David Roman Marin: Vamos a guardar todos los eventos que han ocurrido durante el ciclo de vida de este proceso, de este pedido.
-Juan David Roman Marin: ¿Cuáles?
-Juan David Roman Marin: Como ya los nombré, por ejemplo, pedido creado, pedido pagado, pedido enviado, pedido reembolsado.
-Juan David Roman Marin: Sí, todos estos hacen parte de un stream.
-Juan David Roman Marin: Eh, bueno, acá como lo vemos en la diapositiva, cada evento tiene una versión, ¿sí?
-Juan David Roman Marin: Por lógica, el primero corresponde la versión uno, eh, el siguiente a la versión dos y pues así sucesivamente.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Entonces, ¿qué pasa?
-Juan David Roman Marin: Y como ya lo mencioné antes, cuando ocurre un cambio, lo que hacemos es que agregamos otro evento al final de la secuencia.
-Juan David Roman Marin: ¿Qué pasa?
-Juan David Roman Marin: Esto se le conoce como eh un modelo appent only, que básicamente lo que nos quiere decir es que los eventos anteriores se conservan y no se reemplazan por los nuevos.
-Juan David Roman Marin: Eh, bueno, aquí también tener presente algo muy importante y es que event store no es simplemente cualquier sistema donde nosotros vamos a guardar mensajito.
+Student9: Sí, pues así ya conservamos, digamos, todo lo que ocurrió y tenemos una traciabilidad completa para poder entender la historia completa de lo que es el pedido.
+Student9: Sí, siguiente diapositiva, porfa.
+Student9: Entonces, bueno, ya comprendimos que PC sourcing lo que hace es que funciona almacenando eventos.
+Student9: Sí, básicamente, pero ahorita necesitamos entender pues qué información debe tener cada uno de estos eventos y muy importante el cómo nombrarlos.
+Student9: ¿Sí?
+Student9: Entonces, primero entendamos que es un evento de dominio.
+Student9: Sí, básicamente un evento de dominio lo que hace es que eh digamos que nos representa un nicho importante para el negocio.
+Student9: ¿Sí?
+Student9: Entonces, como nos representa algo importante para el negocio, normalmente lo escribimos en pasado, ¿sí?
+Student9: Porque, pues, repito, es algo que describe eh algo que ya ocurrió.
+Student9: Entonces, un ejemplo de esto está pedido creado, pedido aprobado o pedido cancelado.
+Student9: Sí. Eh, algo muy importante es no confundir un evento con un comando.
+Student9: Sí, un evento de dominio, pues ya les expliqué qué es, pero ahorita les explico un comando.
+Student9: Eh, básicamente un comando lo que nos expresa es algo que queremos que suceda.
+Student9: Entonces, por ejemplo, acá en la primera etiqueta, en el primer ítem de de esta diapositiva, tengo aprobar pago.
+Student9: Sí, pues este ya no es como algo que pasó, sino que este más bien sería como una solicitud o una intención que queremos.
+Student9: Eh, acá sí.
+Student9: Eh, bueno, además de esto, pues como les dije, quiero que sepan también que puede tener incluido un evento.
+Student9: Entonces, este puede tener, bueno, la información que debe tener esa información que nos permita, bien sea identificarlo o entenderlo o las dos.
+Student9: Eh, entonces, por ejemplo, cosas que hemos trabajado mucho como lo es un identificador, un identificador único o bien sea el número del pedido o qué sé yo, una fecha.
+Student9: En general, lo que va a tener es como eh los datos relacionados con toda la operación que tenga ese evento.
+Student9: ¿Sí?
+Student9: Entonces, pongamos el caso, volvamos al caso de de pago aprobado.
+Student9: Acá, por ejemplo, podríamos tener, qué sé yo, eh el identificador del pago, eh, por ejemplo, el valor aprobado o incluso si estamos trabajando con comercio internacional, la moneda utilizada.
+Student9: ¿Sí?
+Student9: Entonces, ¿qué pasa de pues con esto, con toda esta información, pues más adelante cuando revisemos eh este evento, pues vamos a tener la información suficiente para comprender qué va a ocurrir exactamente con ese evento o con todo el
+Student9: proceso que llevamos.
+Student9: Sí, ojo, y acá también aclarar algo, eh, muchas veces nosotros pensamos que más es mejor, ¿sí?
+Student9: A que entre más información tenga pues va a ser mucho mejor, pero realmente no siempre es así.
+Student9: Y ahí es donde venimos nosotros como ingenieros podemos decirlo a definir realmente qué información es útil.
+Student9: Porque si tenemos también un chorrero de información, pues más adelante no vamos a entender ni siquiera qué es lo que queríamos hacer como tal con ese evento.
+Student9: Sí. Eh, listo.
+Student9: Yo creo que eso es todo por esta diapositiva.
+Student9: Siguiente, por favor.
+Student9: Bueno, entonces, pues hasta acá digamos que un repasito, ya sabemos qué eh son los eventos y qué información pueden contener.
+Student9: Sí, pero ahorita viene otra pregunta que es fundamental y es dónde guardamos todos estos eventos.
+Student9: Pues para esto tenemos lo que es el event stor, ¿sí?
+Student9: Que básicamente este es el componente encargado de almacenar y muy importante recuperar los eventos de manera confiable.
+Student9: Sí. Eh, bueno, una de las formas que utilizamos, la principal forma que utilizamos para para organizar esta información es lo que llamamos los streams.
+Student9: ¿Sí?
+Student9: ¿Qué es un stream?
+Student9: Pues básicamente un stream es como una secuencia de eventos relacionados con una misma entidad.
+Student9: Sí, para entenderlo básicamente.
+Student9: Entonces, volviendo al ejemplo del pedido número 42, pues digamos que este evento eh digo, este pedido, pues podemos decir que tiene su propio stream.
+Student9: Sí. Y así, ¿qué vamos a hacer?
+Student9: Vamos a guardar todos los eventos que han ocurrido durante el ciclo de vida de este proceso, de este pedido.
+Student9: ¿Cuáles?
+Student9: Como ya los nombré, por ejemplo, pedido creado, pedido pagado, pedido enviado, pedido reembolsado.
+Student9: Sí, todos estos hacen parte de un stream.
+Student9: Eh, bueno, acá como lo vemos en la diapositiva, cada evento tiene una versión, ¿sí?
+Student9: Por lógica, el primero corresponde la versión uno, eh, el siguiente a la versión dos y pues así sucesivamente.
+Student9: ¿Sí?
+Student9: Entonces, ¿qué pasa?
+Student9: Y como ya lo mencioné antes, cuando ocurre un cambio, lo que hacemos es que agregamos otro evento al final de la secuencia.
+Student9: ¿Qué pasa?
+Student9: Esto se le conoce como eh un modelo appent only, que básicamente lo que nos quiere decir es que los eventos anteriores se conservan y no se reemplazan por los nuevos.
+Student9: Eh, bueno, aquí también tener presente algo muy importante y es que event store no es simplemente cualquier sistema donde nosotros vamos a guardar mensajito.
 00:35:00
-Juan David Roman Marin: Sí, el objetivo principal de este y el objetivo principal de lo que es even sourcing es que este nos debe permitir recuperar todo el historial y mantener eh llamemos las garantías necesarias, pues para que no perdamos eventos ni alteremos el orden que necesita cada pedido.
-Juan David Roman Marin: Esta es la parte fundamental.
-Juan David Roman Marin: Sí, en ningún momento podemos alterar el orden en el que está todo.
-Juan David Roman Marin: Sí. Eh, por supuesto, esto es lógico.
-Juan David Roman Marin: También debemos pensar en lo que son el cómo vamos a hacer las copias de seguridad y recuperación.
-Juan David Roman Marin: ¿Por qué?
-Juan David Roman Marin: Pues porque conven Store estamos hablando de de que acá va a estar toda la información que representa la historia de todo el negocio como tal.
-Juan David Roman Marin: Eh, y bueno, esto es por esta diapositiva.
-Juan David Roman Marin: Siguiente, por favor.
-Juan David Roman Marin: Bueno, entonces hasta este punto digamos que Ya tenemos los eventos almacenados, ¿sí?
-Juan David Roman Marin: Ahorita ya lo que tenemos que ver es eh cómo utilizamos esta información para poder ver el estado de un pedido.
-Juan David Roman Marin: Sí, a este proceso pues lo conocemos como reconstrucción del estado o replay.
-Juan David Roman Marin: Entonces, pues la verdad la idea es bastante sencilla.
-Juan David Roman Marin: Yo creo que ya le he mencionado en bastantes puntos de de mi intervención y es que lo que hacemos es que partimos de un estado inicial y lo que vamos haciendo es que vamos aplicando los eventos uno por uno,
-Juan David Roman Marin: vuelvo y recalco, respetando, perdón, siempre como tal el orden en el que fueron registrados.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Entonces, por ejemplo, volvamos al pedido número 42. Pues acá el principio, este pedido pues obviamente todavía no existe.
-Juan David Roman Marin: Cuando aplicamos el evento pedido creado, pues el sistema ya reconoce que hay un pedido y lo que hace es que lo dejan estado pendiente.
-Juan David Roman Marin: Luego de eso, aplicamos pago aprobado.
-Juan David Roman Marin: Pues cuando aplicamos el pago aprobado, el estado va a pasar apagado y finalmente con pedido enviado, pues obtenemos lo que es el estado enviado.
-Juan David Roman Marin: Pero ahora realmente acá lo interesante es que pues vuelvo y repito, como ya lo he mencionado y realmente eso es lo que pretende EV Evens sourcing, pues es que no solamente podemos reconstruir el estado actual, ¿sí?
-Juan David Roman Marin: sino que acá también podemos, digamos, detenernos en una versión anterior y detenernos como en cada uno de esos eventos para saber cómo estaba el pedido en ese momento.
-Juan David Roman Marin: Eh, ojo, y acá también hay una consideración muy importante y es que reconstruir el estado no significa que vamos a volver a ejecutar todas las acciones.
-Juan David Roman Marin: Sí, eso es algo que viene por lógica.
-Juan David Roman Marin: ¿Por qué?
-Juan David Roman Marin: Porque nosotros no vamos a volver a crearle eh otro pedido al cliente, no vamos a volver a cobrarle al cliente, ni le vamos a enviar otro pedido al cliente.
-Juan David Roman Marin: Al fin y al cabo, ese nunca va a ser el objetivo.
-Juan David Roman Marin: Nosotros lo único que queremos es recuperar esa información para mantener como toda esa trazabilidad para entender lo que lo que hace nuestro nuestra tienda virtual, por ejemplo, con un pedido.
-Juan David Roman Marin: Sí. Eh, listo.
-Juan David Roman Marin: Siguiente diapositiva, por favor.
-Juan David Roman Marin: Eh, bueno, entonces pues ya para terminar esta parte y terminar mi intervención, pues quiero que bueno, quiero hacer una comparación de Evens con una forma de trabajar que seguramente ya todos conocemos como lo es un CRUD.
-Juan David Roman Marin: Sí, recordar CRUD hace referencia a lo que son las operaciones de eh crear, consultar, eh actualizar y eliminar información, que pues básicamente esto es lo que hacemos en una aplicación tradicional, ¿sí?
-Juan David Roman Marin: Entonces, una aplicación tradicional que tenemos, podemos tener, qué sé yo, por ejemplo, una tabla pedidos y lo que hacemos es que actualizamos el campo cada vez que ocurre un cambio.
-Juan David Roman Marin: en elourcing, pues en cambio nosotros no nos enfocamos como tanto en actualizar ese estado, sino que enourcing nosotros nos enfocamos es en guardar los hechos que van ocurriendo y a partir de todos estos hechos y de todos estos eventos,
-Juan David Roman Marin: pues reconstruimos lo que es la información actual eh o toda la información de todo Yeah.
-Juan David Roman Marin: lo que se ha hecho en este pedido.
-Juan David Roman Marin: Pero ojo, quiero aclarar algo, es que ahorita dije que, por ejemplo, Cruche se hacía como en sistemas tradicionales o sencillitos, pero eso no significa que Crut sea malo o que sea siempre mejor, porque en realidad cada alternativa digamos que tiene su utilidad.
-Juan David Roman Marin: Entonces, por ejemplo, si tenemos una aplicación eh como, no sé, un catálogo de productos donde lo que nosotros vamos a necesitar es, qué sé yo, principalmente eh consultar y actualizar precios, pues probablemente un crud aquí va a ser más que suficiente y muy importante,
-Juan David Roman Marin: va a ser mucho más fácil de mantener.
-Juan David Roman Marin: Sí, y esto ya lo voy a explicar ahorita más a fondo.
-Juan David Roman Marin: En cambio, pues cuando tenemos un sistema donde importa conocer, digamos, toda la historia de una operación, como los pedidos, los pagos o las devoluciones, qué sé yo, tipo un mercadoolbre, un o un almacén de retail con el éxito o alguno de estos que necesitas saber de todo esto,
-Juan David Roman Marin: pues digamos que acáing pues nos puede ofrecer ventajas muy importantes.
+Student9: Sí, el objetivo principal de este y el objetivo principal de lo que es even sourcing es que este nos debe permitir recuperar todo el historial y mantener eh llamemos las garantías necesarias, pues para que no perdamos eventos ni alteremos el orden que necesita cada pedido.
+Student9: Esta es la parte fundamental.
+Student9: Sí, en ningún momento podemos alterar el orden en el que está todo.
+Student9: Sí. Eh, por supuesto, esto es lógico.
+Student9: También debemos pensar en lo que son el cómo vamos a hacer las copias de seguridad y recuperación.
+Student9: ¿Por qué?
+Student9: Pues porque conven Store estamos hablando de de que acá va a estar toda la información que representa la historia de todo el negocio como tal.
+Student9: Eh, y bueno, esto es por esta diapositiva.
+Student9: Siguiente, por favor.
+Student9: Bueno, entonces hasta este punto digamos que Ya tenemos los eventos almacenados, ¿sí?
+Student9: Ahorita ya lo que tenemos que ver es eh cómo utilizamos esta información para poder ver el estado de un pedido.
+Student9: Sí, a este proceso pues lo conocemos como reconstrucción del estado o replay.
+Student9: Entonces, pues la verdad la idea es bastante sencilla.
+Student9: Yo creo que ya le he mencionado en bastantes puntos de de mi intervención y es que lo que hacemos es que partimos de un estado inicial y lo que vamos haciendo es que vamos aplicando los eventos uno por uno,
+Student9: vuelvo y recalco, respetando, perdón, siempre como tal el orden en el que fueron registrados.
+Student9: ¿Sí?
+Student9: Entonces, por ejemplo, volvamos al pedido número 42. Pues acá el principio, este pedido pues obviamente todavía no existe.
+Student9: Cuando aplicamos el evento pedido creado, pues el sistema ya reconoce que hay un pedido y lo que hace es que lo dejan estado pendiente.
+Student9: Luego de eso, aplicamos pago aprobado.
+Student9: Pues cuando aplicamos el pago aprobado, el estado va a pasar apagado y finalmente con pedido enviado, pues obtenemos lo que es el estado enviado.
+Student9: Pero ahora realmente acá lo interesante es que pues vuelvo y repito, como ya lo he mencionado y realmente eso es lo que pretende EV Evens sourcing, pues es que no solamente podemos reconstruir el estado actual, ¿sí?
+Student9: sino que acá también podemos, digamos, detenernos en una versión anterior y detenernos como en cada uno de esos eventos para saber cómo estaba el pedido en ese momento.
+Student9: Eh, ojo, y acá también hay una consideración muy importante y es que reconstruir el estado no significa que vamos a volver a ejecutar todas las acciones.
+Student9: Sí, eso es algo que viene por lógica.
+Student9: ¿Por qué?
+Student9: Porque nosotros no vamos a volver a crearle eh otro pedido al cliente, no vamos a volver a cobrarle al cliente, ni le vamos a enviar otro pedido al cliente.
+Student9: Al fin y al cabo, ese nunca va a ser el objetivo.
+Student9: Nosotros lo único que queremos es recuperar esa información para mantener como toda esa trazabilidad para entender lo que lo que hace nuestro nuestra tienda virtual, por ejemplo, con un pedido.
+Student9: Sí. Eh, listo.
+Student9: Siguiente diapositiva, por favor.
+Student9: Eh, bueno, entonces pues ya para terminar esta parte y terminar mi intervención, pues quiero que bueno, quiero hacer una comparación de Evens con una forma de trabajar que seguramente ya todos conocemos como lo es un CRUD.
+Student9: Sí, recordar CRUD hace referencia a lo que son las operaciones de eh crear, consultar, eh actualizar y eliminar información, que pues básicamente esto es lo que hacemos en una aplicación tradicional, ¿sí?
+Student9: Entonces, una aplicación tradicional que tenemos, podemos tener, qué sé yo, por ejemplo, una tabla pedidos y lo que hacemos es que actualizamos el campo cada vez que ocurre un cambio.
+Student9: en elourcing, pues en cambio nosotros no nos enfocamos como tanto en actualizar ese estado, sino que enourcing nosotros nos enfocamos es en guardar los hechos que van ocurriendo y a partir de todos estos hechos y de todos estos eventos,
+Student9: pues reconstruimos lo que es la información actual eh o toda la información de todo Yeah.
+Student9: lo que se ha hecho en este pedido.
+Student9: Pero ojo, quiero aclarar algo, es que ahorita dije que, por ejemplo, Cruche se hacía como en sistemas tradicionales o sencillitos, pero eso no significa que Crut sea malo o que sea siempre mejor, porque en realidad cada alternativa digamos que tiene su utilidad.
+Student9: Entonces, por ejemplo, si tenemos una aplicación eh como, no sé, un catálogo de productos donde lo que nosotros vamos a necesitar es, qué sé yo, principalmente eh consultar y actualizar precios, pues probablemente un crud aquí va a ser más que suficiente y muy importante,
+Student9: va a ser mucho más fácil de mantener.
+Student9: Sí, y esto ya lo voy a explicar ahorita más a fondo.
+Student9: En cambio, pues cuando tenemos un sistema donde importa conocer, digamos, toda la historia de una operación, como los pedidos, los pagos o las devoluciones, qué sé yo, tipo un mercadoolbre, un o un almacén de retail con el éxito o alguno de estos que necesitas saber de todo esto,
+Student9: pues digamos que acáing pues nos puede ofrecer ventajas muy importantes.
 00:40:00
-Juan David Roman Marin: Por acá viene un tema también muy importante y es como lo mencioné ahorita que Evensouring tiene un costo significativo, no solo en dinero, sino también en tiempo.
-Juan David Roman Marin: ¿Por qué?
-Juan David Roman Marin: Porque acá vamos a tener que administrar muchos más eventos, ¿sí?
-Juan David Roman Marin: Vamos a a tener que controlar sus versiones y en lo que vamos a gastar mucho tiempo es en diseñar el cómo vamos a realizar todas estas consultas.
-Juan David Roman Marin: Por eso, pues vuelvo y repito y recalco, la decisión siempre va a depender de las necesidades reales del sistema.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Entonces, con esta parte eh cierro mi intervención.
-Juan David Roman Marin: Ya un resumencito acá.
-Juan David Roman Marin: Eh ya les expliqué qué es events sourcing, ¿sí?
-Juan David Roman Marin: Cómo se almacenan los eventos y principalmente cómo podemos reconstruir el estado.
-Juan David Roman Marin: ¿Sí?
-Juan David Roman Marin: Entonces, ya ahorita viene mi compañero en donde él nos va a explicar básicamente el cómo se organiza toda esta lógica dentro de una arquitectura completa.
-Juan Sebastian Sierra Guerrero: Bueno, e gracias Juan David.
-Juan Sebastian Sierra Guerrero: Bueno, ya vimos que en event sourcing conservamos como la historia de un pedido mediante los eventos.
-Juan Sebastian Sierra Guerrero: Ahora les voy como a explicar cómo es que se organiza esa idea dentro de una aplicación.
-Juan Sebastian Sierra Guerrero: Primero, ¿quién es el que recibe esa solicitud?
-Juan Sebastian Sierra Guerrero: ¿Quién decide si se puede realizar?
-Juan Sebastian Sierra Guerrero: Eh, ¿dónde queda guardada también?
-Juan Sebastian Sierra Guerrero: ¿Y cómo la va a consultar el usuario.
-Juan Sebastian Sierra Guerrero: Bien, primero miremos el diagrama de izquierda a derecha, ¿cierto?
-Juan Sebastian Sierra Guerrero: Tenemos cuatro componentes, primero el comando, luego el agregado, después el even store y la de por último la proyección.
-Juan Sebastian Sierra Guerrero: Vamos a recorrerlos utilizando como el mismo pedido 42 que hemos estado trabajando.
-Juan Sebastian Sierra Guerrero: Bueno, primero está el comando este Primero que nada, representa como la intención, eh, algo que alguien quiere saber, ¿cierto?
-Juan Sebastian Sierra Guerrero: Por ejemplo, enviar el pedido 42, recibir esa y luego recibir esa solicitud no significa como que el pedido ya se haya enviado.
-Juan Sebastian Sierra Guerrero: Todavía tenemos que comprobar si la operación está permitida.
-Juan Sebastian Sierra Guerrero: Ahí entraría el segundo componente, el agregado.
-Juan Sebastian Sierra Guerrero: E podemos como entenderlo como el encargado de, digamos, proteger las las reglas del pedido.
-Juan Sebastian Sierra Guerrero: Esto reconstruye su estado a partir de los de los eventos y de las condiciones que se hacen en el negocio.
-Juan Sebastian Sierra Guerrero: Por ejemplo, en este ejemplo, la regla de la que se muestra aquí es es muy concreta, ¿no?
-Juan Sebastian Sierra Guerrero: usted envía un pedido que no ha sido pagado, pero si el pedido está pagado y cumple además las condiciones, el el agregado produce el evento de pedido enviado.
-Juan Sebastian Sierra Guerrero: El tercer componente, el even store, este guarda ese hecho como de manera durable o persistente.
-Juan Sebastian Sierra Guerrero: Si el pedido sigue pendiente de pago, la solicitud se rechaza y no se guarda un pedido enviado como como si no hubiera ocurrido.
-Juan Sebastian Sierra Guerrero: Bueno, y por último está la la proyección.
-Juan Sebastian Sierra Guerrero: Toma este toma los eventos de almacenados y construye un modelo fácil, digamos, fácil de consultar.
-Juan Sebastian Sierra Guerrero: Eh, por ejemplo, una tabla donde el pedido 40, el pedido 42, perdón, eh aparece con su estado y su total.
-Juan Sebastian Sierra Guerrero: Ahí ahí mostraría la lista de pedidos.
-Juan Sebastian Sierra Guerrero: Eh, no exigue como reconstruir como los historiales cada vez.
-Juan Sebastian Sierra Guerrero: Por eso aquí decimos que el agregado es como una frontera de consistencia, ¿cierto?
-Juan Sebastian Sierra Guerrero: Dentro de ese pedido se hacen cumplir las reglas antes de que se acepten los cambios.
-Juan Sebastian Sierra Guerrero: Esto no significa que todos los servicios del sistema queden coordinados automáticamente.
-Juan Sebastian Sierra Guerrero: La idea central de pues de esta diapositiva es separar las responsabilidades, ¿cierto?
-Juan Sebastian Sierra Guerrero: El comando primero solicita, después el agregado decide por en tercera instancia el even source conserva y por último la proyección prepara la lectura.
-Juan Sebastian Sierra Guerrero: Bueno, con esto claro podemos ir a la siguiente diapositiva que sería los comandos y los eventos.
-Juan Sebastian Sierra Guerrero: En esta diapositiva vemos una secuencia de tres pasos, ¿cierto?
-Juan Sebastian Sierra Guerrero: Primero crear pedido, después validar las reglas y por último pedido creado.
-Juan Sebastian Sierra Guerrero: Aunque los nombres se parecen, eh, el primero y el último significan cosas completamente distintas.
-Juan Sebastian Sierra Guerrero: para aclarar ese punto.
-Juan Sebastian Sierra Guerrero: Crear pedido es un comando que expresa lo que desea hacer, ¿cierto?
+Student9: Por acá viene un tema también muy importante y es como lo mencioné ahorita que Evensouring tiene un costo significativo, no solo en dinero, sino también en tiempo.
+Student9: ¿Por qué?
+Student9: Porque acá vamos a tener que administrar muchos más eventos, ¿sí?
+Student9: Vamos a a tener que controlar sus versiones y en lo que vamos a gastar mucho tiempo es en diseñar el cómo vamos a realizar todas estas consultas.
+Student9: Por eso, pues vuelvo y repito y recalco, la decisión siempre va a depender de las necesidades reales del sistema.
+Student9: ¿Sí?
+Student9: Entonces, con esta parte eh cierro mi intervención.
+Student9: Ya un resumencito acá.
+Student9: Eh ya les expliqué qué es events sourcing, ¿sí?
+Student9: Cómo se almacenan los eventos y principalmente cómo podemos reconstruir el estado.
+Student9: ¿Sí?
+Student9: Entonces, ya ahorita viene mi compañero en donde él nos va a explicar básicamente el cómo se organiza toda esta lógica dentro de una arquitectura completa.
+Student13: Bueno, e gracias Student9.
+Student13: Bueno, ya vimos que en event sourcing conservamos como la historia de un pedido mediante los eventos.
+Student13: Ahora les voy como a explicar cómo es que se organiza esa idea dentro de una aplicación.
+Student13: Primero, ¿quién es el que recibe esa solicitud?
+Student13: ¿Quién decide si se puede realizar?
+Student13: Eh, ¿dónde queda guardada también?
+Student13: ¿Y cómo la va a consultar el usuario.
+Student13: Bien, primero miremos el diagrama de izquierda a derecha, ¿cierto?
+Student13: Tenemos cuatro componentes, primero el comando, luego el agregado, después el even store y la de por último la proyección.
+Student13: Vamos a recorrerlos utilizando como el mismo pedido 42 que hemos estado trabajando.
+Student13: Bueno, primero está el comando este Primero que nada, representa como la intención, eh, algo que alguien quiere saber, ¿cierto?
+Student13: Por ejemplo, enviar el pedido 42, recibir esa y luego recibir esa solicitud no significa como que el pedido ya se haya enviado.
+Student13: Todavía tenemos que comprobar si la operación está permitida.
+Student13: Ahí entraría el segundo componente, el agregado.
+Student13: E podemos como entenderlo como el encargado de, digamos, proteger las las reglas del pedido.
+Student13: Esto reconstruye su estado a partir de los de los eventos y de las condiciones que se hacen en el negocio.
+Student13: Por ejemplo, en este ejemplo, la regla de la que se muestra aquí es es muy concreta, ¿no?
+Student13: usted envía un pedido que no ha sido pagado, pero si el pedido está pagado y cumple además las condiciones, el el agregado produce el evento de pedido enviado.
+Student13: El tercer componente, el even store, este guarda ese hecho como de manera durable o persistente.
+Student13: Si el pedido sigue pendiente de pago, la solicitud se rechaza y no se guarda un pedido enviado como como si no hubiera ocurrido.
+Student13: Bueno, y por último está la la proyección.
+Student13: Toma este toma los eventos de almacenados y construye un modelo fácil, digamos, fácil de consultar.
+Student13: Eh, por ejemplo, una tabla donde el pedido 40, el pedido 42, perdón, eh aparece con su estado y su total.
+Student13: Ahí ahí mostraría la lista de pedidos.
+Student13: Eh, no exigue como reconstruir como los historiales cada vez.
+Student13: Por eso aquí decimos que el agregado es como una frontera de consistencia, ¿cierto?
+Student13: Dentro de ese pedido se hacen cumplir las reglas antes de que se acepten los cambios.
+Student13: Esto no significa que todos los servicios del sistema queden coordinados automáticamente.
+Student13: La idea central de pues de esta diapositiva es separar las responsabilidades, ¿cierto?
+Student13: El comando primero solicita, después el agregado decide por en tercera instancia el even source conserva y por último la proyección prepara la lectura.
+Student13: Bueno, con esto claro podemos ir a la siguiente diapositiva que sería los comandos y los eventos.
+Student13: En esta diapositiva vemos una secuencia de tres pasos, ¿cierto?
+Student13: Primero crear pedido, después validar las reglas y por último pedido creado.
+Student13: Aunque los nombres se parecen, eh, el primero y el último significan cosas completamente distintas.
+Student13: para aclarar ese punto.
+Student13: Crear pedido es un comando que expresa lo que desea hacer, ¿cierto?
 00:45:00
-Juan Sebastian Sierra Guerrero: Y pedido creado es un evento que expresa un hecho de que el sistema ya aceptó el registro.
-Juan Sebastian Sierra Guerrero: Una manera, digamos, sencilla de entenderlo es pensar en la en la diferencia que hay entre una petición y una confirmación.
-Juan Sebastian Sierra Guerrero: Pedir algo no garantiza que que se pueda hacer.
-Juan Sebastian Sierra Guerrero: Bueno, sigamos con con los tres puntos.
-Juan Sebastian Sierra Guerrero: Después llega a crear pedido, ¿cierto?
-Juan Sebastian Sierra Guerrero: con los productos y los datos necesarios.
-Juan Sebastian Sierra Guerrero: En el paso del centro se revisan las reglas, por ejemplo, de que el pedido contenga productos y digamos que las cantidades sean válidas.
-Juan Sebastian Sierra Guerrero: Si se cumplen las condiciones, se genera pedido creado y se guarda en el event store.
-Juan Sebastian Sierra Guerrero: Si no se cumplen, se rechaza la solicitud.
-Juan Sebastian Sierra Guerrero: Eh, no tendría sentido como guardar un evento que afirma que se creó ya un pedido cuando la operación en realidad no se aceptó.
-Juan Sebastian Sierra Guerrero: Eso explicaría el segundo punto de aquí de la diapositiva, la validación de reglas.
-Juan Sebastian Sierra Guerrero: Esta validación sucede antes de persistir el dato.
-Juan Sebastian Sierra Guerrero: Estamos hablando de guardar el hecho de de negocio, ¿cierto?
-Juan Sebastian Sierra Guerrero: Una solicitud rechazada podría aparecer en en un registro técnico de errores, pero no debe confundirse con un pedido creado.
-Juan Sebastian Sierra Guerrero: Bueno, ahora miremos el tercer punto, el pedido creado.
-Juan Sebastian Sierra Guerrero: La clave es que supongamos que el cliente envía crear pedido, luego el servidor lo procesa y por último guarda el evento.
-Juan Sebastian Sierra Guerrero: Pero la respuesta se pierde, eh, digamos que se pierde en la red.
-Juan Sebastian Sierra Guerrero: El cliente no sabe que la creación tuvo éxito y vuelve a enviar la solicitud.
-Juan Sebastian Sierra Guerrero: Si tratamos ese reintento como una compra nueva, podríamos crear dos pedidos.
-Juan Sebastian Sierra Guerrero: Para evitarlo, el cliente reutiliza el mismo identificador de operación.
-Juan Sebastian Sierra Guerrero: El servidor debe reconocer esa clave y devolver el resultado de la operación original en lugar de solo repetir el el la función, el efecto.
-Juan Sebastian Sierra Guerrero: Esto pues se necesita que para que la aplicación gestione y conserve esa identidad de de manera confiable.
-Juan Sebastian Sierra Guerrero: Tampoco significa que dos compras parecidas sean siempre sean siempre duplicados.
-Juan Sebastian Sierra Guerrero: Una persona puede comprar, digamos, lo mismo dos veces de forma intencional, ¿cierto?
-Juan Sebastian Sierra Guerrero: Lo que identificamos es el reintento de la misma operación.
-Juan Sebastian Sierra Guerrero: En bueno, ya con eso podemos ir a los EQRs y proyecciones.
-Juan Sebastian Sierra Guerrero: Bueno, ya que sabemos cómo es que se aceptan y se guardan los estos cambios, pasemos a cómo se consultan.
-Juan Sebastian Sierra Guerrero: Aquí aparece CQRS.
-Juan Sebastian Sierra Guerrero: Las siglas vienen de Comand.
-Juan Sebastian Sierra Guerrero: Query responsibility segregation, que en palabras sencillas en español significa separar las responsabilidades de que se modifique la información de la de lo que se consulta.
-Juan Sebastian Sierra Guerrero: En el diagrama aquí a la izquierda tenemos como que los comandos y los eventos.
-Juan Sebastian Sierra Guerrero: Eh, bueno, a la izquierda tenemos los comandos y los eventos, ¿cierto?
-Juan Sebastian Sierra Guerrero: En el centro tenemos la actualización asíncrona.
-Juan Sebastian Sierra Guerrero: Y a la derecha tenemos la lectura.
-Juan Sebastian Sierra Guerrero: La lectura.
-Juan Sebastian Sierra Guerrero: Bueno, en la escritura sabemos que nos preocupa que las operaciones respeten las las reglas de de negocio.
-Juan Sebastian Sierra Guerrero: Por ejemplo, el aprobar un el pago del pedido, eh registrar el pago aprobado.
-Juan Sebastian Sierra Guerrero: En lectura tenemos que en cambio nos preocupar responder rápidamente preguntas como lo pueden ser o cuál es el estado del pedido y cuánto vale el pedido, por ejemplo.
-Juan Sebastian Sierra Guerrero: Para eso utilizamos una proyección.
-Juan Sebastian Sierra Guerrero: Puede ser una tabla con tres campos, por ejemplo, identificador, estado y total, ¿cierto?
-Juan Sebastian Sierra Guerrero: Un proceso lee los eventos y luego mantiene esa tabla actualizada.
-Juan Sebastian Sierra Guerrero: Cuando procesa el pago aprobado, cambia el estado apagado.
-Juan Sebastian Sierra Guerrero: Luego el usuario consulta la tabla y eh sin tener que recorrer toda la historia del pedido.
-Juan Sebastian Sierra Guerrero: Bueno, por ejemplo, aquí en la en la diapositiva de la mitad representa que esa actualización puede ocurrir después de guardar el evento, por ejemplo, cuando el pago ya fue aceptado, pero la proyección todavía no ha procesado la novedad.
-Juan Sebastian Sierra Guerrero: Durante ese intervalo, la pantalla podría seguir mostrándose como pendiente.
-Juan Sebastian Sierra Guerrero: Eso se llama consistencia eh eventual.
-Juan Sebastian Sierra Guerrero: El modelo de lectura puede ir un instante atrasado con respecto a los cambios confirmados.
+Student13: Y pedido creado es un evento que expresa un hecho de que el sistema ya aceptó el registro.
+Student13: Una manera, digamos, sencilla de entenderlo es pensar en la en la diferencia que hay entre una petición y una confirmación.
+Student13: Pedir algo no garantiza que que se pueda hacer.
+Student13: Bueno, sigamos con con los tres puntos.
+Student13: Después llega a crear pedido, ¿cierto?
+Student13: con los productos y los datos necesarios.
+Student13: En el paso del centro se revisan las reglas, por ejemplo, de que el pedido contenga productos y digamos que las cantidades sean válidas.
+Student13: Si se cumplen las condiciones, se genera pedido creado y se guarda en el event store.
+Student13: Si no se cumplen, se rechaza la solicitud.
+Student13: Eh, no tendría sentido como guardar un evento que afirma que se creó ya un pedido cuando la operación en realidad no se aceptó.
+Student13: Eso explicaría el segundo punto de aquí de la diapositiva, la validación de reglas.
+Student13: Esta validación sucede antes de persistir el dato.
+Student13: Estamos hablando de guardar el hecho de de negocio, ¿cierto?
+Student13: Una solicitud rechazada podría aparecer en en un registro técnico de errores, pero no debe confundirse con un pedido creado.
+Student13: Bueno, ahora miremos el tercer punto, el pedido creado.
+Student13: La clave es que supongamos que el cliente envía crear pedido, luego el servidor lo procesa y por último guarda el evento.
+Student13: Pero la respuesta se pierde, eh, digamos que se pierde en la red.
+Student13: El cliente no sabe que la creación tuvo éxito y vuelve a enviar la solicitud.
+Student13: Si tratamos ese reintento como una compra nueva, podríamos crear dos pedidos.
+Student13: Para evitarlo, el cliente reutiliza el mismo identificador de operación.
+Student13: El servidor debe reconocer esa clave y devolver el resultado de la operación original en lugar de solo repetir el el la función, el efecto.
+Student13: Esto pues se necesita que para que la aplicación gestione y conserve esa identidad de de manera confiable.
+Student13: Tampoco significa que dos compras parecidas sean siempre sean siempre duplicados.
+Student13: Una persona puede comprar, digamos, lo mismo dos veces de forma intencional, ¿cierto?
+Student13: Lo que identificamos es el reintento de la misma operación.
+Student13: En bueno, ya con eso podemos ir a los EQRs y proyecciones.
+Student13: Bueno, ya que sabemos cómo es que se aceptan y se guardan los estos cambios, pasemos a cómo se consultan.
+Student13: Aquí aparece CQRS.
+Student13: Las siglas vienen de Comand.
+Student13: Query responsibility segregation, que en palabras sencillas en español significa separar las responsabilidades de que se modifique la información de la de lo que se consulta.
+Student13: En el diagrama aquí a la izquierda tenemos como que los comandos y los eventos.
+Student13: Eh, bueno, a la izquierda tenemos los comandos y los eventos, ¿cierto?
+Student13: En el centro tenemos la actualización asíncrona.
+Student13: Y a la derecha tenemos la lectura.
+Student13: La lectura.
+Student13: Bueno, en la escritura sabemos que nos preocupa que las operaciones respeten las las reglas de de negocio.
+Student13: Por ejemplo, el aprobar un el pago del pedido, eh registrar el pago aprobado.
+Student13: En lectura tenemos que en cambio nos preocupar responder rápidamente preguntas como lo pueden ser o cuál es el estado del pedido y cuánto vale el pedido, por ejemplo.
+Student13: Para eso utilizamos una proyección.
+Student13: Puede ser una tabla con tres campos, por ejemplo, identificador, estado y total, ¿cierto?
+Student13: Un proceso lee los eventos y luego mantiene esa tabla actualizada.
+Student13: Cuando procesa el pago aprobado, cambia el estado apagado.
+Student13: Luego el usuario consulta la tabla y eh sin tener que recorrer toda la historia del pedido.
+Student13: Bueno, por ejemplo, aquí en la en la diapositiva de la mitad representa que esa actualización puede ocurrir después de guardar el evento, por ejemplo, cuando el pago ya fue aceptado, pero la proyección todavía no ha procesado la novedad.
+Student13: Durante ese intervalo, la pantalla podría seguir mostrándose como pendiente.
+Student13: Eso se llama consistencia eh eventual.
+Student13: El modelo de lectura puede ir un instante atrasado con respecto a los cambios confirmados.
 00:50:00
-Juan Sebastian Sierra Guerrero: Eso no significa que debamos aceptar un retraso, digamos, limitado.
-Juan Sebastian Sierra Guerrero: Hay que vigilar el procesamiento y recuperar después la proyección si esta llegara a fallar.
-Juan Sebastian Sierra Guerrero: Bueno, y por último observamos el punto que dice CQRS y y Evensourcing dice que ellos son independientes.
-Juan Sebastian Sierra Guerrero: CQRS separa la escritura y la lectura, mientras que Even Sourcing define cómo persistimos esos cambios y se complementan ambos bienes, pero uno no obliga a utilizar el otro.
-Juan Sebastian Sierra Guerrero: podemos separar, digamos, las consultas y por otro lado las modificaciones.
-Juan Sebastian Sierra Guerrero: Bueno, aquí tenemos las snapshots.
-Juan Sebastian Sierra Guerrero: Bueno, hasta ahora hemos dicho que el agregado reconstruye su estado.
-Juan Sebastian Sierra Guerrero: Eh, aplicando los eventos.
-Juan Sebastian Sierra Guerrero: Pero pensemos qué pasa cuando su historial, por ejemplo, crece.
-Juan Sebastian Sierra Guerrero: Si tiene cientos o miles de cambios, empezar desde desde el primero en cada reconsción puede resultar muy costoso.
-Juan Sebastian Sierra Guerrero: Los snapshots eh optimizan este trabajo.
-Juan Sebastian Sierra Guerrero: Un snapshot es como una foto del estado de ese agregado en una determinada versión.
-Juan Sebastian Sierra Guerrero: No es una captura de pantalla, sino que es como una representación, digamos.
-Juan Sebastian Sierra Guerrero: guardada de esos datos.
-Juan Sebastian Sierra Guerrero: Miremos, por ejemplo, la animación de de esta diapositiva.
-Juan Sebastian Sierra Guerrero: Primero aparecen los eventos del 1 al 100. Después tenemos la cámara que representa el snapshot de la versión 100 y al final aparecen tres eventos nuevos, los 101, 2 y 3. Sin snapshot eh,
-Juan Sebastian Sierra Guerrero: para reconstruir el estado actual aplicaríamos los 103 eventos desde el principio.
-Juan Sebastian Sierra Guerrero: Esa la esa es la opción que tenemos aquí marcada con X. Con snapshot cargamos el estado que teníamos hasta la versión 100 y luego aplicamos únicamente los tres eventos posteriores.
-Juan Sebastian Sierra Guerrero: Por ejemplo, pensémoslo como un pedido con con muchas modificaciones de de productos y de cantidades.
-Juan Sebastian Sierra Guerrero: En la versión 100 guardamos su estado completo hasta ese momento, el pedido 100. Si después ese pedido cambió, digamos, en su dirección o en o que se aprobó el pago y que se registró el envío,
-Juan Sebastian Sierra Guerrero: esos cambios posteriores se pueden aplicar sobre el estado que se guardó, cargar solo el eh podríamos cargar solo el snapshot, eh pero el pedido quedaría desactualizado con esos últimos tres cambios.
-Juan Sebastian Sierra Guerrero: Bueno, como resultado tendríamos que que ser equivalente al de eh con el resultado, digamos que podría ser equivalente al de reproducir todos esos pasos en secuencia.
-Juan Sebastian Sierra Guerrero: Aquí tenemos, pero acá hay que hacer como una aclaración importante.
-Juan Sebastian Sierra Guerrero: El snapshot es como una optimización, no reemplaza el historial como como fuente de la verdad.
-Juan Sebastian Sierra Guerrero: Si ese snapshot se pierde, ya no se podría volver a interpretar.
-Juan Sebastian Sierra Guerrero: Debemos poder reconstruir el estado utilizando los los eventos conservados.
-Juan Sebastian Sierra Guerrero: No guardamos una foto para después borrar sin más pues todo lo que ha pasado, toda la historia.
-Juan Sebastian Sierra Guerrero: No existe, digamos, una regla universal como crear uno o 100 eventos.
-Juan Sebastian Sierra Guerrero: Ese número sirve solo como para ilustrar.
-Juan Sebastian Sierra Guerrero: el ejemplo del snapshot.
-Juan Sebastian Sierra Guerrero: Bueno, aquí tenemos lo de consistencia y concurrencia.
-Juan Sebastian Sierra Guerrero: Ahora veamos qué es lo que sucede si dos operaciones intentan cambiar al mismo el mismo ítem, pues el mismo pedido al mismo tiempo.
-Juan Sebastian Sierra Guerrero: En el aquí en el diagrama podemos ver que ambas partes parten una versión esperada.
-Juan Sebastian Sierra Guerrero: La tres, el escritor A requiere enviar el pedido y el escritor B requiere cancelarlo.
-Juan Sebastian Sierra Guerrero: Los dos leyeron el mismo estado, ¿cierto?
-Juan Sebastian Sierra Guerrero: Supongamos que según las reglas del ejemplo, cada acción parecía válida en ese momento.
-Juan Sebastian Sierra Guerrero: El problema parece si ambos guardan esas decisiones sin comprobar que el estado sigue siendo el mismo.
-Juan Sebastian Sierra Guerrero: Podríamos terminar con cambios incompatibles, ¿cierto?
-Juan Sebastian Sierra Guerrero: Para evitar esto, utilizamos el control de concurrencia optimista se llama.
+Student13: Eso no significa que debamos aceptar un retraso, digamos, limitado.
+Student13: Hay que vigilar el procesamiento y recuperar después la proyección si esta llegara a fallar.
+Student13: Bueno, y por último observamos el punto que dice CQRS y y Evensourcing dice que ellos son independientes.
+Student13: CQRS separa la escritura y la lectura, mientras que Even Sourcing define cómo persistimos esos cambios y se complementan ambos bienes, pero uno no obliga a utilizar el otro.
+Student13: podemos separar, digamos, las consultas y por otro lado las modificaciones.
+Student13: Bueno, aquí tenemos las snapshots.
+Student13: Bueno, hasta ahora hemos dicho que el agregado reconstruye su estado.
+Student13: Eh, aplicando los eventos.
+Student13: Pero pensemos qué pasa cuando su historial, por ejemplo, crece.
+Student13: Si tiene cientos o miles de cambios, empezar desde desde el primero en cada reconsción puede resultar muy costoso.
+Student13: Los snapshots eh optimizan este trabajo.
+Student13: Un snapshot es como una foto del estado de ese agregado en una determinada versión.
+Student13: No es una captura de pantalla, sino que es como una representación, digamos.
+Student13: guardada de esos datos.
+Student13: Miremos, por ejemplo, la animación de de esta diapositiva.
+Student13: Primero aparecen los eventos del 1 al 100. Después tenemos la cámara que representa el snapshot de la versión 100 y al final aparecen tres eventos nuevos, los 101, 2 y 3. Sin snapshot eh,
+Student13: para reconstruir el estado actual aplicaríamos los 103 eventos desde el principio.
+Student13: Esa la esa es la opción que tenemos aquí marcada con X. Con snapshot cargamos el estado que teníamos hasta la versión 100 y luego aplicamos únicamente los tres eventos posteriores.
+Student13: Por ejemplo, pensémoslo como un pedido con con muchas modificaciones de de productos y de cantidades.
+Student13: En la versión 100 guardamos su estado completo hasta ese momento, el pedido 100. Si después ese pedido cambió, digamos, en su dirección o en o que se aprobó el pago y que se registró el envío,
+Student13: esos cambios posteriores se pueden aplicar sobre el estado que se guardó, cargar solo el eh podríamos cargar solo el snapshot, eh pero el pedido quedaría desactualizado con esos últimos tres cambios.
+Student13: Bueno, como resultado tendríamos que que ser equivalente al de eh con el resultado, digamos que podría ser equivalente al de reproducir todos esos pasos en secuencia.
+Student13: Aquí tenemos, pero acá hay que hacer como una aclaración importante.
+Student13: El snapshot es como una optimización, no reemplaza el historial como como fuente de la verdad.
+Student13: Si ese snapshot se pierde, ya no se podría volver a interpretar.
+Student13: Debemos poder reconstruir el estado utilizando los los eventos conservados.
+Student13: No guardamos una foto para después borrar sin más pues todo lo que ha pasado, toda la historia.
+Student13: No existe, digamos, una regla universal como crear uno o 100 eventos.
+Student13: Ese número sirve solo como para ilustrar.
+Student13: el ejemplo del snapshot.
+Student13: Bueno, aquí tenemos lo de consistencia y concurrencia.
+Student13: Ahora veamos qué es lo que sucede si dos operaciones intentan cambiar al mismo el mismo ítem, pues el mismo pedido al mismo tiempo.
+Student13: En el aquí en el diagrama podemos ver que ambas partes parten una versión esperada.
+Student13: La tres, el escritor A requiere enviar el pedido y el escritor B requiere cancelarlo.
+Student13: Los dos leyeron el mismo estado, ¿cierto?
+Student13: Supongamos que según las reglas del ejemplo, cada acción parecía válida en ese momento.
+Student13: El problema parece si ambos guardan esas decisiones sin comprobar que el estado sigue siendo el mismo.
+Student13: Podríamos terminar con cambios incompatibles, ¿cierto?
+Student13: Para evitar esto, utilizamos el control de concurrencia optimista se llama.
 00:55:00
-Juan Sebastian Sierra Guerrero: Al intentar guardar, cada escritor indica indica indica lo siguiente.
-Juan Sebastian Sierra Guerrero: Espera, espero que este pedido siga en la versión 3. Ah, llega primero, ¿cierto?
-Juan Sebastian Sierra Guerrero: El de Store comprueba la versión, luego acepta su evento y el pedido avanza a la versión 4. Eso es lo que muestra el la bots, la caja del centro.
-Juan Sebastian Sierra Guerrero: Después llega a B, pero todavía espera la versión 3, ¿cierto?
-Juan Sebastian Sierra Guerrero: Como el historial ya cambió, el even store rechaza la escritura y aparece como conflicto.
-Juan Sebastian Sierra Guerrero: B debe recargar el pedido y no volver a evaluar ese comando, ¿cierto?
-Juan Sebastian Sierra Guerrero: Y el el si el pedido ya fue enviado y no se permite cancelarlo, tendría que rechazar la cancelación.
-Juan Sebastian Sierra Guerrero: No puede repetir eh ese mismo evento.
-Juan Sebastian Sierra Guerrero: Así esas esta protección corresponde al mismo agregado entre servicios.
-Juan Sebastian Sierra Guerrero: Hacen falta otras estrategias como otras cosas que pueden ser sagas, compensaciones y bueno, además las proyecciones deben ser y potentes también.
-Juan Sebastian Sierra Guerrero: recibir dos veces el mismo evento no debe no debe de duplicar su efecto.
-Juan Sebastian Sierra Guerrero: Guardar eventos no elimina la concurrencia.
-Juan Sebastian Sierra Guerrero: Bueno, aquí tenemos ventajas y desafíos.
-Juan Sebastian Sierra Guerrero: Bueno, para terminar intervención vamos a revisar estas tres tarjetas.
-Juan Sebastian Sierra Guerrero: Resumimos aquí tanto el valor de even sourcing como las responsabilidades que adquirimos al al utilizar este este método.
-Juan Sebastian Sierra Guerrero: La primera es la trazabilidad.
-Juan Sebastian Sierra Guerrero: Claro, no tener eh una historia explícita permite explicar cómo llegó un pedido a su estado actual, eh reconstruir estados anteriores mediante replay y crear nuevas proyecciones a partir de los hechos que ya estaban guardados.
-Juan Sebastian Sierra Guerrero: No podemos solamente que el pedir decir que el pedido ya terminó y cancelarlo.
-Juan Sebastian Sierra Guerrero: Podemos investigar qué qué cuál fue el recorrido que lo llevó hasta allí.
-Juan Sebastian Sierra Guerrero: Con la segunda tarjeta, pues es la evolución de los esquemas.
-Juan Sebastian Sierra Guerrero: El software cambia, ¿cierto?
-Juan Sebastian Sierra Guerrero: Pero los eventos antiguos tienen que seguir siendo interpretables.
-Juan Sebastian Sierra Guerrero: Podríamos versionarlos y utilizar distintas distintos métodos para esto.
-Juan Sebastian Sierra Guerrero: digamos, las transformaciones que se adaptan a su representación al de Heros, eso digamos que no significa reescribir eh independientemente o ni indiscriminadamente la historia, sino que permitir que el sistema actual entienda los hechos y los formatos que que hay
-Juan Sebastian Sierra Guerrero: antes de eso.
-Juan Sebastian Sierra Guerrero: Bueno, eh y por último reúne reunimos la operación y la privacidad.
-Juan Sebastian Sierra Guerrero: son proyecciones que necesitan checkpoints, es decir, posiciones, ¿cierto?
-Juan Sebastian Sierra Guerrero: Estas posiciones se guardan eh donde decidan conciliar.
-Juan Sebastian Sierra Guerrero: Necesitamos primero copias de seguridad y después observabilidad.
-Juan Sebastian Sierra Guerrero: También necesitamos eh detectar errores o o retrasos.
-Juan Sebastian Sierra Guerrero: Conservar una historia no justifica guardar la información sensible si necesaria para siempre.
-Juan Sebastian Sierra Guerrero: Eh, por eso es clave tener que vale la pena cuando la historia es parte del negocio.
-Juan Sebastian Sierra Guerrero: Si solo necesitamos consultar y actualizar datos sencillos, una solución pues básica o convencional puede ser suficiente, ¿cierto?
-Juan Sebastian Sierra Guerrero: Y hasta aquí mi intervención.
-Juan Sebastian Sierra Guerrero: E muchas gracias.
-Juan Sebastian Sierra Guerrero: Continuamos con el compañero Cristian Correa.
-Cristian Felipe Correa Tamayo: Hola, ¿qué más?
-Cristian Felipe Correa Tamayo: ¿Cómo van?
-Cristian Felipe Correa Tamayo: Entonces, acá ya vamos a ver como la integración de ambas tecnologías.
-Cristian Felipe Correa Tamayo: ¿Sí?
-Cristian Felipe Correa Tamayo: Eh, primero debemos entender que GRPC y EVSourcing eh, pues no hacen lo mismo, sino que se complementan entre ambas.
-Cristian Felipe Correa Tamayo: ¿Sí?
-Cristian Felipe Correa Tamayo: Eh, GRPC digamos que sirve para que dos servicios se comuniquen entre sí.
-Cristian Felipe Correa Tamayo: Por ejemplo, cuando un cliente compra un producto y el servicio de pedido recibe la solicitud a través de GRPC.
-Cristian Felipe Correa Tamayo: Sí. Por otro lado, sourcing eh se encarga de guardar la los acontecimientos importantes que suceden en el sistema en un lugar en lugar, perdón, de guardar eh solamente el estado actual del pedido eh para que se
-Cristian Felipe Correa Tamayo: guarde como el historial desde que se crea el pedido eh hasta que se confirme el pedido.
-Cristian Felipe Correa Tamayo: Sí, pongos un ejemplo.
-Cristian Felipe Correa Tamayo: un cliente compra un celular, el sistema, digamos, registra el evento llamado pedido creado.
-Cristian Felipe Correa Tamayo: Pues cuando se aprueba el pago, se registra, por ejemplo, pago aprobado y finalmente cuando el pedido está, digamos que se crea el el evento pedido confirmado.
+Student13: Al intentar guardar, cada escritor indica indica indica lo siguiente.
+Student13: Espera, espero que este pedido siga en la versión 3. Ah, llega primero, ¿cierto?
+Student13: El de Store comprueba la versión, luego acepta su evento y el pedido avanza a la versión 4. Eso es lo que muestra el la bots, la caja del centro.
+Student13: Después llega a B, pero todavía espera la versión 3, ¿cierto?
+Student13: Como el historial ya cambió, el even store rechaza la escritura y aparece como conflicto.
+Student13: B debe recargar el pedido y no volver a evaluar ese comando, ¿cierto?
+Student13: Y el el si el pedido ya fue enviado y no se permite cancelarlo, tendría que rechazar la cancelación.
+Student13: No puede repetir eh ese mismo evento.
+Student13: Así esas esta protección corresponde al mismo agregado entre servicios.
+Student13: Hacen falta otras estrategias como otras cosas que pueden ser sagas, compensaciones y bueno, además las proyecciones deben ser y potentes también.
+Student13: recibir dos veces el mismo evento no debe no debe de duplicar su efecto.
+Student13: Guardar eventos no elimina la concurrencia.
+Student13: Bueno, aquí tenemos ventajas y desafíos.
+Student13: Bueno, para terminar intervención vamos a revisar estas tres tarjetas.
+Student13: Resumimos aquí tanto el valor de even sourcing como las responsabilidades que adquirimos al al utilizar este este método.
+Student13: La primera es la trazabilidad.
+Student13: Claro, no tener eh una historia explícita permite explicar cómo llegó un pedido a su estado actual, eh reconstruir estados anteriores mediante replay y crear nuevas proyecciones a partir de los hechos que ya estaban guardados.
+Student13: No podemos solamente que el pedir decir que el pedido ya terminó y cancelarlo.
+Student13: Podemos investigar qué qué cuál fue el recorrido que lo llevó hasta allí.
+Student13: Con la segunda tarjeta, pues es la evolución de los esquemas.
+Student13: El software cambia, ¿cierto?
+Student13: Pero los eventos antiguos tienen que seguir siendo interpretables.
+Student13: Podríamos versionarlos y utilizar distintas distintos métodos para esto.
+Student13: digamos, las transformaciones que se adaptan a su representación al de Heros, eso digamos que no significa reescribir eh independientemente o ni indiscriminadamente la historia, sino que permitir que el sistema actual entienda los hechos y los formatos que que hay
+Student13: antes de eso.
+Student13: Bueno, eh y por último reúne reunimos la operación y la privacidad.
+Student13: son proyecciones que necesitan checkpoints, es decir, posiciones, ¿cierto?
+Student13: Estas posiciones se guardan eh donde decidan conciliar.
+Student13: Necesitamos primero copias de seguridad y después observabilidad.
+Student13: También necesitamos eh detectar errores o o retrasos.
+Student13: Conservar una historia no justifica guardar la información sensible si necesaria para siempre.
+Student13: Eh, por eso es clave tener que vale la pena cuando la historia es parte del negocio.
+Student13: Si solo necesitamos consultar y actualizar datos sencillos, una solución pues básica o convencional puede ser suficiente, ¿cierto?
+Student13: Y hasta aquí mi intervención.
+Student13: E muchas gracias.
+Student13: Continuamos con el compañero Student5.
+Student5: Hola, ¿qué más?
+Student5: ¿Cómo van?
+Student5: Entonces, acá ya vamos a ver como la integración de ambas tecnologías.
+Student5: ¿Sí?
+Student5: Eh, primero debemos entender que GRPC y EVSourcing eh, pues no hacen lo mismo, sino que se complementan entre ambas.
+Student5: ¿Sí?
+Student5: Eh, GRPC digamos que sirve para que dos servicios se comuniquen entre sí.
+Student5: Por ejemplo, cuando un cliente compra un producto y el servicio de pedido recibe la solicitud a través de GRPC.
+Student5: Sí. Por otro lado, sourcing eh se encarga de guardar la los acontecimientos importantes que suceden en el sistema en un lugar en lugar, perdón, de guardar eh solamente el estado actual del pedido eh para que se
+Student5: guarde como el historial desde que se crea el pedido eh hasta que se confirme el pedido.
+Student5: Sí, pongos un ejemplo.
+Student5: un cliente compra un celular, el sistema, digamos, registra el evento llamado pedido creado.
+Student5: Pues cuando se aprueba el pago, se registra, por ejemplo, pago aprobado y finalmente cuando el pedido está, digamos que se crea el el evento pedido confirmado.
 01:00:00
-Cristian Felipe Correa Tamayo: Entonces, podemos resumirlo así como a como una forma simple.
-Cristian Felipe Correa Tamayo: GRPC permite la comunicación entre los servicios y el events sourcing guarda la el historial de todo lo que sucede.
-Cristian Felipe Correa Tamayo: Eh, si el pedido, por ejemplo, digamos eh por algún motivo eh digamos que la respuesta no llega al cliente, ¿sí?
-Cristian Felipe Correa Tamayo: eh por algún problema de conexión, por algún problema, digamos que el sistema no debería crear otro pedido nuevo, ¿sí?
-Cristian Felipe Correa Tamayo: Sino que cuando el cliente vuelva a ingresar al al sistema, así eh podemos utilizar, como lo hemos nombrado anteriormente, una llave en potencia que permita reconocer que es la misma operación.
-Cristian Felipe Correa Tamayo: Eh, siguiente.
-Cristian Felipe Correa Tamayo: Entonces, digamos que la arquitectura de comercio electrónico, ¿cómo funcionaría?
-Cristian Felipe Correa Tamayo: Como estas integraciones.
-Cristian Felipe Correa Tamayo: Eh, vamos a ver cómo se organiza como una tienda virtual utilizando pues diferentes servicios.
-Cristian Felipe Correa Tamayo: Sí. Eh, digamos que tenemos un cliente que realiza una compra.
-Cristian Felipe Correa Tamayo: Esa solicitud eh llega al servicio de pedidos que se encarga de gestionar todo lo relacionado con la compra.
-Cristian Felipe Correa Tamayo: Sí. Eh, pero ese servicio no trabaja solo.
-Cristian Felipe Correa Tamayo: En este caso vamos a involucrar eh lo que es inventarios y pagos.
-Cristian Felipe Correa Tamayo: ¿Sí?
-Cristian Felipe Correa Tamayo: Eh, por ejemplo, cuando compramos un computador, el servicio de pedidos necesita consultar si todavía unidades disponibles y después de que consulte como la disponibilidad del de los equipos, él después hace la solicitud de pago.
-Cristian Felipe Correa Tamayo: Digamos que cada servicio tiene su propia responsabilidad.
-Cristian Felipe Correa Tamayo: Por ejemplo, el inventario pues administra toda la asistencia.
-Cristian Felipe Correa Tamayo: Eh, los pagos procesan como todas las transacciones y los y perdón y los pedidos eh controlan todo el proceso de compra.
-Cristian Felipe Correa Tamayo: Aquí utilizamos GRPC para que todos los servicios se comuniquen mediante operaciones definidas, como ya pues lo hemos venido nombrando.
-Cristian Felipe Correa Tamayo: Mientras tanto, el Soroury guarda los acontecimientos del sistema de pedidos.
-Cristian Felipe Correa Tamayo: Hay que tener una claridad acá en este punto que todos los servicios eh no necesitan utilizarsourcing.
-Cristian Felipe Correa Tamayo: Por ejemplo, en el caso que estamos utilizando eh digamos que por ejemplo el catálogo de productos, no necesitamos esa parte, digamos, cuando, por ejemplo, un cliente mueve el mouse, hace una búsqueda de resultados, eh hace acciones que cancelan productos,
-Cristian Felipe Correa Tamayo: digamos, por ejemplo, un carrito de compra, ¿sí?
-Cristian Felipe Correa Tamayo: antes de confirmar el pedido si está visualizando algún algún producto.
-Cristian Felipe Correa Tamayo: Entonces como que solamente con even sourcing guardamos como las las las acciones o los servicios más importantes.
-Cristian Felipe Correa Tamayo: Digamos, si un cliente, por ejemplo, compra unos zapatos, es el el servicio de pedidos, pregunté si hay existencia.
-Cristian Felipe Correa Tamayo: Sí. Eh, si hay existencia, pues solicita el pago y registra los cambios del pedido.
-Cristian Felipe Correa Tamayo: De esta manera, cada servicio hace su trabajo sin tener como modificar directamente la base de datos de los dos anteriores.
-Cristian Felipe Correa Tamayo: Digamos que lo importante de esta arquitectura es que cada servicio tiene una responsabilidad específica.
-Cristian Felipe Correa Tamayo: Entonces, por como lo lo nombramos ahora, el inventario se carga de la asistencia, los pagos, de procesar los pagos y los pedidos de todo el proceso que lleva el pedido en este caso.
-Cristian Felipe Correa Tamayo: Eh, siguiente acá vamos a manejar como una creación de un pedido, ¿sí?
-Cristian Felipe Correa Tamayo: De principio a fin.
-Cristian Felipe Correa Tamayo: Eh, pues primero digamos que lo que tiene que hacer es el cliente seleccionar todos los productos.
-Cristian Felipe Correa Tamayo: digamos, guardarlos en el carrito, por decirlo así.
-Cristian Felipe Correa Tamayo: Luego el presiona el botón de comprar.
-Cristian Felipe Correa Tamayo: Entonces, el sistema lo que hace es recibir la solicitud y crea el pedido con un estado pendiente.
-Cristian Felipe Correa Tamayo: Sí. Eh, digamos después el pedido solicita al inventario eh que reserve los productos y al servicio de pagos que procese el cobro.
-Cristian Felipe Correa Tamayo: Sí, pero pues hasta el momento hemos hablado como de un sistema perfecto, por decirlo así.
-Cristian Felipe Correa Tamayo: que siempre hay existencias, que los pagos están bien.
-Cristian Felipe Correa Tamayo: Sí. ¿Y qué pasaría, por ejemplo, donde el pago es rechazado después de que el producto fue reservado?
-Cristian Felipe Correa Tamayo: Sí, digamos que en este caso el sistema de debe solicitar que se libere el producto y registrar que el producto fue cancelado.
-Cristian Felipe Correa Tamayo: O sea, creamos una sourcit donde digamos que el pedido fue cancelado.
+Student5: Entonces, podemos resumirlo así como a como una forma simple.
+Student5: GRPC permite la comunicación entre los servicios y el events sourcing guarda la el historial de todo lo que sucede.
+Student5: Eh, si el pedido, por ejemplo, digamos eh por algún motivo eh digamos que la respuesta no llega al cliente, ¿sí?
+Student5: eh por algún problema de conexión, por algún problema, digamos que el sistema no debería crear otro pedido nuevo, ¿sí?
+Student5: Sino que cuando el cliente vuelva a ingresar al al sistema, así eh podemos utilizar, como lo hemos nombrado anteriormente, una llave en potencia que permita reconocer que es la misma operación.
+Student5: Eh, siguiente.
+Student5: Entonces, digamos que la arquitectura de comercio electrónico, ¿cómo funcionaría?
+Student5: Como estas integraciones.
+Student5: Eh, vamos a ver cómo se organiza como una tienda virtual utilizando pues diferentes servicios.
+Student5: Sí. Eh, digamos que tenemos un cliente que realiza una compra.
+Student5: Esa solicitud eh llega al servicio de pedidos que se encarga de gestionar todo lo relacionado con la compra.
+Student5: Sí. Eh, pero ese servicio no trabaja solo.
+Student5: En este caso vamos a involucrar eh lo que es inventarios y pagos.
+Student5: ¿Sí?
+Student5: Eh, por ejemplo, cuando compramos un computador, el servicio de pedidos necesita consultar si todavía unidades disponibles y después de que consulte como la disponibilidad del de los equipos, él después hace la solicitud de pago.
+Student5: Digamos que cada servicio tiene su propia responsabilidad.
+Student5: Por ejemplo, el inventario pues administra toda la asistencia.
+Student5: Eh, los pagos procesan como todas las transacciones y los y perdón y los pedidos eh controlan todo el proceso de compra.
+Student5: Aquí utilizamos GRPC para que todos los servicios se comuniquen mediante operaciones definidas, como ya pues lo hemos venido nombrando.
+Student5: Mientras tanto, el Soroury guarda los acontecimientos del sistema de pedidos.
+Student5: Hay que tener una claridad acá en este punto que todos los servicios eh no necesitan utilizarsourcing.
+Student5: Por ejemplo, en el caso que estamos utilizando eh digamos que por ejemplo el catálogo de productos, no necesitamos esa parte, digamos, cuando, por ejemplo, un cliente mueve el mouse, hace una búsqueda de resultados, eh hace acciones que cancelan productos,
+Student5: digamos, por ejemplo, un carrito de compra, ¿sí?
+Student5: antes de confirmar el pedido si está visualizando algún algún producto.
+Student5: Entonces como que solamente con even sourcing guardamos como las las las acciones o los servicios más importantes.
+Student5: Digamos, si un cliente, por ejemplo, compra unos zapatos, es el el servicio de pedidos, pregunté si hay existencia.
+Student5: Sí. Eh, si hay existencia, pues solicita el pago y registra los cambios del pedido.
+Student5: De esta manera, cada servicio hace su trabajo sin tener como modificar directamente la base de datos de los dos anteriores.
+Student5: Digamos que lo importante de esta arquitectura es que cada servicio tiene una responsabilidad específica.
+Student5: Entonces, por como lo lo nombramos ahora, el inventario se carga de la asistencia, los pagos, de procesar los pagos y los pedidos de todo el proceso que lleva el pedido en este caso.
+Student5: Eh, siguiente acá vamos a manejar como una creación de un pedido, ¿sí?
+Student5: De principio a fin.
+Student5: Eh, pues primero digamos que lo que tiene que hacer es el cliente seleccionar todos los productos.
+Student5: digamos, guardarlos en el carrito, por decirlo así.
+Student5: Luego el presiona el botón de comprar.
+Student5: Entonces, el sistema lo que hace es recibir la solicitud y crea el pedido con un estado pendiente.
+Student5: Sí. Eh, digamos después el pedido solicita al inventario eh que reserve los productos y al servicio de pagos que procese el cobro.
+Student5: Sí, pero pues hasta el momento hemos hablado como de un sistema perfecto, por decirlo así.
+Student5: que siempre hay existencias, que los pagos están bien.
+Student5: Sí. ¿Y qué pasaría, por ejemplo, donde el pago es rechazado después de que el producto fue reservado?
+Student5: Sí, digamos que en este caso el sistema de debe solicitar que se libere el producto y registrar que el producto fue cancelado.
+Student5: O sea, creamos una sourcit donde digamos que el pedido fue cancelado.
 01:05:00
-Cristian Felipe Correa Tamayo: Sí, digamos que eh a este proceso se le conoce como saga.
-Cristian Felipe Correa Tamayo: Sí, básicamente eh permite coordinar varias operaciones entre diferentes servicios y ejecuta acciones para poder eh compensar lo que ya se realizó cuando ocurrió un error.
-Cristian Felipe Correa Tamayo: ¿Qué había pasado anteriormente?
-Cristian Felipe Correa Tamayo: que el producto se había reservado para una persona que hizo el pedido.
-Cristian Felipe Correa Tamayo: Entonces, lo que hace es como retroceder, por decirlo así, todas las acciones que se habían hecho.
-Cristian Felipe Correa Tamayo: Eh, no es, digamos que no es una sola transacción, no es una transacción automática para todos los servicios.
-Cristian Felipe Correa Tamayo: Cada uno realiza como sus operaciones y el sistema coordina todo el proceso que que se está llevando.
-Cristian Felipe Correa Tamayo: Imaginemos que compramos, por ejemplo, un televisor.
-Cristian Felipe Correa Tamayo: El inventario reserva el último televisor disponible, pero nuestra tarjeta no tiene saldo suficiente.
-Cristian Felipe Correa Tamayo: El sistema rechaza el pago y libera ese televisor para que otro cliente pueda comprarlo.
-Cristian Felipe Correa Tamayo: Digamos que con este proceso evitamos que queden pedidos incompletos o productos reservados para que el momento que no haya pago eh que no se haya realizado, pues puedan estar disponibles.
-Cristian Felipe Correa Tamayo: siguiente.
-Cristian Felipe Correa Tamayo: Como ya lo hemos lo hemos dicho más o menos, es que todo se ha hecho como de la forma perfecta, pero pues digamos que hay algunos escenarios de fallos, ¿sí?
-Cristian Felipe Correa Tamayo: En este caso vamos a tener en cuenta tres tres situaciones, ¿sí?
-Cristian Felipe Correa Tamayo: Eh, la primera es cuando el pedido se se guarda, pero la respuesta no llega al cliente.
-Cristian Felipe Correa Tamayo: En este en este caso, digamos que el cliente como no recibe una notificación puede volver a intentar la operación, pero el sistema debe reconocerla para no crear un pedido duplicado.
-Cristian Felipe Correa Tamayo: Sí. La segunda ocurre cuando el sistema muestra que los pedidos eh de dejan de funcionar con pero los eventos pues siguen almacenados.
-Cristian Felipe Correa Tamayo: Cuando el sistema se recupere, digamos que podemos continuar el procesándolos desde el último punto registrado.
-Cristian Felipe Correa Tamayo: Para eso digamos que tenemos el event sourcing que nos hace siempre llegar al punto en el que iba el proceso.
-Cristian Felipe Correa Tamayo: ¿Sí?
-Cristian Felipe Correa Tamayo: Y la tercera sucede cuando un evento se guarda, pero no alcanza a notificar a los demás servicios.
-Cristian Felipe Correa Tamayo: Sí, que podemos tener acá un ejemplo.
-Cristian Felipe Correa Tamayo: Eh, creamos el pedido, pero a la hora de hacer, digamos, la reserva del producto, no se alcanzó a hacer esa ese sistema.
-Cristian Felipe Correa Tamayo: Entonces, lo que lo que se hace para solucionar, por ejemplo, este patrón es un, como lo hemos nombrados, outbooks outbooks, como se pronuncie, el inglés mío es como malo.
-Cristian Felipe Correa Tamayo: Eh, digamos que permite guardar el evento y la intención de publicarlo dentro de una misma transacción.
-Cristian Felipe Correa Tamayo: Después otro proceso se encarga de enviarlo y reintentar reintentarlo si ocurre un error.
-Cristian Felipe Correa Tamayo: Siempre estamos teniendo en cuenta cuando es perfecto y cuando hay fallas.
-Cristian Felipe Correa Tamayo: Eso es una de las ventajas que tenemos.
-Cristian Felipe Correa Tamayo: Entonces, digamos que, como lo decía, digamos que los servicios tienen que estar preparados para recibir mensajes repetidos sin ejecutar dos veces la misma operación.
-Cristian Felipe Correa Tamayo: O sea, eh no alcanzamos a reservar el equipo, pero este esta parte de inventario, digamos que puede estarla recibiendo constantemente esta solicitud hasta que se ejecute sin eh hacer la misma operación dos veces.
-Cristian Felipe Correa Tamayo: O sea, cuando se se saque y se reserve, digamos que esta operación ya no ya no se ejecutará.
-Cristian Felipe Correa Tamayo: Sí, es como por ejemplo un ejemplo sencillo.
-Cristian Felipe Correa Tamayo: Supongamos que que el pedido como lo habíamos nombrado, el pedido 42, como lo vimos haciendo, se confirma, pero el servicio de notificaciones está caído.
-Cristian Felipe Correa Tamayo: El pedido debe debe debe que eh no se debe perder.
-Cristian Felipe Correa Tamayo: Sí, ni volverse a crear otro pedido nuevo.
-Cristian Felipe Correa Tamayo: Cuando las notificaciones se recuperan, el sistema puede volver al punto donde eh eh al último punto que se estaba ejecutando.
-Cristian Felipe Correa Tamayo: Siguiente.
-Cristian Felipe Correa Tamayo: ¿Cuándo se utilizan esas tecnologías?
-Cristian Felipe Correa Tamayo: Eh, como le hemos nombrando, digamos, eh debemos entender que GRPC y sourcing eh no son tecnologías que se deban utilizar en todos los proyectos.
+Student5: Sí, digamos que eh a este proceso se le conoce como saga.
+Student5: Sí, básicamente eh permite coordinar varias operaciones entre diferentes servicios y ejecuta acciones para poder eh compensar lo que ya se realizó cuando ocurrió un error.
+Student5: ¿Qué había pasado anteriormente?
+Student5: que el producto se había reservado para una persona que hizo el pedido.
+Student5: Entonces, lo que hace es como retroceder, por decirlo así, todas las acciones que se habían hecho.
+Student5: Eh, no es, digamos que no es una sola transacción, no es una transacción automática para todos los servicios.
+Student5: Cada uno realiza como sus operaciones y el sistema coordina todo el proceso que que se está llevando.
+Student5: Imaginemos que compramos, por ejemplo, un televisor.
+Student5: El inventario reserva el último televisor disponible, pero nuestra tarjeta no tiene saldo suficiente.
+Student5: El sistema rechaza el pago y libera ese televisor para que otro cliente pueda comprarlo.
+Student5: Digamos que con este proceso evitamos que queden pedidos incompletos o productos reservados para que el momento que no haya pago eh que no se haya realizado, pues puedan estar disponibles.
+Student5: siguiente.
+Student5: Como ya lo hemos lo hemos dicho más o menos, es que todo se ha hecho como de la forma perfecta, pero pues digamos que hay algunos escenarios de fallos, ¿sí?
+Student5: En este caso vamos a tener en cuenta tres tres situaciones, ¿sí?
+Student5: Eh, la primera es cuando el pedido se se guarda, pero la respuesta no llega al cliente.
+Student5: En este en este caso, digamos que el cliente como no recibe una notificación puede volver a intentar la operación, pero el sistema debe reconocerla para no crear un pedido duplicado.
+Student5: Sí. La segunda ocurre cuando el sistema muestra que los pedidos eh de dejan de funcionar con pero los eventos pues siguen almacenados.
+Student5: Cuando el sistema se recupere, digamos que podemos continuar el procesándolos desde el último punto registrado.
+Student5: Para eso digamos que tenemos el event sourcing que nos hace siempre llegar al punto en el que iba el proceso.
+Student5: ¿Sí?
+Student5: Y la tercera sucede cuando un evento se guarda, pero no alcanza a notificar a los demás servicios.
+Student5: Sí, que podemos tener acá un ejemplo.
+Student5: Eh, creamos el pedido, pero a la hora de hacer, digamos, la reserva del producto, no se alcanzó a hacer esa ese sistema.
+Student5: Entonces, lo que lo que se hace para solucionar, por ejemplo, este patrón es un, como lo hemos nombrados, outbooks outbooks, como se pronuncie, el inglés mío es como malo.
+Student5: Eh, digamos que permite guardar el evento y la intención de publicarlo dentro de una misma transacción.
+Student5: Después otro proceso se encarga de enviarlo y reintentar reintentarlo si ocurre un error.
+Student5: Siempre estamos teniendo en cuenta cuando es perfecto y cuando hay fallas.
+Student5: Eso es una de las ventajas que tenemos.
+Student5: Entonces, digamos que, como lo decía, digamos que los servicios tienen que estar preparados para recibir mensajes repetidos sin ejecutar dos veces la misma operación.
+Student5: O sea, eh no alcanzamos a reservar el equipo, pero este esta parte de inventario, digamos que puede estarla recibiendo constantemente esta solicitud hasta que se ejecute sin eh hacer la misma operación dos veces.
+Student5: O sea, cuando se se saque y se reserve, digamos que esta operación ya no ya no se ejecutará.
+Student5: Sí, es como por ejemplo un ejemplo sencillo.
+Student5: Supongamos que que el pedido como lo habíamos nombrado, el pedido 42, como lo vimos haciendo, se confirma, pero el servicio de notificaciones está caído.
+Student5: El pedido debe debe debe que eh no se debe perder.
+Student5: Sí, ni volverse a crear otro pedido nuevo.
+Student5: Cuando las notificaciones se recuperan, el sistema puede volver al punto donde eh eh al último punto que se estaba ejecutando.
+Student5: Siguiente.
+Student5: ¿Cuándo se utilizan esas tecnologías?
+Student5: Eh, como le hemos nombrando, digamos, eh debemos entender que GRPC y sourcing eh no son tecnologías que se deban utilizar en todos los proyectos.
 01:10:00
-Cristian Felipe Correa Tamayo: Sí, GRPC es conveniente cuando tenemos varios servicios que necesitan comunicarse rápidamente y trabajar eh entre sí, por decirlo así, pero siempre tenemos que tener en cuenta que deben de estar bien definidos.
-Cristian Felipe Correa Tamayo: Por ejemplo, una aplicación con servicios de pedidos, pagos, inventarios, como leos nombrando.
-Cristian Felipe Correa Tamayo: Even sourcing es útil cuando necesitamos conservar un historial de los cambios, ¿sí?
-Cristian Felipe Correa Tamayo: Y conocer cómo llegó el sistema a su estado actual.
-Cristian Felipe Correa Tamayo: Sí. Por ejemplo, vamos a salir, por ejemplo, eh de de la tienda, vamos a un sistema bancario, necesitamos saber cuándo se realizó una transacción, cuándo se aprobó y qué movimientos ocurrieron.
-Cristian Felipe Correa Tamayo: O sea, no debemos tener movimientos repetidos.
-Cristian Felipe Correa Tamayo: O sea, una persona puede retirar eh dos veces la misma cantidad sin que se esté notificando, sin que se esté registrando.
-Cristian Felipe Correa Tamayo: Pero pues también tenemos que tener en cuenta que hay aplicaciones sencillas que solamente necesitan consultar información.
-Cristian Felipe Correa Tamayo: Ahí podemos utilizar una arquitectura crud, ¿sí?
-Cristian Felipe Correa Tamayo: tradicional puede ser lo que se necesite, puede ser suficiente, no necesitaríamos escalarlo con lo que tenemos que RPC ni ensourcing.
-Cristian Felipe Correa Tamayo: Digamos que todo esto pues depende la decisión o el problema que tengamos y del tamaño del sistema y los recursos disponibles.
-Cristian Felipe Correa Tamayo: Lo importante no es utilizar la tecnología más compleja, sino elegir lo que realmente resuelve las necesidades del proyecto.
-Cristian Felipe Correa Tamayo: es como la frase que nos nos dejamos ahí para para que lo tengan en cuenta.
-Cristian Felipe Correa Tamayo: Y ya por último, la siguiente.
-Cristian Felipe Correa Tamayo: Digamos que las conclusiones eh como lo nombrando, GRPC es la es la comunicación remota por contratos.
-Cristian Felipe Correa Tamayo: Sí. Eh, even Sourcing es la es la encargada de de hacer todo el historial de de eventos, por decirlo así.
-Cristian Felipe Correa Tamayo: Y tenemos que tener un diseño sí o sí para que falle, no hacerlo perfecto porque no vamos a tener inconvenientes por alguna razón.
-Cristian Felipe Correa Tamayo: Sí, digamos que estas tecnologías también las utilizan empresas muy reconocidas, Google fue como la creadora Netflix, Spotify, sí utilizan GRPC para poder facilitar la comunicación tus diferentes servicios.
-Cristian Felipe Correa Tamayo: Por otro lado, empresas bancarias Netflix, Net han utilizado, por ejemplo, para conservar el historial de operaciones y gestionar los cambios de sistemas.
-Cristian Felipe Correa Tamayo: Esto demuestra que eh son tecnologías eh no solamente teóricas, sino que son herramientas que ayudan a resolver problemas reales en plataformas de gran tamaño como servicios de transporte, entretenimiento, pagos, inventario.
-Cristian Felipe Correa Tamayo: Y eso sería todo.
-Cristian Felipe Correa Tamayo: Muchas gracias.
-Cristian Felipe Correa Tamayo: Ahí tenemos como las referencias que que utilizamos.
-Cristian Felipe Correa Tamayo: No sé, profe, qué tenga para decirnos.
-Cristian Felipe Correa Tamayo: M.
-Cesar Augusto Diaz Arriaga: Dale.
-Cesar Augusto Diaz Arriaga: Bueno, jóvenes, no sé, no sé si los compañeros les quedó todo muy claro o eh hay alguna duda, alguna inquietud, algo que quieran compartir, ¿no?
-Cesar Augusto Diaz Arriaga: Bueno, ahí con digámoslo así como para complementar las conclusiones que estaba dando aqu el compañero es que pues GRPC digámoslo así llegó como para reemplazar REST, así como REST vino a reemplazar lo que ya existía y lo que estábamos trabajando nosotros de
-Cesar Augusto Diaz Arriaga: manera de servicio web como era SOAT SOAP, eh GRPC tiene la intención o busca reemplazar un poco los el concepto de de rest.
-Cesar Augusto Diaz Arriaga: Hay más tecnologías, o sea, en este tema de la comunicación entre servicios existen muchas más tecnologías.
-Cesar Augusto Diaz Arriaga: No sé si han escuchado algo como Graph QL, eh GRPC, pues es como lo último y más avanzado que tenemos nosotros para este tema de hacer de que dos sistemas diferentes puedan compartir eh información, pero son alternativas, ¿cierto?
-Cesar Augusto Diaz Arriaga: O sea, no hay una no hay una sola receta e que me diga cuál es el mecanismo, cuál es la forma como nosotros vamos a comunicar nuestros nuestros servicios, ¿cierto?
+Student5: Sí, GRPC es conveniente cuando tenemos varios servicios que necesitan comunicarse rápidamente y trabajar eh entre sí, por decirlo así, pero siempre tenemos que tener en cuenta que deben de estar bien definidos.
+Student5: Por ejemplo, una aplicación con servicios de pedidos, pagos, inventarios, como leos nombrando.
+Student5: Even sourcing es útil cuando necesitamos conservar un historial de los cambios, ¿sí?
+Student5: Y conocer cómo llegó el sistema a su estado actual.
+Student5: Sí. Por ejemplo, vamos a salir, por ejemplo, eh de de la tienda, vamos a un sistema bancario, necesitamos saber cuándo se realizó una transacción, cuándo se aprobó y qué movimientos ocurrieron.
+Student5: O sea, no debemos tener movimientos repetidos.
+Student5: O sea, una persona puede retirar eh dos veces la misma cantidad sin que se esté notificando, sin que se esté registrando.
+Student5: Pero pues también tenemos que tener en cuenta que hay aplicaciones sencillas que solamente necesitan consultar información.
+Student5: Ahí podemos utilizar una arquitectura crud, ¿sí?
+Student5: tradicional puede ser lo que se necesite, puede ser suficiente, no necesitaríamos escalarlo con lo que tenemos que RPC ni ensourcing.
+Student5: Digamos que todo esto pues depende la decisión o el problema que tengamos y del tamaño del sistema y los recursos disponibles.
+Student5: Lo importante no es utilizar la tecnología más compleja, sino elegir lo que realmente resuelve las necesidades del proyecto.
+Student5: es como la frase que nos nos dejamos ahí para para que lo tengan en cuenta.
+Student5: Y ya por último, la siguiente.
+Student5: Digamos que las conclusiones eh como lo nombrando, GRPC es la es la comunicación remota por contratos.
+Student5: Sí. Eh, even Sourcing es la es la encargada de de hacer todo el historial de de eventos, por decirlo así.
+Student5: Y tenemos que tener un diseño sí o sí para que falle, no hacerlo perfecto porque no vamos a tener inconvenientes por alguna razón.
+Student5: Sí, digamos que estas tecnologías también las utilizan empresas muy reconocidas, Google fue como la creadora Netflix, Spotify, sí utilizan GRPC para poder facilitar la comunicación tus diferentes servicios.
+Student5: Por otro lado, empresas bancarias Netflix, Net han utilizado, por ejemplo, para conservar el historial de operaciones y gestionar los cambios de sistemas.
+Student5: Esto demuestra que eh son tecnologías eh no solamente teóricas, sino que son herramientas que ayudan a resolver problemas reales en plataformas de gran tamaño como servicios de transporte, entretenimiento, pagos, inventario.
+Student5: Y eso sería todo.
+Student5: Muchas gracias.
+Student5: Ahí tenemos como las referencias que que utilizamos.
+Student5: No sé, profe, qué tenga para decirnos.
+Student5: M.
+Teacher: Dale.
+Teacher: Bueno, jóvenes, no sé, no sé si los compañeros les quedó todo muy claro o eh hay alguna duda, alguna inquietud, algo que quieran compartir, ¿no?
+Teacher: Bueno, ahí con digámoslo así como para complementar las conclusiones que estaba dando aqu el compañero es que pues GRPC digámoslo así llegó como para reemplazar REST, así como REST vino a reemplazar lo que ya existía y lo que estábamos trabajando nosotros de
+Teacher: manera de servicio web como era SOAT SOAP, eh GRPC tiene la intención o busca reemplazar un poco los el concepto de de rest.
+Teacher: Hay más tecnologías, o sea, en este tema de la comunicación entre servicios existen muchas más tecnologías.
+Teacher: No sé si han escuchado algo como Graph QL, eh GRPC, pues es como lo último y más avanzado que tenemos nosotros para este tema de hacer de que dos sistemas diferentes puedan compartir eh información, pero son alternativas, ¿cierto?
+Teacher: O sea, no hay una no hay una sola receta e que me diga cuál es el mecanismo, cuál es la forma como nosotros vamos a comunicar nuestros nuestros servicios, ¿cierto?
 01:15:00
-Cesar Augusto Diaz Arriaga: ¿cierto?
-Cesar Augusto Diaz Arriaga: Entonces, dependiendo de la necesidad, pues vamos a utilizar uno u otro.
-Cesar Augusto Diaz Arriaga: Eh, hoy en día, digámoslo así, tecnológicamente, eh, la mejor opción es utilizar GRPC.
-Cesar Augusto Diaz Arriaga: Pero, ¿por qué creen ustedes de que no se ha popularizado?
-Cesar Augusto Diaz Arriaga: ¿Por qué no todo lo hacemos ya en GRPC y seguimos haciendo las cosas en rest?
-Santiago Valencia Leon: Porque como el estándar de reso,
-Cesar Augusto Diaz Arriaga: Hm.
-Santiago Valencia Leon: entonces la industria se acomodó mucho a utilizarlo demasiado.
-Cristian Felipe Correa Tamayo: por costos también.
-Cesar Augusto Diaz Arriaga: Digamos que digamos que la comodidad de rest eh pues tiene que ver con cuánto tengo que invertir en conocimiento para para desarrollarlo, ¿cierto?
-Cesar Augusto Diaz Arriaga: Pero rest es muy costoso en en términos de de comunicación o de ancho de banda, porque hay mensajes que pueden ser muy grandes y consume mucho ancho de banda.
-Cesar Augusto Diaz Arriaga: Por eso fue aparecieron eh herramientas como graf donde yo puedo pedirle al momento de hacer la solicitud, yo le digo, ¿qué campos son los que necesito para que no me mande un Jason completo, sino?
-Cesar Augusto Diaz Arriaga: Mire, solamente necesito que me mande estos y estos campos.
-Cesar Augusto Diaz Arriaga: Entonces, ¿para qué?
-Cesar Augusto Diaz Arriaga: para reducir el tamaño de información, pero aún así estoy utilizando caracteres, estoy utilizando Unicode, estoy utilizando 2 bytes por cada letra carácter símbolo que tenemos nosotros en en el Jason, ¿cierto?
-Cesar Augusto Diaz Arriaga: En cambio, GRPC utiliza binario, o sea, que la información es más transparente.
-Cesar Augusto Diaz Arriaga: La información, el cómo publico yo los servicios es mucho más intuitivo para el desarrollador que para que para el usuario.
-Cesar Augusto Diaz Arriaga: Rest eh implica de que el desarrollador tenga que conocer las tecnologías, tenga que saber cómo se envían la información y cómo se recibe.
-Cesar Augusto Diaz Arriaga: En cambio con GRPC yo estoy llamando una función y él de alguna manera llega utilizando los canales web llegará al problemas a a la solución.
-Cesar Augusto Diaz Arriaga: Pero, ¿cuál es el el detalle?
-Cesar Augusto Diaz Arriaga: Digámoslo así, y es que GRPC se basó sobre una tecnología que todavía no es estándar, que es el HTTP 2. A pesar de que ya fue definido como estándar, no se ha adoptado como estándar en el internet.
-Cesar Augusto Diaz Arriaga: ¿Cuál es la versión de HTTP que estamos utilizando nosotros hoy en día?
-Cesar Augusto Diaz Arriaga: 1.1, ¿cierto?
-Cesar Augusto Diaz Arriaga: Es la versión de casi la mayoría de servidores web que tenemos nosotros implementados o montados en todo el todo el mundo.
-Cesar Augusto Diaz Arriaga: Y entonces, ¿qué tenemos que hacer?
-Cesar Augusto Diaz Arriaga: Actualizar todos los servidores web.
-Cesar Augusto Diaz Arriaga: Y ahí, digámoslo así, no todos los servidores que están ahora eh instalados sirven para trabajar con con GRPC.
-Cesar Augusto Diaz Arriaga: lo que es Apache no funciona con HTTP 2.0 por los diferentes eh mecanismos o o tipos de peticiones que se están manejando.
-Cesar Augusto Diaz Arriaga: en GNX no funciona con con GRPC, con HTTP 2.0 o HTTP2, mejor dicho.
-Cesar Augusto Diaz Arriaga: Entonces, mire que que eso ha hecho de que no sea tan utilizado o no sea tan común que lo podamos nosotros aplicar en los servicios que exponemos al público, pero sí lo podemos utilizar dentro de los servicios que tenemos internamente.
-Cesar Augusto Diaz Arriaga: ¿Por qué?
-Cesar Augusto Diaz Arriaga: Porque yo puedo crear mis servicios o los servicios con los que voy a comunicar de manera interna utilizando servidores que sean HTTP2 como Neti, ¿cierto?
-Cesar Augusto Diaz Arriaga: Que es un un tipo de servidor HTTP que ya cumple con el estándar HTTP2.
-Cesar Augusto Diaz Arriaga: Ya no es un servidor de una petición por conexión, ya puedo tener múltiples peticiones en una sola conexión.
-Cesar Augusto Diaz Arriaga: Eh, no va, digámoslo así, Neti o o este HTTP2 no está pensado en resolver el problema de atender millones de usuarios en por segundo, sino atender bien a un usuario.
-Cesar Augusto Diaz Arriaga: Porque inicialmente o la versión HTTP que nosotros conocimos o conocemos eh fue pensada para resolver el problema de que me solicito un HTML, le devuelvo el HTML.
-Cesar Augusto Diaz Arriaga: Ah, pero aquí hay un CSS.
-Cesar Augusto Diaz Arriaga: me das el CSS como una petición separada y descarga el CSS.
-Cesar Augusto Diaz Arriaga: Ay, aquí hay una imagen.
-Cesar Augusto Diaz Arriaga: Me da la imagen y así si vemos la traza de de mensajes que ocurren cuando yo descargo una página web, voy a encontrar de que cada uno de los elementos, cada uno de los recursos que necesito en la página se pide como una petición independiente.
-Cesar Augusto Diaz Arriaga: En cambio, con http2 yo hago una sola solicitud y me y podría llegar a descargar todos los recursos necesarios en la misma petición.
-Cesar Augusto Diaz Arriaga: no tengo que estar haciendo múltiples peticiones para para pedir el eh el resto de recursos que necesito, los estilos, las imágenes, los videos, etcétera, todo puede llegar en un solo mensaje.
+Teacher: ¿cierto?
+Teacher: Entonces, dependiendo de la necesidad, pues vamos a utilizar uno u otro.
+Teacher: Eh, hoy en día, digámoslo así, tecnológicamente, eh, la mejor opción es utilizar GRPC.
+Teacher: Pero, ¿por qué creen ustedes de que no se ha popularizado?
+Teacher: ¿Por qué no todo lo hacemos ya en GRPC y seguimos haciendo las cosas en rest?
+Student19: Porque como el estándar de reso,
+Teacher: Hm.
+Student19: entonces la industria se acomodó mucho a utilizarlo demasiado.
+Student5: por costos también.
+Teacher: Digamos que digamos que la comodidad de rest eh pues tiene que ver con cuánto tengo que invertir en conocimiento para para desarrollarlo, ¿cierto?
+Teacher: Pero rest es muy costoso en en términos de de comunicación o de ancho de banda, porque hay mensajes que pueden ser muy grandes y consume mucho ancho de banda.
+Teacher: Por eso fue aparecieron eh herramientas como graf donde yo puedo pedirle al momento de hacer la solicitud, yo le digo, ¿qué campos son los que necesito para que no me mande un Jason completo, sino?
+Teacher: Mire, solamente necesito que me mande estos y estos campos.
+Teacher: Entonces, ¿para qué?
+Teacher: para reducir el tamaño de información, pero aún así estoy utilizando caracteres, estoy utilizando Unicode, estoy utilizando 2 bytes por cada letra carácter símbolo que tenemos nosotros en en el Jason, ¿cierto?
+Teacher: En cambio, GRPC utiliza binario, o sea, que la información es más transparente.
+Teacher: La información, el cómo publico yo los servicios es mucho más intuitivo para el desarrollador que para que para el usuario.
+Teacher: Rest eh implica de que el desarrollador tenga que conocer las tecnologías, tenga que saber cómo se envían la información y cómo se recibe.
+Teacher: En cambio con GRPC yo estoy llamando una función y él de alguna manera llega utilizando los canales web llegará al problemas a a la solución.
+Teacher: Pero, ¿cuál es el el detalle?
+Teacher: Digámoslo así, y es que GRPC se basó sobre una tecnología que todavía no es estándar, que es el HTTP 2. A pesar de que ya fue definido como estándar, no se ha adoptado como estándar en el internet.
+Teacher: ¿Cuál es la versión de HTTP que estamos utilizando nosotros hoy en día?
+Teacher: 1.1, ¿cierto?
+Teacher: Es la versión de casi la mayoría de servidores web que tenemos nosotros implementados o montados en todo el todo el mundo.
+Teacher: Y entonces, ¿qué tenemos que hacer?
+Teacher: Actualizar todos los servidores web.
+Teacher: Y ahí, digámoslo así, no todos los servidores que están ahora eh instalados sirven para trabajar con con GRPC.
+Teacher: lo que es Apache no funciona con HTTP 2.0 por los diferentes eh mecanismos o o tipos de peticiones que se están manejando.
+Teacher: en GNX no funciona con con GRPC, con HTTP 2.0 o HTTP2, mejor dicho.
+Teacher: Entonces, mire que que eso ha hecho de que no sea tan utilizado o no sea tan común que lo podamos nosotros aplicar en los servicios que exponemos al público, pero sí lo podemos utilizar dentro de los servicios que tenemos internamente.
+Teacher: ¿Por qué?
+Teacher: Porque yo puedo crear mis servicios o los servicios con los que voy a comunicar de manera interna utilizando servidores que sean HTTP2 como Neti, ¿cierto?
+Teacher: Que es un un tipo de servidor HTTP que ya cumple con el estándar HTTP2.
+Teacher: Ya no es un servidor de una petición por conexión, ya puedo tener múltiples peticiones en una sola conexión.
+Teacher: Eh, no va, digámoslo así, Neti o o este HTTP2 no está pensado en resolver el problema de atender millones de usuarios en por segundo, sino atender bien a un usuario.
+Teacher: Porque inicialmente o la versión HTTP que nosotros conocimos o conocemos eh fue pensada para resolver el problema de que me solicito un HTML, le devuelvo el HTML.
+Teacher: Ah, pero aquí hay un CSS.
+Teacher: me das el CSS como una petición separada y descarga el CSS.
+Teacher: Ay, aquí hay una imagen.
+Teacher: Me da la imagen y así si vemos la traza de de mensajes que ocurren cuando yo descargo una página web, voy a encontrar de que cada uno de los elementos, cada uno de los recursos que necesito en la página se pide como una petición independiente.
+Teacher: En cambio, con http2 yo hago una sola solicitud y me y podría llegar a descargar todos los recursos necesarios en la misma petición.
+Teacher: no tengo que estar haciendo múltiples peticiones para para pedir el eh el resto de recursos que necesito, los estilos, las imágenes, los videos, etcétera, todo puede llegar en un solo mensaje.
 01:20:00
-Cesar Augusto Diaz Arriaga: O sea, que puede ser un poco más optimizado, puede ser un poco más rápido el el envío de información, pero pues vamos a sacrificar la capacidad de crecimiento o la elasticidad de nuestro sistema.
-Cesar Augusto Diaz Arriaga: Por esa razón no no se ha popularizado tanto.
-Cesar Augusto Diaz Arriaga: Se popularizó para sistemas internos o dentro de nuestros microservicios o dentro de nuestras soluciones internas dentro de nuestra propia arquitectura o perdón dentro de nuestra propia infraestructura, pero no para el público como tal.
-Cesar Augusto Diaz Arriaga: ¿Listo?
-Cesar Augusto Diaz Arriaga: Y el y por el otro lado hablamos de evenourcing y es que y even sourcing es más una filosofía, una forma de trabajar diferente a la que normalmente estamos acostumbrados de que nosotros mandamos una petición, nosotros guardamos o actualizamos una base de datos y y devolvemos ese
-Cesar Augusto Diaz Arriaga: dato.
-Cesar Augusto Diaz Arriaga: Pero evensourcing está buscando o busca resolver un problema distinto a las bases de datos que nosotros normalmente utilizamos.
-Cesar Augusto Diaz Arriaga: ¿Listo?
-Cesar Augusto Diaz Arriaga: ¿Y cuál es esa ese problema distinto?
-Cesar Augusto Diaz Arriaga: El el problema que intenta resolver el events sourcing es cómo puedo recuperar el estado de una fecha anterior o o cuál era el estado que teníamos nosotros de x cosa a una fecha.
-Cesar Augusto Diaz Arriaga: Nosotros en las bases de datos normales o lo que normalmente trabajamos siempre tenemos es la última versión, la versión actual.
-Cesar Augusto Diaz Arriaga: Se han ejecutado todos los eventos en el sistema y este es el estado actual.
-Cesar Augusto Diaz Arriaga: Esta es la, digámoslo así, el resumen o el snapshot, como decía el compañero, este es la versión de hoy cómo estamos.
-Cesar Augusto Diaz Arriaga: Pero, ¿qué pasa si yo tengo que recuperar y cómo estábamos ayer y cómo estábamos hace 3 meses?
-Cesar Augusto Diaz Arriaga: No hay forma.
-Cesar Augusto Diaz Arriaga: a menos de que guardemos históricos, hagamos Snapchat y los guardemos en otra tabla o levantemos un backup para saber cómo estaba a ese momento.
-Cesar Augusto Diaz Arriaga: En cambio, con evenourcing, yo tengo una, digámoslo así, tiene la posibilidad de poder reconstruir el estado a partir de de los movimientos, de sus movimientos.
-Cesar Augusto Diaz Arriaga: Eso hace de que el sistema de almacenamiento, la forma de almacenar sea mucho más lenta y el por ende recuperar también o tengamos que jugar con con los temas de los snapshot y terminar haciendo eh quitando nuestro o
-Cesar Augusto Diaz Arriaga: bajando nuestro sistema de una consistencia total con asset a una consistencia eventual.
-Cesar Augusto Diaz Arriaga: ¿Listo?
-Cesar Augusto Diaz Arriaga: de que el valor que yo le estoy dando, el valor que me está dando el sistema, puede ser el más actualizado o no.
-Cesar Augusto Diaz Arriaga: Depende de si ya se si ya fue actualizado o no fue actualizado los últimos eventos.
-Cesar Augusto Diaz Arriaga: Entonces, eh pero eso son decisiones arquitectónicas del por qué o cuándo yo necesito cada una de ellas.
-Cesar Augusto Diaz Arriaga: Y cuando yo estoy trabajando con con events sourcing, pues aparecen patrones arquitecturales como CQRS.
-Cesar Augusto Diaz Arriaga: O sea, que CQRS es otro patrón arquitectural, así como cliente servidor, maestro trabajador, etcétera, pero tiene que ver más en cómo procesamos la información más que en cómo estructuramos nuestro código.
-Cesar Augusto Diaz Arriaga: ¿Listo?
-Cesar Augusto Diaz Arriaga: Entonces, mira que eh ahí está.
-Cesar Augusto Diaz Arriaga: Digamos que la idea de estas exposiciones es eso, de que tengan diferentes visiones que puedan entender o puedan ver diferentes opciones que tenemos nosotros.
-Cesar Augusto Diaz Arriaga: disponible, pero que vean que no es que sea todo siempre lo mismo, que siempre todo lo tenemos que convertir en cliente servidor, sino que existen múltiples herramientas y que no todo es rest, que eso es algo que que tenemos que hacerlo bien y es si yo estoy trabajando
-Cesar Augusto Diaz Arriaga: con datos binarios o si la información que quiero eh compartir o que quiero intercambiar entre mis servicios quiero que sea más eficiente, rest no es la solución.
-Cesar Augusto Diaz Arriaga: TR es la solución más fácil, pero no es la mejor opción.
-Cesar Augusto Diaz Arriaga: ¿Listo?
-Cesar Augusto Diaz Arriaga: Eh, nada.
-Cesar Augusto Diaz Arriaga: Listo, jóvenes.
-Cesar Augusto Diaz Arriaga: Voy a parar la grabación y quedamos hablando sobre los parciales.
-Cesar Augusto Diaz Arriaga: ¿Listo?
-Cesar Augusto Diaz Arriaga: Muy bien, ahora
+Teacher: O sea, que puede ser un poco más optimizado, puede ser un poco más rápido el el envío de información, pero pues vamos a sacrificar la capacidad de crecimiento o la elasticidad de nuestro sistema.
+Teacher: Por esa razón no no se ha popularizado tanto.
+Teacher: Se popularizó para sistemas internos o dentro de nuestros microservicios o dentro de nuestras soluciones internas dentro de nuestra propia arquitectura o perdón dentro de nuestra propia infraestructura, pero no para el público como tal.
+Teacher: ¿Listo?
+Teacher: Y el y por el otro lado hablamos de evenourcing y es que y even sourcing es más una filosofía, una forma de trabajar diferente a la que normalmente estamos acostumbrados de que nosotros mandamos una petición, nosotros guardamos o actualizamos una base de datos y y devolvemos ese
+Teacher: dato.
+Teacher: Pero evensourcing está buscando o busca resolver un problema distinto a las bases de datos que nosotros normalmente utilizamos.
+Teacher: ¿Listo?
+Teacher: ¿Y cuál es esa ese problema distinto?
+Teacher: El el problema que intenta resolver el events sourcing es cómo puedo recuperar el estado de una fecha anterior o o cuál era el estado que teníamos nosotros de x cosa a una fecha.
+Teacher: Nosotros en las bases de datos normales o lo que normalmente trabajamos siempre tenemos es la última versión, la versión actual.
+Teacher: Se han ejecutado todos los eventos en el sistema y este es el estado actual.
+Teacher: Esta es la, digámoslo así, el resumen o el snapshot, como decía el compañero, este es la versión de hoy cómo estamos.
+Teacher: Pero, ¿qué pasa si yo tengo que recuperar y cómo estábamos ayer y cómo estábamos hace 3 meses?
+Teacher: No hay forma.
+Teacher: a menos de que guardemos históricos, hagamos Snapchat y los guardemos en otra tabla o levantemos un backup para saber cómo estaba a ese momento.
+Teacher: En cambio, con evenourcing, yo tengo una, digámoslo así, tiene la posibilidad de poder reconstruir el estado a partir de de los movimientos, de sus movimientos.
+Teacher: Eso hace de que el sistema de almacenamiento, la forma de almacenar sea mucho más lenta y el por ende recuperar también o tengamos que jugar con con los temas de los snapshot y terminar haciendo eh quitando nuestro o
+Teacher: bajando nuestro sistema de una consistencia total con asset a una consistencia eventual.
+Teacher: ¿Listo?
+Teacher: de que el valor que yo le estoy dando, el valor que me está dando el sistema, puede ser el más actualizado o no.
+Teacher: Depende de si ya se si ya fue actualizado o no fue actualizado los últimos eventos.
+Teacher: Entonces, eh pero eso son decisiones arquitectónicas del por qué o cuándo yo necesito cada una de ellas.
+Teacher: Y cuando yo estoy trabajando con con events sourcing, pues aparecen patrones arquitecturales como CQRS.
+Teacher: O sea, que CQRS es otro patrón arquitectural, así como cliente servidor, maestro trabajador, etcétera, pero tiene que ver más en cómo procesamos la información más que en cómo estructuramos nuestro código.
+Teacher: ¿Listo?
+Teacher: Entonces, mira que eh ahí está.
+Teacher: Digamos que la idea de estas exposiciones es eso, de que tengan diferentes visiones que puedan entender o puedan ver diferentes opciones que tenemos nosotros.
+Teacher: disponible, pero que vean que no es que sea todo siempre lo mismo, que siempre todo lo tenemos que convertir en cliente servidor, sino que existen múltiples herramientas y que no todo es rest, que eso es algo que que tenemos que hacerlo bien y es si yo estoy trabajando
+Teacher: con datos binarios o si la información que quiero eh compartir o que quiero intercambiar entre mis servicios quiero que sea más eficiente, rest no es la solución.
+Teacher: TR es la solución más fácil, pero no es la mejor opción.
+Teacher: ¿Listo?
+Teacher: Eh, nada.
+Teacher: Listo, jóvenes.
+Teacher: Voy a parar la grabación y quedamos hablando sobre los parciales.
+Teacher: ¿Listo?
+Teacher: Muy bien, ahora
 La reunión finalizó después de 01:24:22 👋
 Esta transcripción editable se generó automáticamente y puede contener errores. Los usuarios también pueden cambiar el texto después de que se cree.
 
