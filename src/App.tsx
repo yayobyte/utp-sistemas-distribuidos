@@ -12,6 +12,8 @@ import { GuiaEstudioPage } from './pages/GuiaEstudioPage';
 import { GuiaComunicacionPage } from './pages/GuiaComunicacionPage';
 import { GuiaExposicionPage } from './pages/GuiaExposicionPage';
 import { GuiaArchivosPage } from './pages/GuiaArchivosPage';
+import { TalleresIndexPage } from './pages/TalleresIndexPage';
+import { ParcialPracticaPage } from './pages/ParcialPracticaPage';
 import { ClasesIndexPage } from './pages/ClasesIndexPage';
 import { ClasePage } from './pages/ClasePage';
 import { ExposicionAlumnoPage } from './pages/ExposicionAlumnoPage';
@@ -29,6 +31,8 @@ export const App: React.FC = () => {
           <Route path="guia/arquitecturas" element={<GuiaEstudioPage />} />
           <Route path="guia/comunicacion" element={<GuiaComunicacionPage />} />
           <Route path="guia/archivos" element={<GuiaArchivosPage />} />
+          <Route path="talleres" element={<TalleresIndexPage />} />
+          <Route path="talleres/parcial-2" element={<ParcialPracticaPage />} />
           <Route path="exposicion/guia" element={<GuiaExposicionPage />} />
           <Route path="guia/exposicion" element={<Navigate to="/exposicion/guia" replace />} />
           <Route path="exposiciones" element={<ExposicionesIndexPage />} />
@@ -43,7 +47,6 @@ export const App: React.FC = () => {
           <Route path="talleres/6/:section?" element={<Taller6Page />} />
 
           {/* Rutas anteriores al rediseño */}
-          <Route path="talleres" element={<Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

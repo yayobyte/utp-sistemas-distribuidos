@@ -1,12 +1,6 @@
 import React from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { GraduationCap, Map as MapIcon, Presentation, Server, X } from 'lucide-react';
-import {
-  getTallerPath,
-  isTallerAvailable,
-  statusLabels,
-  talleresRegistry,
-} from '../../../data/talleres.registry';
+import { Link, NavLink } from 'react-router-dom';
+import { ClipboardCheck, GraduationCap, Map as MapIcon, Presentation, Server, X } from 'lucide-react';
 import { courseInfo } from '../../../data/curso.data';
 import { guias, nuestraExposicionLinks } from '../../guia/GuiaParts';
 import type { SidebarProps } from './Sidebar.d';
@@ -16,8 +10,6 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
   `sidebar-link ${isActive ? 'is-active' : ''}`;
 
 export const Sidebar: React.FC<SidebarProps> = ({ id, isOpen, onClose }) => {
-  const { pathname } = useLocation();
-
   return (
     <aside id={id} className={`sidebar-root ${isOpen ? 'is-open' : ''}`} aria-label="Navegación principal">
       <div className="sidebar-brand-row">
@@ -51,6 +43,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ id, isOpen, onClose }) => {
         </div>
 
         <div className="sidebar-group">
+          <NavLink to="/talleres" className={navClass}>
+            <ClipboardCheck size={15} />
+            <span>Talleres</span>
+          </NavLink>
+        </div>
+
+        <div className="sidebar-group">
           <h2 className="sidebar-group-title">Guías de estudio</h2>
           {guias.map((g) => (
             <NavLink key={g.to} to={g.to} className={navClass}>
@@ -76,37 +75,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ id, isOpen, onClose }) => {
           ))}
         </div>
 
-        <div className="sidebar-group">
-          <h2 className="sidebar-group-title">Talleres</h2>
-          {talleresRegistry.map((taller) =>
-            isTallerAvailable(taller) ? (
-              <Link
-                key={taller.id}
-                to={getTallerPath(taller)}
-                className={navClass({ isActive: pathname.startsWith(`/talleres/${taller.id}/`) })}
-              >
-                <span className="sidebar-taller-number">
-                  {taller.number}
-                </span>
-                <span className="sidebar-taller-text">
-                  <span className="sidebar-taller-title">{taller.shortTitle}</span>
-                  <span className="sidebar-taller-meta">
-                    <span className={`sidebar-status-dot status-${taller.status}`} />
-                    {statusLabels[taller.status]}
-                  </span>
-                </span>
-              </Link>
-            ) : (
-              <div key={taller.id} className="sidebar-link is-disabled" aria-disabled="true">
-                <span className="sidebar-taller-number">{taller.number}</span>
-                <span className="sidebar-taller-text">
-                  <span className="sidebar-taller-title">{taller.shortTitle}</span>
-                  <span className="sidebar-taller-meta">{statusLabels[taller.status]}</span>
-                </span>
-              </div>
-            )
-          )}
-        </div>
       </nav>
     </aside>
   );

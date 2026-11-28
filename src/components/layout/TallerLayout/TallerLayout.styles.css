@@ -2,14 +2,24 @@
   padding: 32px 24px 24px;
 }
 
-.taller-layout-breadcrumb {
-  display: flex;
+/* Back to the talleres index: same pill as the class and exposición pages. */
+.taller-layout-back {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--color-ink-muted-48);
+  gap: 8px;
   margin-bottom: 20px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-body-muted);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
 }
+
+.taller-layout-back:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+.taller-layout-back-bottom { margin: 0 0 48px; }
 
 .taller-layout-heading {
   display: flex;

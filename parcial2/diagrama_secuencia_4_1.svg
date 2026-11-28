@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d1d1f"/>
+    </marker>
+    <style>
+      .life { stroke: #b0b0b8; stroke-width: 1.5; stroke-dasharray: 4 5; }
+      .msg { stroke: #1d1d1f; stroke-width: 1.6; fill: none; }
+      .ret { stroke: #6e6e73; stroke-width: 1.4; stroke-dasharray: 7 5; fill: none; }
+      .bulk { stroke: #c2410c; stroke-width: 5; fill: none; }
+      .lbl { font-size: 13.5px; fill: #1d1d1f; paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+      .lblr { font-size: 13px; fill: #6e6e73; paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+      .head { font-size: 14px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .sub { font-size: 11.5px; fill: #ffffff; text-anchor: middle; }
+      .title { font-size: 20px; font-weight: 700; fill: #1d1d1f; }
+      .note { font-size: 12.5px; fill: #3a3a3c; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="960" fill="#ffffff"/>
+  <text x="30" y="34" class="title">Consigna 4.1 · Médico de urgencias → cardiólogo de guardia → tomografía de 15 GB → alerta crítica</text>
+
+  <!-- Participantes -->
+  <g>
+    <rect x="25" y="55" width="170" height="54" rx="10" fill="#1d1d1f"/>
+    <text x="110" y="78" class="head">App del médico</text><text x="110" y="97" class="sub">Clínica regional</text>
+
+    <rect x="255" y="55" width="170" height="54" rx="10" fill="#2a8a5c"/>
+    <text x="340" y="78" class="head">Servicio de nombres</text><text x="340" y="97" class="sub">DNS · páginas blancas</text>
+
+    <rect x="485" y="55" width="170" height="54" rx="10" fill="#2f6fdb"/>
+    <text x="570" y="78" class="head">API del catálogo</text><text x="570" y="97" class="sub">REST</text>
+
+    <rect x="715" y="55" width="170" height="54" rx="10" fill="#8a4bd6"/>
+    <text x="800" y="78" class="head">Directorio</text><text x="800" y="97" class="sub">Páginas amarillas</text>
+
+    <rect x="945" y="55" width="170" height="54" rx="10" fill="#c2410c"/>
+    <text x="1030" y="78" class="head">SFP (SAN)</text><text x="1030" y="97" class="sub">Dir. de archivos + 8 nodos</text>
+
+    <rect x="1175" y="55" width="170" height="54" rx="10" fill="#1f9a8a"/>
+    <text x="1260" y="78" class="head">Broker MOM</text><text x="1260" y="97" class="sub">Pub/Sub persistente</text>
+
+    <rect x="1405" y="55" width="170" height="54" rx="10" fill="#1d1d1f"/>
+    <text x="1490" y="78" class="head">Especialista</text><text x="1490" y="97" class="sub">Cardiólogo de guardia</text>
+  </g>
+
+  <!-- Líneas de vida -->
+  <line x1="110" y1="110" x2="110" y2="880" class="life"/>
+  <line x1="340" y1="110" x2="340" y2="880" class="life"/>
+  <line x1="570" y1="110" x2="570" y2="880" class="life"/>
+  <line x1="800" y1="110" x2="800" y2="880" class="life"/>
+  <line x1="1030" y1="110" x2="1030" y2="880" class="life"/>
+  <line x1="1260" y1="110" x2="1260" y2="880" class="life"/>
+  <line x1="1490" y1="110" x2="1490" y2="880" class="life"/>
+
+  <!-- 1. Nombres: catálogo -->
+  <line x1="110" y1="145" x2="340" y2="145" class="msg" marker-end="url(#a)"/>
+  <text x="120" y="138" class="lbl">1. resolve(catalogo.medgrid.local)</text>
+  <line x1="340" y1="178" x2="110" y2="178" class="ret" marker-end="url(#a)"/>
+  <text x="120" y="171" class="lblr">IP:puerto (TTL largo)</text>
+
+  <!-- 2-4. Directorio vía REST -->
+  <line x1="110" y1="225" x2="570" y2="225" class="msg" marker-end="url(#a)"/>
+  <text x="120" y="218" class="lbl">2. REST GET /especialistas?especialidad=cardiologia&amp;guardia=activa</text>
+  <line x1="570" y1="272" x2="800" y2="272" class="msg" marker-end="url(#a)"/>
+  <text x="580" y="265" class="lbl">3. search (especialidad=cardiologia)(guardia=activo)</text>
+  <line x1="800" y1="305" x2="570" y2="305" class="ret" marker-end="url(#a)"/>
+  <text x="580" y="298" class="lblr">DN del Dr. X + tópico de alertas (TTL ≤ 30 s)</text>
+  <line x1="570" y1="342" x2="110" y2="342" class="ret" marker-end="url(#a)"/>
+  <text x="120" y="335" class="lblr">4. 200 OK (JSON con el especialista)</text>
+
+  <!-- 5. Nombres: servicio de directorios del SFP -->
+  <line x1="110" y1="392" x2="340" y2="392" class="msg" marker-end="url(#a)"/>
+  <text x="120" y="385" class="lbl">5. resolve(pacs.central.medgrid.local)</text>
+  <line x1="340" y1="425" x2="110" y2="425" class="ret" marker-end="url(#a)"/>
+  <text x="120" y="418" class="lblr">IP del servicio de directorios del SFP</text>
+
+  <!-- 6-7. SFP -->
+  <line x1="110" y1="475" x2="1030" y2="475" class="msg" marker-end="url(#a)"/>
+  <text x="120" y="468" class="lbl">6. RPC open("/pacs/2026/11/pac-48213/ct-coronaria.dcm", lectura)</text>
+  <line x1="1030" y1="508" x2="110" y2="508" class="ret" marker-end="url(#a)"/>
+  <text x="120" y="501" class="lblr">layout: 8 nodos · bloques de 4 MB · paridad 8+2</text>
+  <line x1="1030" y1="560" x2="114" y2="560" class="bulk" marker-end="url(#a)"/>
+  <text x="120" y="548" class="lbl">7. read() en paralelo desde 8 nodos por sockets TCP · 15 GB (~1,9 GB por nodo)</text>
+
+  <!-- 8. Nombres: broker -->
+  <line x1="110" y1="610" x2="340" y2="610" class="msg" marker-end="url(#a)"/>
+  <text x="120" y="603" class="lbl">8. resolve(mq.medgrid.local)</text>
+  <line x1="340" y1="641" x2="110" y2="641" class="ret" marker-end="url(#a)"/>
+  <text x="120" y="634" class="lblr">IP del broker (en caché)</text>
+
+  <!-- 9-10. MOM -->
+  <line x1="110" y1="690" x2="1260" y2="690" class="msg" marker-end="url(#a)"/>
+  <text x="120" y="683" class="lbl">9. publish("alertas.cardiologia.drX", {paciente, estudio, prioridad: CRÍTICA}) · asíncrono</text>
+  <line x1="1260" y1="723" x2="110" y2="723" class="ret" marker-end="url(#a)"/>
+  <text x="120" y="716" class="lblr">ack del broker: la app no se bloquea esperando al especialista</text>
+  <line x1="1260" y1="772" x2="1490" y2="772" class="msg" marker-end="url(#a)"/>
+  <text x="1270" y="765" class="lbl">10. entrega persistente + ack</text>
+
+  <!-- 11. Especialista abre el estudio -->
+  <line x1="1490" y1="825" x2="1030" y2="825" class="msg" marker-end="url(#a)"/>
+  <text x="1040" y="818" class="lbl">11. abre el mismo estudio (inmutable)</text>
+
+  <!-- Leyenda -->
+  <line x1="30" y1="915" x2="80" y2="915" class="msg" marker-end="url(#a)"/><text x="90" y="920" class="note">Petición</text>
+  <line x1="180" y1="915" x2="230" y2="915" class="ret" marker-end="url(#a)"/><text x="240" y="920" class="note">Respuesta</text>
+  <line x1="350" y1="915" x2="400" y2="915" class="bulk" marker-end="url(#a)"/><text x="410" y="920" class="note">Flujo masivo de datos (E/S paralela)</text>
+  <text x="680" y="920" class="note">Si el especialista no confirma la alerta, se repite el paso 3 con el siguiente cardiólogo de guardia.</text>
+</svg>

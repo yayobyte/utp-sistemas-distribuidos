@@ -9,17 +9,24 @@
 .tema-alm { --acc: #b06f08; }
 .tema-nom { --acc: #2a8a5c; }
 
+/* Back to the section index: pill button shared by every detail page. */
 .clase-back {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--color-body-muted);
+  gap: 8px;
+  margin: 8px 0 20px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-body-muted);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
   text-decoration: none;
-  margin-bottom: 20px;
 }
 
-.clase-back:hover { color: var(--acc); }
+.clase-back:hover { border-color: var(--acc, var(--color-primary)); color: var(--acc, var(--color-primary)); }
+
+.clase-back-bottom { margin: 40px 0 0; }
 
 .clase-header { margin-bottom: 8px; }
 

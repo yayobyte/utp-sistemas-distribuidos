@@ -14,7 +14,7 @@ export const ExposicionAlumnoPage: React.FC = () => {
 
   return (
     <article className="clase-page container-tight tema-arq">
-      <Link to="/exposiciones" className="exp-back">
+      <Link to="/exposiciones" className="clase-back">
         <ArrowLeft size={16} /> Volver a exposiciones
       </Link>
 
@@ -46,7 +46,7 @@ export const ExposicionAlumnoPage: React.FC = () => {
         </ul>
       </section>
 
-      <Link to="/exposiciones" className="exp-back exp-back-bottom">
+      <Link to="/exposiciones" className="clase-back clase-back-bottom">
         <ArrowLeft size={16} /> Volver a exposiciones
       </Link>
     </article>

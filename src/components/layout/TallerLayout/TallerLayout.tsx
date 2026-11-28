@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
   getAdjacentTalleres,
   getTallerPath,
@@ -16,11 +16,9 @@ export const TallerLayout: React.FC<TallerLayoutProps> = ({ taller, children }) 
     <div className="taller-layout">
       <header className="taller-layout-header">
         <div className="container-wide">
-          <nav className="taller-layout-breadcrumb" aria-label="Ruta">
-            <Link to="/">Talleres</Link>
-            <ChevronRight size={12} />
-            <span>Taller {taller.number}</span>
-          </nav>
+          <Link to="/talleres" className="taller-layout-back">
+            <ArrowLeft size={16} /> Volver a talleres
+          </Link>
 
           <div className="taller-layout-heading">
             <div>
@@ -85,6 +83,12 @@ export const TallerLayout: React.FC<TallerLayoutProps> = ({ taller, children }) 
           )}
         </nav>
       )}
+
+      <div className="container-wide">
+        <Link to="/talleres" className="taller-layout-back taller-layout-back-bottom">
+          <ArrowLeft size={16} /> Volver a talleres
+        </Link>
+      </div>
     </div>
   );
 };

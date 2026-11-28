@@ -5,8 +5,7 @@ import { RichText } from '../../pages/ClasePage';
 export const guias = [
   { to: '/guia/arquitecturas', label: 'Arquitecturas', meta: 'Clases 1–13' },
   { to: '/guia/comunicacion', label: 'Comunicación', meta: 'Clases 15–17' },
-  { to: '/guia/archivos', label: 'Archivos y nombres', meta: 'Clases 18–19' },
-];
+  { to: '/guia/archivos', label: 'Archivos y nombres', meta: 'Clases 18–19' },];
 
 /** Nuestra presentación (pendiente de la clase 21) y su guía de estudio. */
 export const nuestraExposicionLinks = [

@@ -100,7 +100,7 @@ export const ClasePage: React.FC = () => {
   return (
     <article className={`clase-page container-tight ${tone}`}>
       <Link to="/clases" className="clase-back">
-        <ArrowLeft size={14} /> Todas las clases
+        <ArrowLeft size={16} /> Volver a clases
       </Link>
 
       <header className="clase-header">
@@ -140,6 +140,10 @@ export const ClasePage: React.FC = () => {
           </Link>
         ) : <span />}
       </nav>
+
+      <Link to="/clases" className="clase-back clase-back-bottom">
+        <ArrowLeft size={16} /> Volver a clases
+      </Link>
     </article>
   );
 };
