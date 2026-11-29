@@ -1,0 +1,48 @@
+Parcial 3 - Taller de estudio
+Gestión de Procesos
+Describa las siguientes topologías de sistemas distribuidos:
+HAS - High Availability Systems
+HPC - High Performance Computing
+HTS - High Throughput Systems
+Un trabajo está creado por distintas tareas. ¿Qué se entiende por tareas disyuntas? y ¿Qué se entiende por tareas cooperantes?
+En los sistemas distribuidos, podemos gestionar los distintos procesos de dos maneras: Orquestación y Coreografía. Por favor describa ambos conceptos.
+¿Qué es planificación en el contexto de la gestión de procesos?
+¿De qué se trata la planificación estática de procesos?
+¿Cuáles son las políticas para seleccionar el siguiente trabajo a ejecutar? de una breve descripción de cada una.
+¿Cómo funciona el algoritmo de Backfilling?
+¿De qué se trata la planificación dinámica de procesos?
+¿Cual es la diferencia entre Load Sharing y Load Balancing?
+¿Cómo se puede medir la carga del sistema para calcular su distribución?
+Explica el algoritmo de equilibrio de carga iniciado por el emisor.
+Explica el algoritmo de equilibrio de carga iniciado por el receptor.
+Explica el algoritmo de equilibrio de carga simétrico.
+Explica de qué se trata balanceo de conexiones (equilibrado de conexiones).
+Sincronización, concurrencia y transacciones
+Explica los algoritmos de sincronización de relojes físicos:
+Cristian
+Berkeley
+NTP
+Explica los algoritmos de sincronización de relojes lógicos:
+Lamport
+Mattern & Fidge
+¿Qué es un snapshot de un sistema?
+¿Por qué es importante que el corte de un snapshot del sistema sea consistente?
+Explica los algoritmos de exclusión mutua
+centralizado
+relojes lógicos
+votación
+Explica los algoritmos de elección
+Algoritmo del matón
+Algoritmos de anillo
+Algoritmo de invitación
+¿Qué es una transacción? ¿Donde es útil usar transacciones?
+¿A que hace referencia el concepto ACID?
+¿Para qué sirven los cerrojos en un S.D?
+¿Cómo ocurren los interbloqueos entre procesos? ¿Cómo se pueden resolver?
+Fiabilidad y seguridad
+¿Qué tipos de fallos se pueden dar en un sistema distribuido?. Explica cada uno de ellos.
+¿Cómo ayuda la replicación en la fiabilidad del sistema distribuido?
+¿Qué tipos de peligros podemos enfrentar en el tema de la seguridad de sistemas distribuidos? De una breve descripción de cada uno.
+¿Qué tipo de ataques pueden ser realizados al canal de comunicación del sistema?
+¿Qué problemas de seguridad nos podemos enfrentar en un sistema distribuido?
+¿Qué herramientas son útiles para garantizar la seguridad del sistema distribuido?

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ClipboardCheck, GraduationCap, Map as MapIcon, Presentation, Server, X } from 'lucide-react';
+import { BookOpenCheck, ClipboardCheck, GraduationCap, Map as MapIcon, Presentation, Server, X } from 'lucide-react';
 import { courseInfo } from '../../../data/curso.data';
 import { guias, nuestraExposicionLinks } from '../../guia/GuiaParts';
 import type { SidebarProps } from './Sidebar.d';
@@ -46,6 +46,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ id, isOpen, onClose }) => {
           <NavLink to="/talleres" className={navClass}>
             <ClipboardCheck size={15} />
             <span>Talleres</span>
+          </NavLink>
+        </div>
+
+        <div className="sidebar-group">
+          <NavLink to="/parcial3" className={navClass}>
+            <BookOpenCheck size={15} />
+            <span>Parcial 3</span>
           </NavLink>
         </div>
 

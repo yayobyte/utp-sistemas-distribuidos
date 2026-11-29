@@ -2,20 +2,65 @@ import React from 'react';
 
 /**
  * Minimal Markdown renderer for the subset used in the parcial write-ups:
- * headings, paragraphs, bullet lists (one nested level), tables, code fences,
- * images and horizontal rules. Inline: **bold**, *italic* and `code`.
+ * headings, paragraphs, bullet and numbered lists (nested by indentation),
+ * tables, code fences, images and horizontal rules. Inline: **bold**, *italic* and `code`.
  */
+
+interface MdListItem {
+  text: string;
+  children: MdList[];
+}
+
+interface MdList {
+  ordered: boolean;
+  items: MdListItem[];
+}
 
 type MdBlock =
   | { t: 'h'; level: number; text: string }
   | { t: 'p'; text: string }
-  | { t: 'ul'; items: { text: string; sub: string[] }[] }
+  | { t: 'list'; lists: MdList[] }
   | { t: 'table'; headers: string[]; rows: string[][] }
   | { t: 'code'; text: string }
   | { t: 'img'; alt: string; src: string }
   | { t: 'hr' };
 
 const cells = (line: string) => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+
+const LIST_RE = /^(\s*)(-|\d+\.)\s+(.*)$/;
+
+interface RawItem {
+  indent: number;
+  ordered: boolean;
+  text: string;
+}
+
+/**
+ * Builds the lists that start at `start` with the given indentation. A switch between
+ * bullets and numbers at the same level starts a new list; deeper items nest under the last item.
+ */
+const buildLists = (raw: RawItem[], start: number, indent: number): [MdList[], number] => {
+  const lists: MdList[] = [];
+  let k = start;
+  while (k < raw.length && raw[k].indent >= indent) {
+    const item = raw[k];
+    if (item.indent > indent && lists.length) {
+      const parent = lists[lists.length - 1].items;
+      const [children, next] = buildLists(raw, k, item.indent);
+      parent[parent.length - 1].children.push(...children);
+      k = next;
+      continue;
+    }
+    let list = lists[lists.length - 1];
+    if (!list || list.ordered !== item.ordered) {
+      list = { ordered: item.ordered, items: [] };
+      lists.push(list);
+    }
+    list.items.push({ text: item.text, children: [] });
+    k++;
+  }
+  return [lists, k];
+};
 
 export const parseMarkdown = (src: string): MdBlock[] => {
   const lines = src.replace(/\r/g, '').split('\n');
@@ -28,7 +73,6 @@ export const parseMarkdown = (src: string): MdBlock[] => {
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const last = blocks[blocks.length - 1];
 
     if (!line.trim()) { flush(); continue; }
 
@@ -60,23 +104,18 @@ export const parseMarkdown = (src: string): MdBlock[] => {
       continue;
     }
 
-    const item = /^(\s*)- (.*)$/.exec(line);
-    if (item) {
+    if (LIST_RE.test(line)) {
       flush();
-      const nested = item[1].length >= 2;
-      if (last?.t === 'ul' && (nested || !para.length)) {
-        if (nested && last.items.length) last.items[last.items.length - 1].sub.push(item[2]);
-        else last.items.push({ text: item[2], sub: [] });
-      } else {
-        blocks.push({ t: 'ul', items: [{ text: item[2], sub: [] }] });
+      const raw: RawItem[] = [];
+      for (; i < lines.length; i++) {
+        const m = LIST_RE.exec(lines[i]);
+        if (m) raw.push({ indent: m[1].length, ordered: m[2] !== '-', text: m[3] });
+        // Indented continuation of the previous item.
+        else if (/^\s{2,}\S/.test(lines[i])) raw[raw.length - 1].text += ` ${lines[i].trim()}`;
+        else break;
       }
-      continue;
-    }
-
-    // Indented continuation of the previous list item.
-    if (/^\s{2,}\S/.test(line) && last?.t === 'ul') {
-      const li = last.items[last.items.length - 1];
-      li.text += ` ${line.trim()}`;
+      i--;
+      blocks.push({ t: 'list', lists: buildLists(raw, 0, raw[0].indent)[0] });
       continue;
     }
 
@@ -97,27 +136,36 @@ export const Inline: React.FC<{ text: string }> = ({ text }) => (
   </>
 );
 
+/** "7. ¿Cómo funciona…?" → "p7", so each numbered question can be linked. */
+export const headingId = (text: string) => {
+  const n = /^(\d+)\./.exec(text);
+  return n ? `p${n[1]}` : undefined;
+};
+
+const ListView: React.FC<{ list: MdList; nested?: boolean }> = ({ list, nested }) => {
+  const Tag = list.ordered ? 'ol' : 'ul';
+  return (
+    <Tag className={`clase-list${list.ordered ? ' md-ol' : ''}${nested ? ' md-sub' : ''}`}>
+      {list.items.map((li, i) => (
+        <li key={i}>
+          <Inline text={li.text} />
+          {li.children.map((c, j) => <ListView key={j} list={c} nested />)}
+        </li>
+      ))}
+    </Tag>
+  );
+};
+
 export const MdBlockView: React.FC<{ block: MdBlock; images?: Record<string, string> }> = ({ block, images = {} }) => {
   switch (block.t) {
     case 'h':
-      return block.level <= 2 ? <h2><Inline text={block.text} /></h2> : <h3 className="md-h3"><Inline text={block.text} /></h3>;
+      return block.level <= 2
+        ? <h2><Inline text={block.text} /></h2>
+        : <h3 id={headingId(block.text)} className="md-h3"><Inline text={block.text} /></h3>;
     case 'p':
       return <p className="clase-p"><Inline text={block.text} /></p>;
-    case 'ul':
-      return (
-        <ul className="clase-list">
-          {block.items.map((li, i) => (
-            <li key={i}>
-              <Inline text={li.text} />
-              {li.sub.length > 0 && (
-                <ul className="clase-list md-sub">
-                  {li.sub.map((s, j) => <li key={j}><Inline text={s} /></li>)}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-      );
+    case 'list':
+      return <>{block.lists.map((l, i) => <ListView key={i} list={l} />)}</>;
     case 'table':
       return (
         <div className="clase-table-wrap">

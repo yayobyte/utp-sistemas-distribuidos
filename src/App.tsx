@@ -14,6 +14,11 @@ import { GuiaExposicionPage } from './pages/GuiaExposicionPage';
 import { GuiaArchivosPage } from './pages/GuiaArchivosPage';
 import { TalleresIndexPage } from './pages/TalleresIndexPage';
 import { ParcialPracticaPage } from './pages/ParcialPracticaPage';
+import { Parcial3Page } from './pages/Parcial3Page';
+import { Parcial3ProcesosPage } from './pages/Parcial3ProcesosPage';
+import { Parcial3SincronizacionPage } from './pages/Parcial3SincronizacionPage';
+import { Parcial3FiabilidadPage } from './pages/Parcial3FiabilidadPage';
+import { Parcial3TallerPage } from './pages/Parcial3TallerPage';
 import { ClasesIndexPage } from './pages/ClasesIndexPage';
 import { ClasePage } from './pages/ClasePage';
 import { ExposicionAlumnoPage } from './pages/ExposicionAlumnoPage';
@@ -33,6 +38,11 @@ export const App: React.FC = () => {
           <Route path="guia/archivos" element={<GuiaArchivosPage />} />
           <Route path="talleres" element={<TalleresIndexPage />} />
           <Route path="talleres/parcial-2" element={<ParcialPracticaPage />} />
+          <Route path="parcial3" element={<Parcial3Page />} />
+          <Route path="parcial3/procesos" element={<Parcial3ProcesosPage />} />
+          <Route path="parcial3/sincronizacion" element={<Parcial3SincronizacionPage />} />
+          <Route path="parcial3/fiabilidad" element={<Parcial3FiabilidadPage />} />
+          <Route path="parcial3/taller" element={<Parcial3TallerPage />} />
           <Route path="exposicion/guia" element={<GuiaExposicionPage />} />
           <Route path="guia/exposicion" element={<Navigate to="/exposicion/guia" replace />} />
           <Route path="exposiciones" element={<ExposicionesIndexPage />} />
