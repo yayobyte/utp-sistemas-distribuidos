@@ -21,69 +21,11 @@ export const components: Record<ComponentId, ServiceDetail> = {
 };
 
 export const expoFamilies: FamilyTile[] = [
-  { id: 'xbase', anchor: 'fundamentos', number: 1, name: 'Fundamentos', question: '¿Qué es un microservicio y cuándo vale la pena?', terms: 'Guion 105 min, glosario, bounded contexts, monolito modular, trade-offs' },
+  { id: 'xbase', anchor: 'fundamentos', number: 1, name: 'Fundamentos', question: '¿Qué es un microservicio y cuándo vale la pena?', terms: 'Glosario, bounded contexts, monolito modular, trade-offs' },
   { id: 'xmap', anchor: 'spring-cloud', number: 2, name: 'Spring Cloud', question: '¿Qué pieza resuelve qué problema y cómo funciona por dentro?', terms: 'Config + Bus, Eureka (cachés y CAP), Gateway (WebFlux), OpenFeign, LoadBalancer, Stream, Tracing' },
   { id: 'xres', anchor: 'resiliencia', number: 3, name: 'Resiliencia y Seguridad', question: '¿Qué pasa cuando algo falla o hay un ataque?', terms: 'Lease y heartbeats, orden Resilience4j, circuit breaker, bulkhead, JWT y mTLS' },
   { id: 'xflow', anchor: 'flujos', number: 4, name: 'Comunicación y datos', question: '¿Síncrono, asíncrono, y cómo se mantiene la consistencia?', terms: 'Feign / REST / gRPC, Kafka, saga, outbox, idempotencia, recorrido de compra' },
   { id: 'xprep', anchor: 'preparacion', number: 5, name: 'Preparación y Demo', question: '¿Cómo ejecutar la demo y qué nos pueden preguntar?', terms: 'Checklist de demo y puertos, preguntas probables, chuleta de anotaciones' },
-];
-
-export const speakerRunbook: {
-  block: string;
-  slides: string;
-  minutes: string;
-  speaker: string;
-  focus3d: string;
-  cutPlan: string;
-}[] = [
-  {
-    block: '1. Intro y Del monolito a microservicios',
-    slides: '1–8',
-    minutes: '15 min',
-    speaker: 'Cristian Gutiérrez',
-    focus3d: 'Clic en `Monolito` para mostrar el SPOF; pasar a escena `shatter` y explicar Bounded Contexts.',
-    cutPlan: 'Resumir Monolito modular en 1 minuto si el grupo ya domina DDD.',
-  },
-  {
-    block: '2. Conexión con el curso y CAP/PACELC',
-    slides: '9–13',
-    minutes: '15 min',
-    speaker: 'Cristian Gutiérrez',
-    focus3d: 'Clic en `Pedidos #2` y `Balanceador` en `scale`; conectar con Clases 9–12 y CAP.',
-    cutPlan: 'Ir directo a la tabla puente si el tiempo apremia.',
-  },
-  {
-    block: '3. Comunicación síncrona, Kafka y Stream',
-    slides: '14–17',
-    minutes: '20 min',
-    speaker: 'Juan Felipe Lozano',
-    focus3d: 'Clic en `Kafka / Stream` para inspeccionar particiones, offsets y DLQ.',
-    cutPlan: 'Abreviar comparación `.proto` vs `.x` (lo amplía el Grupo B).',
-  },
-  {
-    block: '4. Spring Cloud en profundidad',
-    slides: '18–25',
-    minutes: '30 min',
-    speaker: 'Juan Felipe Lozano / Abraham Mahecha',
-    focus3d: 'Inspeccionar `Config Server`, `Eureka`, `Gateway` y chips `OpenFeign` / `LoadBalancer` en 3D.',
-    cutPlan: 'Mostrar 1 snippet YAML en Config/Gateway y usar el inspector 3D para las preguntas.',
-  },
-  {
-    block: '5. Datos, Resiliencia y Seguridad',
-    slides: '26–31',
-    minutes: '20 min',
-    speaker: 'Abraham Kaleth Mahecha Corrales',
-    focus3d: 'En `breaker` o `system`, pulsar **"Simular caída en 3D"** sobre `Pagos` para cortar el enlace en vivo.',
-    cutPlan: 'Dejar el detalle de mTLS para preguntas si falta tiempo.',
-  },
-  {
-    block: '6. Recorrido, Demo, Quiz (30 %) y Cierre',
-    slides: '32–36',
-    minutes: '15–20 min',
-    speaker: 'Todo el grupo',
-    focus3d: 'Recorrer cada nodo de `system` en orden y cerrar con las 8 preguntas del Quiz.',
-    cutPlan: 'No recortar el Quiz (vale 30 % de la nota).',
-  },
 ];
 
 export const glossary = [

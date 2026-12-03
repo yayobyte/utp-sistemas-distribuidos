@@ -731,7 +731,7 @@ const curso: Record<string, SlideLink[]> = {
 };
 
 const slideMore: Record<string, SlideMore> = {
-  agenda: { guia: g('guion', 'Guion de 105 minutos y mapa') },
+  agenda: { guia: g('mapa-diapositivas', 'Mapa diapositiva → guía') },
   monolito: { guia: g('trade-offs', 'Monolito vs. microservicios'), docs: [doc.fowler] },
   'que-es': { guia: g('glosario', 'Glosario rápido'), docs: [doc.fowler, doc.pattern, doc.dbPerService] },
   'bounded-contexts': { guia: g('glosario', 'Bounded context y DB por servicio'), docs: [doc.dbPerService] },

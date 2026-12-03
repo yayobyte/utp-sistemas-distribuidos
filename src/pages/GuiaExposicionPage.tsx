@@ -28,7 +28,6 @@ import {
   resilienceDecorators,
   sagaSteps,
   securityFlow,
-  speakerRunbook,
   tradeoffs,
 } from '../data/guiaExposicion.data';
 import type { ComponentId, Level } from '../data/guiaExposicion.data';
@@ -38,7 +37,7 @@ import './GuiaExposicionPage.styles.css';
 const fam = (n: number) => `Familia ${n}`;
 
 const guideForSection: Record<string, string> = {
-  'Introducción': 'Guion de 105 min y glosario',
+  'Introducción': 'Glosario',
   'Del monolito a microservicios': 'Fundamentos: Bounded Contexts, SOA y monolito modular',
   'Conexión con el curso': 'Tabla puente curso ↔ Spring Cloud y CAP/PACELC',
   'Comunicación': 'Síncrono vs asíncrono, Kafka, Stream y guía de Comunicación',
@@ -392,7 +391,7 @@ export const GuiaExposicionPage: React.FC = () => {
       <p className="guia-kicker">Guía de la exposición · Grupo C</p>
       <h1 className="type-display-lg">Entender para exponer: Microservicios y Spring Cloud</h1>
       <p className="guia-lead">
-        Guion completo para una exposición de 90 a 120 minutos. Incluye reparto de tiempos, detalles internos de cada servicio de Spring Cloud,
+        Guía completa para preparar la exposición de 90 a 120 minutos. Incluye detalles internos de cada servicio de Spring Cloud,
         simulación de fallos en 3D y respuestas preparadas para preguntas del profesor.
       </p>
       <Link to="/exposicion/microservicios" className="expo-deck-link">
@@ -415,15 +414,6 @@ export const GuiaExposicionPage: React.FC = () => {
           ))}
         </tbody>
       </table>
-    </div>
-
-    <div id="guion" className="guia-widget expo-target">
-      <h3>Guion de tiempos (105 minutos · 1 h 45 min)</h3>
-      <p className="guia-body">Reparto sugerido para cubrir 1.5–2 horas con interacción en la escena 3D sin correr en el cierre.</p>
-      <GuiaTable
-        headers={['Bloque', 'Slides', 'Tiempo', 'Expositor', 'Acción en 3D', 'Si falta tiempo']}
-        rows={speakerRunbook.map((r) => [r.block, r.slides, r.minutes, r.speaker, r.focus3d, r.cutPlan])}
-      />
     </div>
 
     <section id="fundamentos" className="guia-section fam-xbase">
