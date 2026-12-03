@@ -14,16 +14,21 @@ import { RichText } from './ClasePage';
 import { slides } from '../data/exposicion.data';
 import {
   bridgeTable,
+  capComparison,
   cheatSheet,
   components,
   decisions,
+  demoChecklist,
   expoFamilies,
   glossary,
   levelLabel,
   likelyQuestions,
   purchaseSteps,
   replacements,
+  resilienceDecorators,
   sagaSteps,
+  securityFlow,
+  speakerRunbook,
   tradeoffs,
 } from '../data/guiaExposicion.data';
 import type { ComponentId, Level } from '../data/guiaExposicion.data';
@@ -32,14 +37,14 @@ import './GuiaExposicionPage.styles.css';
 
 const fam = (n: number) => `Familia ${n}`;
 
-// Which guide section backs each part of the deck. Slide ranges come from the deck itself.
 const guideForSection: Record<string, string> = {
-  'Introducción': 'Glosario',
-  'Del monolito a microservicios': 'Monolito vs microservicios',
-  'Conexión con el curso': 'Tabla puente curso ↔ Spring Cloud',
-  'Comunicación': 'Síncrono vs asíncrono y la guía de Comunicación',
-  'Spring Cloud': 'Mapa de Spring Cloud y lease de Eureka',
-  'Resiliencia y cierre': 'Circuit breaker, recorrido de una compra y preguntas',
+  'Introducción': 'Guion de 105 min y glosario',
+  'Del monolito a microservicios': 'Fundamentos: Bounded Contexts, SOA y monolito modular',
+  'Conexión con el curso': 'Tabla puente curso ↔ Spring Cloud y CAP/PACELC',
+  'Comunicación': 'Síncrono vs asíncrono, Kafka, Stream y guía de Comunicación',
+  'Spring Cloud': 'Mapa interactivo, Config + Bus, Eureka (cachés/lease), Gateway y Feign',
+  'Datos y Resiliencia': 'Saga, Outbox, decoradores Resilience4j, JWT/mTLS y Tracing',
+  'Recorrido y Cierre': 'Checklist de demo, recorrido de compra y preguntas probables',
 };
 
 const deckSections = slides.reduce<{ section: string; from: number; to: number }[]>((acc, s, i) => {
@@ -103,7 +108,6 @@ const SpringMap: React.FC = () => {
       <h3>Mapa interactivo: toca una pieza</h3>
       <div className="guia-scroll">
         <svg viewBox="0 0 690 290" className="expo-map" role="img" aria-label="Arquitectura: cliente, gateway, Eureka, Config Server, servicios Pedidos y Pagos, Kafka, Inventario, Notificaciones y Zipkin">
-          {/* links */}
           <path className="e" d="M90 140 H120" />
           <path className="e" d="M210 140 L280 90 M210 140 L280 190" />
           <path className={isOn('eureka') ? 'ea' : 'e'} d="M165 60 V120 M210 40 Q300 30 325 70" strokeDasharray="4 4" />
@@ -111,7 +115,6 @@ const SpringMap: React.FC = () => {
           <path className={isOn('feign') || isOn('breaker') ? 'ea' : 'e'} d="M325 110 V170" />
           <path className={isOn('stream') ? 'ea' : 'e'} d="M370 90 L430 135 M510 140 L560 90 M510 140 L560 190" />
           <path className={isOn('tracing') ? 'ea' : 'e'} d="M325 210 Q350 260 430 260" strokeDasharray="2 4" />
-          {/* boxes */}
           {mapBoxes.map((b) => {
             const active = b.id && isOn(b.id);
             return (
@@ -134,7 +137,6 @@ const SpringMap: React.FC = () => {
               </g>
             );
           })}
-          {/* edge labels that select the client-side libraries */}
           {([['feign', 'Feign', 336, 145], ['breaker', 'Breaker', 336, 160]] as const).map(([id, label, x, y]) => (
             <text
               key={id}
@@ -154,7 +156,7 @@ const SpringMap: React.FC = () => {
       <div className="guia-segmented" role="group" aria-label="Componentes de Spring Cloud">
         {(Object.keys(components) as ComponentId[]).map((id) => (
           <button key={id} type="button" aria-pressed={selected === id} onClick={() => setSelected(id)}>
-            {components[id].name.split(' (')[0].replace('Spring Cloud ', '')}
+            {components[id].shortName}
           </button>
         ))}
       </div>
@@ -163,9 +165,18 @@ const SpringMap: React.FC = () => {
         <dl>
           <dt>Qué hace</dt><dd><RichText text={c.what} /></dd>
           <dt>Problema que resuelve</dt><dd>{c.solves}</dd>
+          <dt>Por dentro</dt>
+          <dd>
+            <ul className="expo-detail-list">
+              {c.internals.map((item, idx) => (
+                <li key={idx}><RichText text={item} /></li>
+              ))}
+            </ul>
+          </dd>
+          <dt>¿Qué pasa si falla?</dt><dd><RichText text={c.failureMode} /></dd>
           <dt>En el curso</dt><dd><RichText text={c.course} /></dd>
           {c.port && (<><dt>Puerto típico</dt><dd><code>{c.port}</code></dd></>)}
-          <dt>Dependencia</dt><dd><code>{c.dep}</code></dd>
+          {c.dep && (<><dt>Dependencia</dt><dd><code>{c.dep}</code></dd></>)}
         </dl>
       </div>
     </div>
@@ -222,7 +233,7 @@ const LeaseTimeline: React.FC = () => {
       <p className={`guia-seq-say expo-lease-msg is-${state}`} aria-live="polite">{message}</p>
       <p className="guia-widget-note">
         Valores por defecto: heartbeat cada <b>30 s</b>, expira a los <b>90 s</b> sin renovar. Si de golpe muchas instancias dejan de renovar (por
-        ejemplo, una falla de red), Eureka entra en <b>self-preservation</b> y deja de expulsar: prefiere anunciar algunas muertas que borrar las vivas.
+        ejemplo, una falla de red &gt;15 %), Eureka entra en <b>self-preservation</b> y deja de expulsar: prefiere anunciar algunas muertas que borrar las vivas.
       </p>
     </div>
   );
@@ -325,7 +336,7 @@ const BreakerSim: React.FC = () => {
       <p className="guia-seq-say" aria-live="polite">{log}</p>
       <p className="guia-widget-note">
         Valores simplificados para la demo (ventana de {WINDOW}, mínimo {MIN_CALLS} llamadas, {HALF_OPEN_TRIALS} pruebas). En Resilience4j el umbral
-        por defecto también es 50 %, con ventanas más grandes y 60 s de espera en abierto.
+        por defecto también es 50 %, con ventanas de 100 y 60 s de espera en abierto.
       </p>
     </div>
   );
@@ -381,11 +392,11 @@ export const GuiaExposicionPage: React.FC = () => {
       <p className="guia-kicker">Guía de la exposición · Grupo C</p>
       <h1 className="type-display-lg">Entender para exponer: Microservicios y Spring Cloud</h1>
       <p className="guia-lead">
-        Todo lo que el grupo necesita para explicar el tema con seguridad y responder preguntas. Cada concepto se conecta con algo que ya vimos en
-        clase: esa conexión es lo que hace fuerte la exposición.
+        Guion completo para una exposición de 90 a 120 minutos. Incluye reparto de tiempos, detalles internos de cada servicio de Spring Cloud,
+        simulación de fallos en 3D y respuestas preparadas para preguntas del profesor.
       </p>
       <Link to="/exposicion/microservicios" className="expo-deck-link">
-        <Presentation size={16} /> Abrir la presentación
+        <Presentation size={16} /> Abrir la presentación 3D
       </Link>
     </header>
 
@@ -404,6 +415,15 @@ export const GuiaExposicionPage: React.FC = () => {
           ))}
         </tbody>
       </table>
+    </div>
+
+    <div id="guion" className="guia-widget expo-target">
+      <h3>Guion de tiempos (105 minutos · 1 h 45 min)</h3>
+      <p className="guia-body">Reparto sugerido para cubrir 1.5–2 horas con interacción en la escena 3D sin correr en el cierre.</p>
+      <GuiaTable
+        headers={['Bloque', 'Slides', 'Tiempo', 'Expositor', 'Acción en 3D', 'Si falta tiempo']}
+        rows={speakerRunbook.map((r) => [r.block, r.slides, r.minutes, r.speaker, r.focus3d, r.cutPlan])}
+      />
     </div>
 
     <section id="fundamentos" className="guia-section fam-xbase">
@@ -430,7 +450,7 @@ export const GuiaExposicionPage: React.FC = () => {
       <TradeoffGrid />
       <p className="guia-callout">
         <b>Idea para decir en voz alta:</b> microservicios no es "mejor", es <b>cambiar complejidad de código por complejidad de operación</b>. Vale la
-        pena cuando hay que escalar partes por separado y varios equipos trabajan a la vez.
+        pena cuando hay que escalar partes por separado y varios equipos trabajan a la vez; si no, conviene un <b>monolito modular</b>.
       </p>
     </section>
 
@@ -442,19 +462,35 @@ export const GuiaExposicionPage: React.FC = () => {
       <div id="mapa-spring" className="expo-target"><SpringMap /></div>
       <h3 id="tabla-puente" className="expo-target">Tabla puente: curso ↔ Spring Cloud</h3>
       <GuiaTable headers={['Pieza', 'Concepto de clase', 'Transparencia', 'Arquitectura']} rows={bridgeTable} />
+      <h3 id="cap" className="expo-target">CAP y PACELC en las piezas de infraestructura</h3>
+      <GuiaTable headers={['Tecnología', 'Elección CAP', 'Comportamiento ante partición', 'Trade-off']} rows={capComparison} />
     </section>
 
     <section id="resiliencia" className="guia-section fam-xres">
-      <SectionHead eyebrow={fam(3)} title="Resiliencia: cuando algo falla">
+      <SectionHead eyebrow={fam(3)} title="Resiliencia y Seguridad">
         En un monolito una llamada local casi nunca falla. Entre microservicios, la red falla, los servicios se reinician y las réplicas cambian. Dos
         mecanismos son la base: el <b>lease</b> del registro y el <b>circuit breaker</b> en cada llamada.
       </SectionHead>
       <div id="lease" className="expo-target"><LeaseTimeline /></div>
       <div id="breaker" className="expo-target"><BreakerSim /></div>
+      <h3>Orden de decoradores en Resilience4j</h3>
+      <div className="expo-decision" role="list" aria-label="Orden de decoradores Resilience4j">
+        {resilienceDecorators.map((d) => (
+          <div key={d.order} role="listitem" className="expo-decision-step">
+            <span className="expo-decision-n">{d.order}</span>
+            <strong>{d.name}</strong>
+            <div className="expo-decision-no">{d.role}</div>
+          </div>
+        ))}
+      </div>
+      <h3 id="seguridad" className="expo-target">Seguridad distribuida: JWT y mTLS</h3>
       <div className="guia-grid">
-        <VsCard title="Timeout" items={['Nunca esperar para siempre', 'Igual que en paso de mensajes bloqueante (clase 15)']} />
-        <VsCard title="Reintento" items={['Repetir solo si es seguro', 'Exige operaciones **idempotentes**']} />
-        <VsCard title="Bulkhead" items={['Separar recursos por dependencia', 'Que Pagos no consuma todos los hilos']} />
+        {securityFlow.map((s) => (
+          <div key={s.step} className="guia-card">
+            <span className="guia-tag">{s.step}</span>
+            <p><RichText text={s.detail} /></p>
+          </div>
+        ))}
       </div>
     </section>
 
@@ -475,7 +511,7 @@ export const GuiaExposicionPage: React.FC = () => {
       </div>
       <h3 id="recorrido" className="expo-target">Recorrido de una compra</h3>
       <PurchaseSequence />
-      <h3 id="saga" className="expo-target">Si preguntan por transacciones: saga</h3>
+      <h3 id="saga" className="expo-target">Transacciones distribuidas: Saga, Outbox e Idempotencia</h3>
       <div className="expo-saga" role="list" aria-label="Pasos de una saga con sus compensaciones">
         {sagaSteps.map((s) => (
           <div key={s.step} role="listitem" className="expo-saga-step">
@@ -489,21 +525,24 @@ export const GuiaExposicionPage: React.FC = () => {
         <VsCard title="Orquestación" items={['Un orquestador dice a cada servicio qué hacer', 'Flujo explícito y fácil de seguir', 'El orquestador es un punto central']} />
       </div>
       <p className="guia-callout">
-        <b>Outbox:</b> el servicio guarda el pedido y el evento en la <b>misma transacción local</b> (tabla outbox) y otro proceso lo publica en Kafka.
-        Así no queda un pedido guardado sin su evento si el servicio cae justo en medio.
+        <b>Outbox + Idempotencia:</b> el servicio guarda el pedido y el evento en la <b>misma transacción local</b> (tabla <code>outbox</code>) y otro
+        proceso lo publica en Kafka. Del lado del consumidor, cada servicio guarda el <code>eventId</code> procesado para ignorar entregas duplicadas.
       </p>
     </section>
 
     <section id="preparacion" className="guia-section fam-xprep">
-      <SectionHead eyebrow={fam(5)} title="Preguntas probables">
-        Las preguntas que más probablemente hagan el profesor o la clase, con una respuesta corta que conecta con el curso. Ábrelas para practicar.
+      <SectionHead eyebrow={fam(5)} title="Demo, Contingencia y Preguntas">
+        Pasos concretos para ejecutar la demostración en vivo (o su respaldo en 3D) y las preguntas más probables del profesor o la clase.
       </SectionHead>
-      <div id="preguntas" className="expo-target"><QaList items={likelyQuestions} /></div>
+      <h3 id="demo" className="expo-target">Checklist de Demo y Plan B</h3>
+      <GuiaTable headers={['Paso', 'Qué mostrar en pantalla']} rows={demoChecklist} />
+      <h3 id="preguntas" className="expo-target">Preguntas probables</h3>
+      <div><QaList items={likelyQuestions} /></div>
     </section>
 
     <section id="chuleta" className="guia-section fam-xcheat">
       <SectionHead eyebrow="Chuleta" title="Anotaciones, propiedades y reemplazos">
-        Lo que aparece en el código de las diapositivas, para leerlo sin dudar.
+        Lo que aparece en el código de las diapositivas y en el inspector 3D, para leerlo sin dudar.
       </SectionHead>
       <GuiaTable headers={['Código', 'Qué significa']} rows={cheatSheet} />
       <GuiaTable headers={['Netflix (retirado)', 'Reemplazo actual']} rows={replacements} />

@@ -1,4 +1,5 @@
 import type { SceneId } from '../../data/exposicion.data.d';
+import type { ServiceInfoId } from '../../data/springServices.data';
 
 export interface MicroservicesStageProps {
   scene: SceneId;
@@ -6,6 +7,9 @@ export interface MicroservicesStageProps {
   panelRatio: number;
   /** Fraction of the viewport height to raise the scene by, to clear a bottom panel. */
   lift?: number;
+  selectedNode?: ServiceInfoId | null;
+  onSelectNode?: (id: ServiceInfoId | null) => void;
+  simulatedFailures?: NodeId[];
 }
 
 export type NodeId =

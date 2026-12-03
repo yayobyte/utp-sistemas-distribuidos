@@ -1,14 +1,38 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, LayoutGrid, Maximize, MessageSquareText, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  GraduationCap,
+  LayoutGrid,
+  Maximize,
+  MessageSquareText,
+  RotateCcw,
+  X,
+} from 'lucide-react';
 import { MicroservicesStage } from '../components/exposicion/MicroservicesStage';
+import type { NodeId } from '../components/exposicion/MicroservicesStage.d';
 import { SlideContentView } from '../components/exposicion/SlideContentView';
+import { RichText } from './ClasePage';
 import { exposicionInfo, slides } from '../data/exposicion.data';
+import { serviceDetails, type ServiceInfoId } from '../data/springServices.data';
 import './ExposicionPage.styles.css';
 
 const hostLabel = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
 const clampIndex = (n: number) => Math.min(Math.max(n, 0), slides.length - 1);
+
+const quickChips: { id: ServiceInfoId; label: string }[] = [
+  { id: 'feign', label: 'OpenFeign' },
+  { id: 'breaker', label: 'Resilience4j' },
+  { id: 'lb', label: 'LoadBalancer' },
+  { id: 'tracing', label: 'Tracing / Zipkin' },
+];
+
+type InspectorTab = 'resumen' | 'internals' | 'code' | 'fallos';
 
 const useWideLayout = () => {
   const query = '(min-width: 901px)';
@@ -28,13 +52,31 @@ export const ExposicionPage: React.FC = () => {
   const slide = slides[index];
   const [showNotes, setShowNotes] = useState(false);
   const [showOverview, setShowOverview] = useState(false);
+  const [selectedNode, setSelectedNode] = useState<ServiceInfoId | null>(null);
+  const [inspectorTab, setInspectorTab] = useState<InspectorTab>('resumen');
+  const [simulatedFailures, setSimulatedFailures] = useState<NodeId[]>([]);
   const touchX = useRef<number | null>(null);
   const wide = useWideLayout();
 
   const goTo = useCallback(
-    (n: number) => setParams({ slide: String(clampIndex(n) + 1) }, { replace: true }),
+    (n: number) => {
+      setParams({ slide: String(clampIndex(n) + 1) }, { replace: true });
+      setSelectedNode(null);
+      setSimulatedFailures([]);
+    },
     [setParams]
   );
+
+  const handleSelectNode = useCallback((id: ServiceInfoId | null) => {
+    setSelectedNode(id);
+    setInspectorTab('resumen');
+  }, []);
+
+  const toggleFailure = useCallback((id: NodeId) => {
+    setSimulatedFailures((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  }, []);
 
   const toggleFullscreen = () => {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -80,6 +122,7 @@ export const ExposicionPage: React.FC = () => {
           break;
         case 'Escape':
           setShowOverview(false);
+          setSelectedNode(null);
           break;
       }
     };
@@ -89,6 +132,10 @@ export const ExposicionPage: React.FC = () => {
 
   const isTitle = slide.content.kind === 'title';
   const sectionNumber = [...new Set(slides.map((s) => s.section))].indexOf(slide.section);
+  const inspected = selectedNode ? serviceDetails[selectedNode] : null;
+  const isNodeFailed = Boolean(
+    inspected && inspected.canSimulateFailure && simulatedFailures.includes(inspected.id as NodeId)
+  );
 
   return (
     <div
@@ -106,6 +153,9 @@ export const ExposicionPage: React.FC = () => {
           scene={slide.scene}
           panelRatio={wide && !isTitle ? 0.46 : 0}
           lift={wide && isTitle ? 0.55 : 0}
+          selectedNode={selectedNode}
+          onSelectNode={handleSelectNode}
+          simulatedFailures={simulatedFailures}
         />
       </div>
 
@@ -134,6 +184,122 @@ export const ExposicionPage: React.FC = () => {
         {isTitle && <p className="deck-course">{exposicionInfo.course}</p>}
         <SlideContentView content={slide.content} />
       </main>
+
+      {!isTitle && (
+        <div className="deck-stage-hud" aria-label="Controles interactivos 3D">
+          <span className="deck-stage-tip">Clic en un nodo 3D para inspeccionarlo · Arrastra para rotar</span>
+          <div className="deck-stage-chips">
+            {quickChips.map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                className={`deck-chip ${selectedNode === chip.id ? 'is-active' : ''}`}
+                onClick={() => handleSelectNode(selectedNode === chip.id ? null : chip.id)}
+              >
+                {chip.label}
+              </button>
+            ))}
+            {simulatedFailures.length > 0 && (
+              <button
+                type="button"
+                className="deck-chip is-reset"
+                onClick={() => setSimulatedFailures([])}
+              >
+                <RotateCcw size={12} /> Restaurar ({simulatedFailures.length})
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {inspected && (
+        <aside className="deck-inspector" aria-label={`Inspector de ${inspected.name}`}>
+          <div className="deck-inspector-head">
+            <div>
+              <span className="deck-inspector-cat">{inspected.category}</span>
+              <h2>{inspected.name}</h2>
+            </div>
+            <button
+              type="button"
+              className="deck-inspector-close"
+              onClick={() => setSelectedNode(null)}
+              aria-label="Cerrar inspector"
+            >
+              <X size={16} />
+            </button>
+          </div>
+
+          <div className="deck-inspector-meta">
+            {inspected.port && <span className="deck-meta-pill">Puerto: <code>{inspected.port}</code></span>}
+            {inspected.dep && <span className="deck-meta-pill"><code>{inspected.dep}</code></span>}
+          </div>
+
+          <div className="deck-inspector-tabs" role="tablist">
+            {(
+              [
+                ['resumen', 'Resumen'],
+                ['internals', 'Por dentro'],
+                ...(inspected.code ? [['code', 'Config'] as const] : []),
+                ['fallos', 'Fallos y curso'],
+              ] as const
+            ).map(([tabId, label]) => (
+              <button
+                key={tabId}
+                type="button"
+                role="tab"
+                aria-selected={inspectorTab === tabId}
+                className={inspectorTab === tabId ? 'is-active' : ''}
+                onClick={() => setInspectorTab(tabId)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="deck-inspector-body">
+            {inspectorTab === 'resumen' && (
+              <div className="deck-inspector-sec">
+                <p><strong>Qué hace:</strong> <RichText text={inspected.what} /></p>
+                <p><strong>Problema que resuelve:</strong> <RichText text={inspected.solves} /></p>
+              </div>
+            )}
+
+            {inspectorTab === 'internals' && (
+              <ul className="deck-inspector-list">
+                {inspected.internals.map((item, i) => (
+                  <li key={i}><RichText text={item} /></li>
+                ))}
+              </ul>
+            )}
+
+            {inspectorTab === 'code' && inspected.code && (
+              <pre className="deck-code deck-inspector-code" data-lang={inspected.code.lang}>
+                <code>{inspected.code.snippet}</code>
+              </pre>
+            )}
+
+            {inspectorTab === 'fallos' && (
+              <div className="deck-inspector-sec">
+                <p><strong>¿Qué pasa si falla?</strong> <RichText text={inspected.failureMode} /></p>
+                <p><strong>En el curso:</strong> <RichText text={inspected.course} /></p>
+              </div>
+            )}
+          </div>
+
+          {inspected.canSimulateFailure && (
+            <div className="deck-inspector-actions">
+              <button
+                type="button"
+                className={`deck-sim-btn ${isNodeFailed ? 'is-failed' : ''}`}
+                onClick={() => toggleFailure(inspected.id as NodeId)}
+              >
+                <AlertTriangle size={14} />
+                {isNodeFailed ? 'Restaurar servicio en 3D' : 'Simular caída en 3D'}
+              </button>
+            </div>
+          )}
+        </aside>
+      )}
 
       {showNotes && (
         <aside className="deck-notes" aria-label="Notas del orador">

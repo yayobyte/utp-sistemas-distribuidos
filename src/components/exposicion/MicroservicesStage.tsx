@@ -52,6 +52,8 @@ interface NodeView {
 interface LinkView {
   link: SceneLink;
   line: THREE.Line;
+  basicMat: THREE.LineBasicMaterial;
+  dashedMat: THREE.LineDashedMaterial;
   timer: number;
 }
 
@@ -61,14 +63,28 @@ interface Packet {
   t: number;
 }
 
-export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, panelRatio, lift = 0 }) => {
+export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({
+  scene,
+  panelRatio,
+  lift = 0,
+  selectedNode = null,
+  onSelectNode,
+  simulatedFailures = [],
+}) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef(scene);
   const panelRef = useRef(panelRatio);
   const liftRef = useRef(lift);
+  const selectedRef = useRef(selectedNode);
+  const onSelectRef = useRef(onSelectNode);
+  const failuresRef = useRef(simulatedFailures);
+
   sceneRef.current = scene;
   panelRef.current = panelRatio;
   liftRef.current = lift;
+  selectedRef.current = selectedNode;
+  onSelectRef.current = onSelectNode;
+  failuresRef.current = simulatedFailures;
 
   useEffect(() => {
     const container = mountRef.current;
@@ -112,7 +128,21 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
     const cluster = new THREE.Group();
     world.add(cluster);
 
+    // Selection halo ring
+    const ringGeo = new THREE.RingGeometry(1.15, 1.32, 40);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.85,
+    });
+    const selectionRing = new THREE.Mesh(ringGeo, ringMat);
+    selectionRing.rotation.x = -Math.PI / 2;
+    selectionRing.visible = false;
+    cluster.add(selectionRing);
+
     const nodes = {} as Record<NodeId, NodeView>;
+    const clickableMeshes: THREE.Mesh[] = [];
     for (const id of nodeIds) {
       const def = nodeDefs[id];
       const material = new THREE.MeshStandardMaterial({
@@ -123,6 +153,7 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
         roughness: 0.35,
       });
       const mesh = new THREE.Mesh(makeGeometry(def.shape), material);
+      mesh.userData.nodeId = id;
       if (def.shape === 'torus') mesh.rotation.x = Math.PI / 2;
       const edges = new THREE.LineSegments(
         new THREE.EdgesGeometry(mesh.geometry, 30),
@@ -133,6 +164,7 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
       mesh.visible = false;
       const label = makeLabel(def.label);
       cluster.add(mesh, label);
+      clickableMeshes.push(mesh);
       nodes[id] = { mesh, material, label, baseColor: new THREE.Color(def.color), scale: 0 };
     }
 
@@ -144,19 +176,19 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
     const disposeLine = (view: LinkView) => {
       cluster.remove(view.line);
       view.line.geometry.dispose();
-      (view.line.material as THREE.Material).dispose();
+      view.basicMat.dispose();
+      view.dashedMat.dispose();
     };
 
     const applyScene = (state: SceneState) => {
       links.forEach(disposeLine);
       links = state.links.map((link) => {
         const geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-        const material = link.cut
-          ? new THREE.LineDashedMaterial({ color: FAIL_COLOR, dashSize: 0.3, gapSize: 0.2, transparent: true })
-          : new THREE.LineBasicMaterial({ color: link.color ?? 0x5e9eff, transparent: true, opacity: 0.45 });
-        const line = new THREE.Line(geometry, material);
+        const basicMat = new THREE.LineBasicMaterial({ color: link.color ?? 0x5e9eff, transparent: true, opacity: 0.45 });
+        const dashedMat = new THREE.LineDashedMaterial({ color: FAIL_COLOR, dashSize: 0.3, gapSize: 0.2, transparent: true });
+        const line = new THREE.Line(geometry, link.cut ? dashedMat : basicMat);
         cluster.add(line);
-        return { link, line, timer: Math.random() * PACKET_INTERVAL };
+        return { link, line, basicMat, dashedMat, timer: Math.random() * PACKET_INTERVAL };
       });
       activeScene = state;
     };
@@ -169,6 +201,80 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
       cluster.add(mesh);
       packets.push({ mesh, link, t: 0 });
     };
+
+    // Raycasting & orbit drag state
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let hoveredNode: NodeId | null = null;
+    let isDragging = false;
+    let dragDist = 0;
+    let dragOffsetY = 0;
+    let dragStart = { x: 0, y: 0 };
+
+    const updatePointer = (e: PointerEvent) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    };
+
+    const pickNode = (e: PointerEvent): NodeId | null => {
+      updatePointer(e);
+      raycaster.setFromCamera(pointer, camera);
+      const visible = clickableMeshes.filter((m) => m.visible);
+      const hits = raycaster.intersectObjects(visible, false);
+      if (hits.length > 0) {
+        return (hits[0].object.userData.nodeId as NodeId) ?? null;
+      }
+      return null;
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      isDragging = true;
+      dragDist = 0;
+      dragStart = { x: e.clientX, y: e.clientY };
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (isDragging) {
+        const dx = e.clientX - dragStart.x;
+        const dy = e.clientY - dragStart.y;
+        dragDist += Math.hypot(dx, dy);
+        dragStart = { x: e.clientX, y: e.clientY };
+        if (dragDist >= 6) {
+          dragOffsetY += dx * 0.008;
+          renderer.domElement.style.cursor = 'grabbing';
+          return;
+        }
+      }
+      const hit = pickNode(e);
+      hoveredNode = hit;
+      renderer.domElement.style.cursor = hit ? 'pointer' : 'grab';
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (dragDist < 6) {
+        const hit = pickNode(e);
+        if (hit) {
+          onSelectRef.current?.(selectedRef.current === hit ? null : hit);
+        } else if (selectedRef.current) {
+          onSelectRef.current?.(null);
+        }
+      }
+      renderer.domElement.style.cursor = hoveredNode ? 'pointer' : 'grab';
+    };
+
+    const onPointerLeave = () => {
+      isDragging = false;
+      hoveredNode = null;
+      renderer.domElement.style.cursor = 'default';
+    };
+
+    renderer.domElement.addEventListener('pointerdown', onPointerDown);
+    renderer.domElement.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    renderer.domElement.addEventListener('pointerleave', onPointerLeave);
 
     const resize = () => {
       const w = container.clientWidth;
@@ -203,6 +309,7 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
       const state = sceneStates[sceneRef.current];
       if (state !== activeScene) {
         applyScene(state);
+        dragOffsetY = 0;
         if (reduced) packets.forEach((p) => cluster.remove(p.mesh));
       }
       const layout = `${panelRef.current}:${liftRef.current}`;
@@ -211,13 +318,21 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
         resize();
       }
 
+      const failedSet = new Set<NodeId>([...(state.failed ?? []), ...failuresRef.current]);
+      const sel = selectedRef.current;
+
       for (const id of nodeIds) {
         const view = nodes[id];
         const spec = state.nodes[id];
         // Hidden nodes collapse into the centre, so new ones burst out of it.
         if (spec) target.set(...spec.pos);
         else target.set(0, 0, 0);
-        const goal = spec ? spec.scale ?? 1 : 0;
+
+        const isHovered = hoveredNode === id;
+        const isSelected = sel === id;
+        const baseGoal = spec ? spec.scale ?? 1 : 0;
+        const goal = spec ? baseGoal * (isSelected ? 1.18 : isHovered ? 1.1 : 1) : 0;
+
         view.mesh.position.lerp(target, k);
         view.scale += (goal - view.scale) * k;
 
@@ -226,31 +341,57 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
         view.mesh.position.y += bob * k;
         view.mesh.scale.setScalar(s);
         view.mesh.visible = view.scale > 0.02;
-        if (!reduced) view.mesh.rotation.y += dt * 0.35;
+        if (!reduced) view.mesh.rotation.y += dt * (isSelected ? 0.7 : 0.35);
 
-        const failed = state.failed?.includes(id);
+        const failed = failedSet.has(id);
         view.material.color.lerp(failed ? new THREE.Color(FAIL_COLOR) : view.baseColor, k);
         view.material.emissive.copy(view.material.color);
-        view.material.emissiveIntensity = failed ? 0.35 + Math.sin(elapsed * 6) * 0.25 : 0.18;
+        view.material.emissiveIntensity = failed
+          ? 0.4 + Math.sin(elapsed * 6) * 0.25
+          : isSelected
+            ? 0.45
+            : isHovered
+              ? 0.32
+              : 0.18;
 
         view.label.position.set(view.mesh.position.x, view.mesh.position.y + 0.9 + 0.6 * s, view.mesh.position.z);
         view.label.material.opacity = Math.min(1, view.scale);
         view.label.visible = view.mesh.visible;
       }
 
+      // Position selection ring under selected 3D node
+      if (sel && sel in nodes && nodes[sel as NodeId].mesh.visible) {
+        const selView = nodes[sel as NodeId];
+        selectionRing.visible = true;
+        selectionRing.position.set(selView.mesh.position.x, selView.mesh.position.y - 0.65, selView.mesh.position.z);
+        selectionRing.scale.setScalar(selView.scale * (1 + Math.sin(elapsed * 4) * 0.05));
+      } else {
+        selectionRing.visible = false;
+      }
+
+      const liveLinks = new Set<SceneLink>();
       for (const view of links) {
         const a = nodes[view.link.from];
         const b = nodes[view.link.to];
+        const isCut = Boolean(view.link.cut || failedSet.has(view.link.from) || failedSet.has(view.link.to));
+        const targetMat = isCut ? view.dashedMat : view.basicMat;
+        if (view.line.material !== targetMat) {
+          view.line.material = targetMat;
+        }
+        if (!isCut) liveLinks.add(view.link);
+
         const attr = view.line.geometry.getAttribute('position') as THREE.BufferAttribute;
         attr.setXYZ(0, a.mesh.position.x, a.mesh.position.y, a.mesh.position.z);
         attr.setXYZ(1, b.mesh.position.x, b.mesh.position.y, b.mesh.position.z);
         attr.needsUpdate = true;
         view.line.geometry.computeBoundingSphere();
-        if (view.link.cut) view.line.computeLineDistances();
-        const mat = view.line.material as THREE.LineBasicMaterial;
-        mat.opacity = Math.min(a.scale, b.scale) * (view.link.cut ? 0.9 : 0.45);
+        if (isCut) view.line.computeLineDistances();
 
-        if (!reduced && !view.link.cut) {
+        const isConnectedToSelected = sel === view.link.from || sel === view.link.to;
+        const baseOpacity = isCut ? 0.9 : isConnectedToSelected ? 0.95 : sel ? 0.18 : 0.45;
+        targetMat.opacity = Math.min(a.scale, b.scale) * baseOpacity;
+
+        if (!reduced && !isCut) {
           view.timer -= dt;
           if (view.timer <= 0) {
             view.timer = PACKET_INTERVAL * (0.7 + Math.random() * 0.6);
@@ -259,10 +400,9 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
         }
       }
 
-      const live = new Set(state.links.filter((l) => !l.cut));
       packets = packets.filter((p) => {
         p.t += dt * PACKET_SPEED;
-        if (p.t >= 1 || !live.has(p.link)) {
+        if (p.t >= 1 || !liveLinks.has(p.link)) {
           cluster.remove(p.mesh);
           (p.mesh.material as THREE.Material).dispose();
           return false;
@@ -274,8 +414,10 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
         return true;
       });
 
-      if (state.spin && !reduced) {
+      if (state.spin && !reduced && !sel && !isDragging) {
         cluster.rotation.y += dt * 0.12;
+      } else if (dragOffsetY !== 0) {
+        cluster.rotation.y += (dragOffsetY - cluster.rotation.y) * k;
       } else {
         const wrapped = Math.atan2(Math.sin(cluster.rotation.y), Math.cos(cluster.rotation.y));
         cluster.rotation.y = wrapped * (1 - k);
@@ -292,9 +434,15 @@ export const MicroservicesStage: React.FC<MicroservicesStageProps> = ({ scene, p
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+      renderer.domElement.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      renderer.domElement.removeEventListener('pointerleave', onPointerLeave);
       links.forEach(disposeLine);
       packets.forEach((p) => (p.mesh.material as THREE.Material).dispose());
       packetGeo.dispose();
+      ringGeo.dispose();
+      ringMat.dispose();
       for (const id of nodeIds) {
         const view = nodes[id];
         view.mesh.geometry.dispose();
