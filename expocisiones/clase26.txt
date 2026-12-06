@@ -1,0 +1,1191 @@
+Hora de inicio de la reunión: 2026-12-03 18:35 GMT-5
+Asistentes
+Student1, Student3, Student4, Teacher, Student5, Student7, Student8, Student28, Student9, Student11, Student12, Student13, Student14, Student15, Student16, Student17, Student18, Student19, Student21, Student22, Student23, Student35, Student25, Student26, Student27
+Transcripción
+Student26: Bueno, jóvenes, al equipo mío le tocó la exposición de
+Teacher: Ya con
+Student26: Vale.
+Teacher: ahora sí.
+Teacher: M.
+Student26: Ahora sí.
+Student26: Perfecto.
+Student26: Listo.
+Student26: Entonces, eh buenas noches, jóvenes.
+Student26: Al equipo mío le tocó la exposición de ah de microservicios y Spring Boot.
+Student26: Eh, mis compañeros no estaban disponibles, no no sé qué ocurrió, pero bueno, esta era la exposición que estaba plada, entonces la trataré de manejar en el chat.
+Student26: Si ustedes gustan, yo les voy a mandar el link a la presentación.
+Student26: esta esta presentación o al menos este link que que les estoy enviando aquí es básicamente la información de todo el curso.
+Student26: Este este ha sido la la recolectado durante ve, pero me está compartiendo solo.
+Student26: A ver, ese ha sido la la presentación todo el curso.
+Student26: Generalmente lo he lo he ido recolectando.
+Student26: Entonces, en esta presentación que se encuentra aquí tenemos la información de todo lo que ha ocurrido en la clase, clase por clase.
+Student26: De hecho, aquí están todos los todas las clases, sistemas distribuidos desde que empezamos la primera, la segunda, la tercera, responsabilidad en la nube.
+Student26: Entonces está la introducción, las arquitecturas, pues empezamos con acoplamiento, cliente, servidor, caché, proxy, cierto, la parte de la comunicación que empezamos con pase de mensajes.
+Student26: Entonces este es este es básicamente como todo lo que se ha lo que se ha hecho en las en la en la clase.
+Student26: Entonces, si quieren explorar, esta no es la presentación, ya les muestro exactamente cuál es la presentación.
+Student26: Si quieren explorar, entonces pueden acá hacerlo.
+Student26: Son las posiciones de los compañeros anteriores que logré hacer transcript.
+Student26: Acá hay algo de talleres, un poquitico del parcial tres.
+Student26: Y en las guías de estudio ya tenemos a profundidad exactamente qué ha ocurrido clase por clase, ¿cierto?
+Student26: Entonces, de la clase de la 1 al 13 está las arquitecturas y acá tenemos la la información.
+Student26: ¿Por qué les cuento esto?
+Student26: Porque vamos, nosotros hicimos la presentación enfocado en lo que se había visto en la clase, lo que se había dicho en la clase.
+Student26: Entonces, nosotros extrajimos todo lo que habíamos dicho y lo que habíamos mencionado y tratamos de hacer la exposición basado en eso, en las en la información que nos había entregado el profesor.
+Student26: Perdón, ¿cómo estamos ahí?
+Student26: Si si ven la pantalla, no confirme con ustedes.
+Student26: Listo.
+Student8: Buenas noches.
+Student26: Bueno,
+Student8: Sí,
+Student26: Student1 me confirmó.
+Student8: compañero.
+Student26: Hágale.
+Student26: Listo.
+Student26: Vale, compañero.
+Student26: Muchas gracias.
+Student26: Si de pronto me pongo a estornudar como loco.
+Student26: Saben que tengo una renitis y una y una fiebre brava hoy, pero bueno, toca sacar esto adelante.
+Student26: Entonces, en este en esta guía de estudio voy a irme refiriendo a la guía de estudio, ¿cierto?
+Student26: Y al final tenemos la exposición.
+Student26: Entonces, voy a empezar con la exposición.
+Student26: Hoy nos toca hablar de microservicios y y de Spring Cloud, ¿cierto?
+Student26: Entonces, eh básicamente, ¿cómo cómo partir un sistema en servicios pequeños y hacer como funcionen como uno solo, eso es de lo que trata microservicios?
+Student26: Es un tema relativamente simple, al menos en concepto, pero en la en la en la vida práctica esto requiere eh un montón de cosas, ¿cierto?
+Student26: Yo voy a estar navegando entre esta presentación que contiene un montón de slides, ¿cierto?
+Student26: Contiene un montón de información y la información del eh la información del curso.
+Student26: Ah, yo creo que me sirve esta pantalla más bien así.
+Student26: Y la información del curso y una guía de la exposición que yo voy a estar de aquí para allá mostrándoles eh la cómo funciona gráficamente las cosas, pero cómo estamos en temas pues de los de los conceptos, ¿vale?
+Student26: Una pregunta, ¿ustedes venas animaciones acá?
+Student26: Si se si se comparten bien.
+Student8: Sí, compañero.
+Student8: Yeah.
+Student26: Listo.
+Student26: Bueno, el equipo mío está conformado, en este caso por mí, Student26, a mí me conocen como Student26, eh Student13 y Student29, que fue el compañero que en la ocasión anterior mencionó pues que había tenido un accidente en la moto
+Student26: y en su momento no pudo como eh presentarse, ¿cierto?
+Student26: Nosotros aquí tenemos una presentación de cómo es básicamente un un una arquitectura de microservicios con unos servicios que están enfocados en en Spring Cloud.
+00:05:00
+Student26: Eh, tienen unas librerías, conceptos básicamente para para implementarlo.
+Student26: Esto es nativamente de Spring Boot, pero ya les ya les voy a hacer un poquitico más de de contexto en en que funciona, ¿cierto?
+Student26: Tenemos una agenda del monolito a microservicios, la conexión con el curso y CAP, comunicación síncrona y y los eventos, ¿cierto?
+Student26: Ya hemos visto redes, hemos visto GPRC, eh GRPC, hemos visto colas, tópicos, este CAFC, el profesor a veces lo menciona, pero no se no se habla mucho.
+Student26: Spring Cloud, Stream, eh, y aquí digamos en Spring Cloud en profundidad vamos a a conocer algunos de los servicios.
+Student26: Realmente Spring Cloud tiene un montón de cosas, o sea, si uno si uno busca la información de de Spring en en Google, no sé, No creo que eh los microservicios y los servicios que tiene son
+Student26: bastantes bastante enormes.
+Student26: Entonces, pues está Springb que es es uno de esos servicios básicamente como para eh es como de los de los más básicos.
+Student26: Eh, generación de aplicaciones, tiene el Spring Framework.
+Student26: Eh, obviamente ellos tienen sus servicios de cloud, ¿cierto?
+Student26: y casi que en cada plataforma Asure, Alibaba, Amazon Web Services también hay una replicación de de esos servicios.
+Student26: Bueno, volviendo aquí a la presentación, eh vamos a hablar pues de Saga, Outbooks, Resilence 4J, eh completo.
+Student26: Vamos a ver si alcanzamos.
+Student26: Jason Web Tokens, esto lo hemos tocado, eh, y recorrido y cieriz lo hacemos.
+Student26: Si no, probablemente no nos dé, pero ahí lo teníamos como de pronto.
+Student26: Entonces, empecemos.
+Student26: ¿Qué es un monolito?
+Student26: Esto, ¿qué es?
+Student26: ¿Cierto?
+Student26: Esto es el cliente.
+Student26: Vamos a ver si de pronto alcanza a leer un poquitico acá la presentación, ¿cierto?
+Student26: Esto empezó así.
+Student26: Inicialmente era un monolito, que era un cliente consumiéndose a un a un monolito, que es un servicio grande con un montón de cosas.
+Student26: Esto es esto era un bloque en el que como uno lo indica, un montón de cosas que pero la final no se entregaba una respuesta.
+Student26: Entonces este cliente qué hace era básicamente un navegador, un eh una aplicación móvil.
+Student26: Aún se puede decir que es aplicación móvil porque hay muchas aplicaciones que aún están hechas en Monolito, eh, muchas, de hecho, y consume el sistema, ¿cierto?
+Student26: eh solo conoce la la URL pública del gateway, ¿cierto?
+Student26: Vamos a llamarle gateway en este caso, no siempre hay en gateway, pero vamos a llamarle gateway.
+Student26: Mantiene la transparencia de ubicación, ¿cierto?
+Student26: Eh, ignora cuántos microservicios o réplicas existen detrás.
+Student26: Esto es básicamente lo que hace un monolito, es cuantiene esta transparencia de educación.
+Student26: El cliente no sabe, no tiene idea.
+Student26: Usted consulta y ya mira, perdón.
+Student26: Ya.
+Student26: Mira entonces como como el sistema le el sistema mira cómo le resuelve y le entrega.
+Student26: ¿Qué qué es por dentro?
+Student26: ¿Cierto?
+Student26: Envía aplicaciones REST Jason.
+Student26: Esto lo vimos en el en el tópico de comunicación.
+Student26: Eh, y eh bueno, esto es es algo muy popularizado que generalmente utiliza Autenticación por JSON Web Tokens.
+Student26: Esto esto es algo que está bien popularizadito, al menos eh muchos sistemas lo usan.
+Student26: ¿Qué pasa si falla?
+Student26: ¿Cierto?
+Student26: Eh, básicamente aplica pues como un backof exponencial y y muestra estado pues degradado, ¿cierto?
+Student26: En el curso que vimos el modelo cliente servidor y transparencia, transparencia de acceso y y ubicación.
+Student26: Esto es en cuanto a los fallos.
+Student26: Esto para el cliente.
+Student26: ¿Qué pasa en el monolito?
+Student26: Toda la lógica tiene usuarios, pedidos, pagos, inventario.
+Student26: Yo en esta en esta presentación el equipo hicimos un hicimos un sistema usuarios, pagos, pedidos, inventarios, algo chiquitico como para explicar un poquitico cómo funciona.
+Student26: Eso está empaquetado en un solo ejecutable, ¿cierto?
+Student26: Esto es básicamente como el concepto de monol monolit y una única base de datos, ¿cierto?
+Student26: ¿Qué resuelve?
+Student26: Eh, simplicidad inicial, ¿cierto?
+Student26: transacciones directas y depuración en un solo proceso.
+Student26: Hacerle depuración en monolit relativamente fácil porque como está como está por capas, entonces es muy sencillo.
+Student26: Ustedes ven cómo viaja la información de un lado al otro, quién le pide acceso a quién y como todo está generalmente empaquetado, es sencillo hacerle debing.
+00:10:00
+Student26: Uno lo ve, uno realmente lo ve como paso por paso y mentalmente, de hecho, es muy sencillo tener un monolito.
+Student26: Es más, hay monolitos que están construidos inclusive todo con la misma tecnología, ¿cierto?
+Student26: Eh, ¿qué ocurre por dentro?
+Student26: Llamadas en memoria, obviamente ocurre muy rápido, ¿cierto?
+Student26: Por eso el término nanosecundo sin latencia ni fallos de red internos.
+Student26: ¿Por qué?
+Student26: Pues porque el código generalmente está compilado en en un en un mismo framework como en un mismo lenguaje.
+Student26: No siempre es así, pero vamos a a decir lo que para este proceso práctico que que es así.
+Student26: Y al caraer todo el bloque es un spoff, ¿cierto?
+Student26: Y obliga a a a desplegar y a escalar todo junto.
+Student26: ¿Qué quiere decir esto?
+Student26: usted va a hacer un cambio, se cayó el sistema o no necesariamente se cayó, sino que usted lo tiene que parar y al al detener el sistema, obviamente pues se interrumpe todo, no queda absolutamente ninguna replicación.
+Student26: Ese es más o menos como el concepto eh monolito, por eso se ve como un bloque y a veces pues se expresa como en caja negra.
+Student26: Eh, yo no lo vería como caja negra, sino que simplemente como todo está como tan eh tightly coupled, como como eh dependiente uno del otro en en capas que que eh si se si eh falla un servicio falla todo,
+Student26: ¿cierto?
+Student26: Les quiero hacer un check acá.
+Student26: ¿Cómo vamos hasta el momento?
+Student26: ¿Está complejo el tema?
+Student26: ¿Está denso?
+Student26: ¿Lo entendemos?
+Student26: Eh, un dedito basta.
+Student26: Uno dice, "No, una pregunta, alguien que levante la mano si quiero hacer ese check antes de continuar." ¿Cómo
+Student26: estamos?
+Student26: Listo.
+Student26: Bueno, bueno, compañeros, ¿vale?
+Student26: Si algo también con toda tranquilidad me pueden interrumpir sin ningún inconveniente, si quieren aportar eh con toda tranquilidad.
+Student26: Es es me gustaría hacer la presentación de ese calibre y para eso la preparamos.
+Student26: De hecho, los compañeros y yo la preparamos de manera que era una especie de foro.
+Student26: Hablábamos entre nosotros y opinábamos esto lo iba a ser realmente muy chévere, pero circunstancias pues de la vida.
+Student26: Ah, se me se me listo.
+Student26: Estos días 10. Yo voy a hacer más bien como una duplicación acá de la Aquí yo obtengo listo.
+Student26: Y aquí la presentación que yaamos por aquí enda monolito.
+Student26: Listo.
+Student26: Es aquí ya tenemos el el resumen.
+Student26: Es un monolito, todo una aplicación ejecutable.
+Student26: Eh eh entonces un pequeño cambio se escala verticalmente copiando entre bloques enteros, ¿cierto?
+Student26: Aunque solo pedidos esté saturados, pues se tiene que escalar verticalmente, ¿cierto?
+Student26: Generalmente es un solo equipo, una sola tecnología, cuellos de botella, compilación, pruebas y marges y merges, perdón.
+Student26: Estos merges es cuando el código cuando uno hace cambio de código, hay un concepto que se le llama merch, que los que manejan GitHub, por ejemplo, es que se mete el código que usted quiere a la rama principal donde está desplegado.
+Student26: Eso es merg, ¿eso quiere decir que Monolito es malo?
+Student26: Esto es una pregunta que haría el profesor en su clase, estoy segurísimo.
+Student8: No, depende de para qué.
+Student8: Si yo tengo un sistema a lo mejor pequeño y que no soporta una gran cantidad de usuarios,
+Student26: Eh,
+Student8: que interrumpirlo no me cuesta pues mucho dinero interrumpirlo para hacerle mantenimiento o algo, pues no.
+Student8: De hecho es un es positivo usarlo porque es fácil de mantenerlo.
+Student26: exacto.
+Student26: Ese es uno de los conceptos y el compañero lo mencionó muy claramente y gracias por la por la por el aporte, ¿cierto?
+Student26: En una de las clases eh haciendo chiste con el profesor dijo eh vamos a a poner eh la mejor infraestructura para todo, ¿cierto?
+Student26: Y esa es la solución a todo y literalmente esa sería la solución a todo.
+Student26: O sea, si hay un problema de de eh de escalamiento, pues desplegamos la infraestructura más costosa.
+Student26: Bueno, entonces eso genera otro problema, la plata, ¿no?
+Student26: Que es un monolito, no necesariamente es malo.
+Student26: Si el compañero dice, "Es que no necesitamos una infraestructura de microservicios para algo pequeño." Entonces son
+Student26: monolitos muy bonitos.
+00:15:00
+Student26: Lo que pasa es que hay de monolitos a monolitos.
+Student26: Hay monolitos muy bonitos y hay unos monolitos horribles.
+Student26: Hay monolitos que son construidos con código espaguetti que eso no lo mantiene nadie.
+Student26: Eso no lo mantiene nadie.
+Student26: El código está tan mezclado, las dependencias están acopladas entre ellos, el código está tan poco fragmentado, estructurado, que va a hacerle mantenimiento a eso, ¿no?
+Student26: Y eso generalmente estaba pasando los monolitos.
+Student26: De hecho, una de las razones por las cuales se trató de segmentar las cosas en microservicios fue ese.
+Student26: Ese es uno de los problemas que está solucionando eh microservicios, ¿cierto?
+Student26: Aquí tenemos que es tengo una ventanita flotante acá.
+Student26: Yo no sé si ustedes la ven, me interrumpe un poquito como como lo que les estoy mostrando, ¿cierto?
+Student26: ¿Qué es un microservillo?
+Student26: Para el ejemplo que les estoy mencionando, que es una especie de un sistema de pagos usuarios, eh un microservicio lo que hace es que segmenta esa lógica de negocio.
+Student26: este cuadrito que les mostré ahorita en la primera presentación, perdón, eh en la primera presentación lo segmentamos en en varios microservicios con un contexto y mucho cuidado que esta palabra es muy importante,
+Student26: tiene que tener un contexto y lo segmentamos en diferentes microservicios para que cumplan una función, ¿cierto?
+Student26: Volviendo a la a la presentación anterior, yo puedo, digamos, este monolito, yo lo puedo partir en un corte transversal así y partirlo entre dos eh cuadrados tridimensionales, ¿cierto?
+Student26: O le puedo hacer un corte en diagonal y lo pongo como dos, no recuerdo cómo llamaba, figura en 3D, que es como un triángulo en en 3D, crearían dos triángulos.
+Student26: Entonces, ¿cómo decido yo cómo parto eso?
+Student26: Eso tiene que tener una una manera de partirse de la manera más eh eficiente o al menos para solucionar el inconveniente que tenemos nosotros.
+Student26: Eh, una capacidad de negocio, ¿cierto?
+Student26: Pedidos, pagos, inventario.
+Student26: Cada uno de esos es un servicio con un servicio pequeño con una sola responsabilidad.
+Student26: Esto esto es importantísimo porque digamos si en un mic en un monolito yo tengo todos los servicios uno detrás del otro acoplados y yo digo, pues no, en un microservicio pongo el backend, en otro microservicio pongo el frontend y en otro microservicio pongo el administrador de las bases de datos.
+Student26: ¿Cierto?
+Student26: La intención no es partirlo entre capas eh capas de abstracción se llama eso, sino en capacidad de negocio.
+Student26: La intención de un microservicio es capacidad de negocio.
+Student26: ¿Por qué?
+Student26: Yo puedo partir un monolito entre capas de abstracción y no capas de negocio, ¿cierto?
+Student26: Pero, ¿qué es lo que yo estoy de alguna manera ganando cuando yo lo parto en capacidad de negocio y no como en en capacidad extracción?
+Student26: Hay muchos otros servicios que usted le puede estar instalando o de alguna manera implementando en cada capa de negocio que lo hace más contextual.
+Student26: Por ejemplo, telemetría.
+Student26: Cuando usted implementa telemetría en usuarios, usted va a entender en en la en la en el microservicio de de usuarios, por ejemplo, usted puede entender cuántos usuarios concurrentes está teniendo la aplicación.
+Student26: o puede segmentar sus usuarios, puede decir, desde dónde están mis usuarios, desde eh de qué edad tienen y de alguna manera así a tener una una información concreta para de esa misma manera eh impulsar su aplicación, ¿cierto?
+Student26: No quiere decir que de la otra manera no lo pueda hacer, se puede igualar de igual manera poner telemetría de la manera que quiera, pero en este caso, como está tan segmentado, es muy sencillo implementarlo.
+Student26: Usted simplemente se encarga de sus servicios y si usted tiene inclusive otros departamentos en su compañía, que cada uno se encarga solo de esos microservicios, es muchísimo más fácil y se le da acceso a la gente y a las personas y a los departamentos que tienen que
+Student26: hacer la información de usuarios, lo mismo de pagos.
+Student26: Entonces, por ejemplo, si yo tengo una compañía, póngale unos 100 empleados, 20 de ellos trabajan en pagos, 10 o 15 trabajan en usuarios.
+Student26: Yo contrato personas de la India o bueno, no pongamos ahora tan barata, otra no tan barata, pongámosle eh Latinoamérica y la parte financiera está en Inglaterra.
+Student26: Las personas de Latinoamérica no deberían acceder a la información de pagos, que es la que tiene la, digamos, la sede en Inglaterra.
+Student26: Cuando usted tiene el microservio, entonces segmenta la información.
+Student26: Cuando tiene un monolito, toda pasa por el mismo lugar.
+Student26: Es muy difícil de alguna manera partir esta información, ¿cierto?
+Student26: Entonces, aquí en en en microservicios la intención es hacerlo por capacidad de negocio, ¿cierto?
+00:20:00
+Student26: Voy a hacer una pausa aquí en la presentación.
+Student26: ¿Cómo vamos hasta aquí?
+Student26: Difícil, tranquilo, redondeo.
+Student26: Vale.
+Student26: ¿Qué quiero evitar con esto, eh, compañeros?
+Student26: Eh, precisamente pues las observaciones que nos hizo el profesor.
+Student26: Prefiero darles como un concepto no tan extenso y más sencillito, más pequeñitico y que no sea como tanto texto tan leído para que al menos nos llevemos como con el concepto principal, así me quede corto en la información.
+Student26: Yo yo prefiero pagar ese precio y ya si el profesor me va a meter la puñalada a la nota, pues está bien, pero al menos con el concepto creo que nos queda más sencillo entender qué viene de ahí para aquí,
+Student26: ¿vale?
+Student26: Ya, porque los compañeros no están, pero sí le tenía preparado al profesor unas buenas cuantas por aquí.
+Student13: Hola, Yo, ¿cómo estás?
+Student13: Qué pena yo no había aparecido por esta clase.
+Student26: Felip
+Student13: No sé si Yo igual te pregunto a ti, ya lo dejo a tu consideración.
+Student13: tea escrito por interno.
+Student13: No sé si te acompaño en la exposición o si ya tú quieres
+Student26: No, Student13, hágale.
+Student26: Nosotros hicimos la exposición de esa manera, tipo foro en que compartíamos.
+Student26: Hágale que se puede anexar.
+Student26: O sea, aquí esta exposición no se diseñó de que uno conoce un pedazo y el otro el otro, sino que todos conocíamos todo y podíamos interactuar.
+Student26: Entonces, hágale, Student13, suba hacia el barco.
+Student26: Yo les mencioné a los compañeros que está un poquito enfermo.
+Student26: Entonces, eh, si vos tenés algo que complementar hasta la fecha, no sé si has visto algo hasta aquí, eh, me dices,
+Student13: No,
+Student26: si no continúa hasta que te metas.
+Student13: es que apenas me pude apenas me pude conectar.
+Student13: Qué pena que tuve un cacharrito.
+Student26: Ah, bueno,
+Student13: Y es
+Student26: hágale, hágale, Student13, no te preocupes, no te preocupes.
+Student26: Hágale.
+Student13: Dale.
+Student26: Yo yo sigo aquí calentando la cosa y ya usted cuando cuando ya esté en forma eh se me se se anexa, que es que así la habíamos
+Student13: No, pero yo creo que ya ya puedo conectarme contigo si quieres.
+Student26: preparado.
+Student13: Ya estoy listo y
+Student26: Ah, perfecto.
+Student26: Vale, entonces resumidas cuentas,
+Student13: pendiente.
+Student26: yo le estaba mostrando a los compañeros la diferencia entre, cierto, monolito, las ventajas del uno y del otro con sistemas pequeños, grandes, que la intención era segmentar las cosas no por capacidad abstracción, sino por capacidades de negocio.
+Student26: O sea,
+Student13: Es
+Student26: que la realmente la la segmentación tenga un sentido para la compañía,
+Student13: verdad.
+Student26: para el sistema, para los servicios, para las transparencias, ¿cierto?
+Student26: O sea, no segmentar, por ejemplo, los microservicios en backend y frontend y bases de datos, sino en unidades de negocio, eh, por ejemplo, usuarios, pedidos, pagos, notificaciones, inventario,
+Student13: Sí,
+Student26: que para compañías grandes eso básicamente es un es un departamento completo, ¿cierto?
+Student13: sí.
+Student26: Muchomm
+Student13: Realmente lo que buscamos es una una separación en en funcionalidad, ¿cierto?
+Student13: en en lógica, pero pero más que todo en la lógica del del aplicativo que estamos generando, no en una lógica eh pues no en una lógica
+Student26: Ajá.
+Student13: del sí del una lógica de la aplicación como desde el desarrollo.
+Student26: Eso.
+Student13: Realmente lo que queremos es si tú tienes una función específica en lo que vas a hacer con el aplicativo, no necesariamente en la división del de la de la aplicación como sería en cualquier eh en cualquier desarrollo, como sería lo que tú dices,
+Student13: backend, frontend.
+Student13: Más allá de eso, si tú tienes un aplicativo que va a tener unas lógicas específicas o pues tú puedes separar esas funcionalidades, cada un servicio por aparte y ese servicio pues tendría su propio sus propios recursos de alguna manera u otra y se comunicaría con otros recursos y así es como se generaría un
+Student13: sistema más fácil, no tanto un monolito que comparta recursos y puede que en algún momento se caiga todo por la necesidad de un solo recurso que no se está
+Student26: Exacto.
+Student13: supliendo.
+Student26: Listo.
+Student26: Entonces, eh, bueno, Student13, ahí gracias por la por la introducción.
+Student26: Ya creo que entendemos un poquitico la necesidad, pues, como de dónde se cortan, ¿cierto?
+Student26: Esto es un poquitico más,
+Student13: Sí.
+Student26: ¿cierto?
+Student26: De monolitos a servicios, lo que ya habíamos mencionado,
+Student13: Ah.
+Student26: el error.
+Student26: Ah, sí.
+Student13: Ah.
+Student13: Sí, no no estamos buscando una separación,
+Student26: Ah.
+Student13: como dicimos, por capas técnicas en donde vamos a dividir todo un sistema por por una lógica de Entonces esta es la base de datos y entonces aquí esto es un microservicio de la base de datos.
+Student13: Pues eso no funciona así, porque realmente la base de datos también debe ser separada para cada uno en realidad de las de las de las divisiones lógicas que vamos a generar, en donde pues yo tengo que tener una base de datos para manejar los pagos,
+Student13: así como también tengo que tener un backend para esos pagos y tengo que tener un frontend para esos pagos.
+00:25:00
+Student13: Entonces, tener esa diferenciación entre una división de el desarrollo del software de cada uno de los microservicios y de cada uno de los microservicios como como lógica del del aplicativo que estamos generando,
+Student13: pues esa división es la que sí tenemos que tener en cuenta y ahí es donde estamos en los contextos que son bounded context, ¿cierto?
+Student13: pues partimos desde un cada concepto, cada uno de estos componentes debe tener una lógica propia, de tener una lógica que nos permita eh definir que pues que todo ese sistema es un sistema cerrado que cumple una funcionalidad.
+Student13: Sí, un backend no me no me no me soluciona nada.
+Student26: Eso
+Student13: Back no me genera una solución a un problema.
+Student13: Pero decir que yo tengo un front con Sí.
+Student26: va es un
+Student13: es un sistema.
+Student13: Entonces, de tener front,
+Student26: sistema.
+Student13: back y una base de datos enfocados a una sola cosa pequeña que se solucione.
+Student13: Ahí si tenemos un servicio que es lo que llamamos bounded context, es un contexto que me que me cierre ese servicio,
+Student26: Mm.
+Student13: que me lo me lo encompase, ¿cierto?
+Student13: Ese
+Student26: Exacto.
+Student26: Y aquí un concepto, por ejemplo, el de nanoservicios que generalmente cuando los servicios se poner muy pesados uno empieza como a
+Student13: sería
+Student26: partirlos y así generalmente es como cuando uno va pasando de un monolito a microservicios.
+Student26: ¿Qué pasa?
+Student26: El microservicio se puede convertir en un nanoservicio.
+Student26: Usted un microservicio, digamos, el de inventarios, ¿cierto?
+Student26: usted lo puede empaquetar como un todo un microservicio, pero también hay una manera de que usted en la cuando usted va segmentando ese mismo microservicio de inventarios, por ejemplo, en contabilidad de un concepto que se llama Cardex, que es lo que maneja,
+Student26: cuáles son las existencias eh que hay en bodega, eh cosas como por ejemplo eh la persona encargada entre eh cuando llega nuevo inventario a cuando vos lo sacás.
+Student26: Cada uno de esos procesos pequeños, ¿cierto?
+Student26: Son básicamente como controladores.
+Student26: Y usted puede en algún momento llegar a a pensar que no es que yo la capa de inventario la voy a partir en capas más pequeñas y llegar hasta el punto de ponerlas demasiado pequeñas como nanoservicios.
+Student26: O sea, casi que un controlador que usted haya creado lo convierte en un servicio.
+Student26: Y eso también es una un error un poco es un error hecho muy común que es llegar a un nivel ya tan tan bajo de atomización que lo que hace es generar otros problemas.
+Student26: Pues porque aquí se ve muy bonito, aquí los microservicios se ven muy bonito, pero por ejemplo, ¿qué pasa cuando cuando un microservicio se cae?
+Student26: Cada microservicio usted le tiene que agregar, aquí podemos simular un poquitico este que que se caiga.
+Student26: Entonces, el sistema sigue funcionando, pero las notificaciones están fallando.
+Student26: El resto sigue funcionando, pero para que esto esté así, hay que agregar un montón de controles, que ya son cosas que vamos a ver aquí más adelante, ¿cierto?
+Student26: Los balancer eh resilience, for Jas.
+Student26: Pero entonces ponerlos más pequeños implica que usted tiene que tener más control, más infraestructura, eh tiene que tener un montón de de cosas acá.
+Student26: Qué pena ahí, Student13, por la por la introducción.
+Student13: No, inclusive me parece muy muy lógico lo que dices.
+Student26: La
+Student13: Realmente, por ejemplo, si fuéramos a unos micro a unos nanoservicios, ya, por ejemplo, inclusive la gerencia de eso,
+Student26: Sí,
+Student13: la el manejo de eso sería muy muy complicado porque realmente estaríamos ya
+Student26: sí.
+Student13: hablando de que hay una comunicación entre componentes continua y cada comunicación requiere pues requiere un ancho de banda, requiere un cierto, porque todo esto se trabaja con con llamados de https, ¿cierto?
+Student13: Cada servicio está expuesto a la red,
+Student26: Mhm.
+Student13: ¿cierto?
+Student13: se ya sea una red interna,
+Student26: Mhm.
+Student13: pero esa exposición a la red hace que se generen más dependencias, más dificultades y y ahí lo podemos ver si quieren ahí miran lo que estamos viendo entre el monolitro y la y los microservicios que podemos encontrar qué es
+Student13: eh mírenlo acá simplicidad operativa que es como
+Student26: los tradeofs.
+Student13: 1 2 3 cu el quinto.
+Student13: La simplicidad operativa de monolito es muy sencilla.
+Student13: tengo un sistema que funciona o no funciona, tengo un equipo que o una persona que me administra ese sistema después de creado.
+Student13: Pero pues hombre, un microservicio es prácticamente en algún momento si el microservicio es muy grande y si ya se vuelve nanoservicios, que es lo que estábamos mostrando una microgerenciación del del servicio, pues podríamos tener un problema de que la comunicación entre entre servicios y microservicios
+Student13: se complejiza, se vuelve más lenta.
+Student13: tenemos el tema de los brokers que consumen, porque claro, tenemos que ya también pensar y cómo yo comunico estos componentes que antes eran todos un sistema.
+00:30:00
+Student13: Pues siendo un sistema eso la información ni siquiera tiene que pasar, ya está ahí, pero ahora ya tiene que enviar información, paquetes por la red.
+Student13: Eso se eso se vuelve muy complejo eh si lo llevamos a una
+Student26: ¿Quieres comer?
+Student13: partición más allá de una lógica sencilla, una lógica de de la funcionalidad, como lo habíamos visto.
+Student13: Entonces, claro, yo tengo pagos y yo puedo dividir pagos, pero si yo divido pagos, ¿en qué lo divido?
+Student13: Hay gente que diría, "No,
+Student26: Le traigo un
+Student13: entonces el pago lo voy a dividir en el que recibe la petición y el
+Student26: casito.
+Student13: que coge la petición y la transforma en en un valor específico a pagar." Y pero yo,
+Student13: ¿para qué quiero generar esa división?
+Student13: y pagos ya es un componente lo suficientemente atómico.
+Student13: Esa otra división lo que me genera es más ruido y más dificultades en la conectividad entre los
+Student26: Exacto.
+Student26: Aquí en la lista de tradeofs que está hablando el compañero Student13,
+Student13: componentes.
+Student26: como pueden ver está muy, al menos la hicimos como muy half, ¿cierto?
+Student26: Estos últimos cuatro están muy a favor del del monolito y los primeros cuatro están muy a favor del de los microservicios, ¿cierto?
+Student13: Hm.
+Student26: El despliegue independiente.
+Student26: Esto fue lo que les conté al inicio.
+Student26: Si uno hace un despliegue, por ejemplo, del en en en microservicios del servicio, digamos, de inventario, este servicio, digamos que se está desplegando y y asumamos que se cae.
+Student26: Realmente cuando uno desplega no lo no lo tumba, pero hay otras técnicas.
+Student26: Los otros siguen funcionando.
+Student13: atida no boca
+Student26: Aquí, como ustedes lo pueden ver, los otros siguen funcionando.
+Student26: Entonces, el desplegue independiente me da de que en en microservios yo pueda tener esa facilidad y al menos no se me cae todo el sistema, pues no notifico, pero al menos los pagos no se caen.
+Student26: Yo tengo toda una regla de pagos, pues al menos entra la platica y pues no notifico, que es un problema no notificarlo, pero al menos no se cabe todo el sistema, ¿cierto?
+Student26: escalar una sola parte, pues esto es una extensión de lo de lo anterior.
+Student26: ¿Qué pasa si de pronto este servicio ya me está quedando tan corto que yo necesite incrementar la capacidad de este servicio?
+Student26: Yo lo escalo independientemente.
+Student26: Escalarlo son muchas cosas.
+Student26: O darle más capacidad de cómputo, ¿cierto?
+Student26: Eh, no sé, no sé si se acuerdan una clase del profesor, es que se me están yendo los chistes del profesor.
+Student26: Dijimos, "No, grit para tod cluster para todo. Si algo se cae,
+Student26: no, pues pongamos un clúster, que es que y no y de hecho tengo la prueba por aquí en alguna de estas clases di cluster para todo.
+Student13: Ah,
+Student26: Eso va hasta con copia al decano y todo.
+Student13: sí, no, claro.
+Student13: Yo yo me acuerdo Claro, porque dependiendo de la necesidad de de escalamiento, si yo tengo es como la analogía de de si yo necesito mover mover, por ejemplo, eh, ¿qué te digo yo?
+Student13: Ahorita con el terremoto mover escombros, pues yo mando una bolqueta muy pesada, pero si yo lo que necesito es mandar un poco de de domicilios, yo tengo que tener es una cantidad de rápiz que cierto que me solucionen el problema al tiempo.
+Student26: Sí. Sí.
+Student13: Entonces una cosa es el escalamiento vertical en donde yo voy a generar más potencia para la misma instancia, le voy a dar más capacidad de cómputo.
+Student13: Claro, si si por ejemplo el problema está en que en que en que el pago, el cálculo del pago es una cosa tan compleja que requiere de una CPU, la locura, pues yo solo necesito una instancia porque es un pagador en ese momento,
+Student13: pero necesito el computador para que vaya y pague, necesito las capacidades.
+Student13: en AWS o donde yo tenga ese servicio ahí instalado, yo lo que tengo que hacer es generarle o darle la posibilidad de que sea o de que se escale a un computador con las capacidades muy altas o que ya las tenga por derecha.
+Student13: Pero si mi mi problema está en que tengo 400, 500, 700 y hasta 2,000 pagadores al mismo tiempo, pues yo creo que necesito es un escalamiento horizontal, una cantidad de maquinitas medio bruticas, o sea, con poquitas capacidades, pero las suficientes para para atender a los a la petición,
+Student13: para que me procesen un pago, para que me procesen una solicitud, una notificación, ¿cierto?
+Student13: Entonces, ese tipo de cosas son las que yo tengo que tener en cuenta y eso pues lo bueno del de los microservicios,
+Student26: Eh,
+Student13: por ejemplo, es que lo podemos hacer diferenciado para cada uno de los elementos,
+Student26: Eso.
+Student13: para cada uno de los servicios durante un desarrollo del monolito, pues el monolito tiene que tener todo para todo al mismo tiempo.
+Student13: Entonces es una cantidad de cómputo, me imagino que unas cantidades de instancias grandes, porque si al mismo tiempo un una parte del monolito requiere tener eh requiere manejar muchas solicitudes, pero a la vez otra está manejando algo pesado en cómputo,
+Student13: entonces tengo que tener muchas instancias de mucho de mucha capacidad de cómputo y eso sería bastante costoso.
+00:35:00
+Student13: Es costosísimo.
+Student13: Yo no sé pues si ustedes han visto los costos de AWS para los computadores poderosos, pues son eso se le come a uno el dinero en un momentico.
+Student26: Exacto.
+Student26: Sí. Bueno, entonces ya como hemos visto, hay varias eh necesidades y y varios puntos para analizar para qué arquitectura elegir.
+Student26: Entonces, no siempre es microservicios.
+Student26: Eh, en por ejemplo, si si hay varios equipos, la autonomía de equipos en microservicios es muy alta, en monitos es un poquitico más pequeña, son un poco más dependientes el uno del otro por la razón que ya habíamos expresado,
+Student26: despliega algo y pues le tumbó el servicio al otro.
+Student26: Realmente los equipos no son tan autónomos,
+Student13: Hm.
+Student26: siempre tienen que depender uno del otro, hasta inclusive en la misma operatividad que se tiene la empresa.
+Student26: Esto ocurre así.
+Student26: Cuando hay monolitos, usted tiene que tener mucho cuidado y la comunicación tiene que ser siempre punto a punto para digamos, darle un poquitico más de de mérito al monolito.
+Student26: La simplicidad operativa generalmente es muy simple.
+Student26: Mantener un monolito, es poca la documentación o al menos todo está más concentrado, ¿cierto?
+Student26: todo está más eh centralizado.
+Student26: Latencia baja por petición, si todo está en una misma parte.
+Student26: Realmente la comunicación por red es aquí es muy pequeñito.
+Student26: La latencia realmente es tan baja que que los componentes se comunican ya no son de servicio a servicio, sino de componente a componente, de controlador a controlador,
+Student13: Ah.
+Student26: de pedazo de código a pedazo de código, ¿cierto?
+Student26: eh consistencia con los datos, pues porque generalmente los datos están tan estructurados que a lo que les estoy mencionando en este momento, este pedazo de código invoca este pedazo de código y generalmente la estructura de los datos o el contrato de datos entre los dos ya
+Student26: está determinado.
+Student26: Cuando es un microservicio, lo que toca hacer es pasar a la capa ya de comunicación que habíamos hecho en la parte de de la comunicación, que es acá aquí en la en la en la parte de comunicación.
+Student26: Entonces, ¿qué tenemos que hacer?
+Student26: Pues implementar servicios con unos protocolos de comunicación y empezamos, ¿cierto?
+Student26: eh SOAP, redes, eh este nuevo que se me siempre se me pasa, GR RPC, se me olvida cómo es que es la sigla y pues ahora ya que se está implementando
+Student13: Hm.
+Student26: eh Has, ¿cierto?
+Student26: Entonces, ya se tiene que implementar una capa de comunicación en el medio.
+Student26: Mientras estamos en la en la en la en un en en un en un microservicio, pues esa capa es no existe.
+Student26: Simplemente invoco directamente inclusive casi que código a código, objeto a objeto.
+Student26: Es es casi que así, ¿cierto?
+Student13: Realmente si uno mira la complejidad realmente de los microservicios está en en eso, en que se se está generando más momentos de de comunicación entre componentes más separados que tienen unos beneficios grandísimos para flexibilizar el eh sí el el
+Student13: programa que estamos trabajando, lo que queremos lograr, pues flexibilizamos que cada componente pueda permitir finalmente al al dueño y al mismo usuario a que tengan una experiencia que no se corte por pérdidas por algún lado o
+Student26: no
+Student13: o que una modificación se genere rápidamente sin que los otros elementos se tengan que caer.
+Student13: Pero la cantidad de, por ejemplo, muchas veces cada servicio requiere de un equipo para que te haga el desarrollo aparte o los componentes pues o estos servicios requieren también de unas capas internas, entre ellas que también hagan ese esa ese paso de los datos o
+Student13: que le haga el formateo a los datos para que cuando llegue de un lado al otro sepa recibir la información, porque como sabemos muchas veces estos elementos son stateless.
+Student13: Yes.
+Student13: cierto, al ser stateless, ellos tienen que tiene que venir la información con las instrucciones de qué hacer con esa información, ¿cierto?
+Student13: O las instrucciones tienen que venir con la información cargada y no las tienen ahí.
+Student13: Entonces, muchas veces les mandan información de varios componentes y no siempre esa información va a llegar con el mismo formato.
+Student13: Le puede llegar, por ejemplo, eh un XML, le puede llegar eh un CSV, le puede llegar eh le puede llegar una tabla de Excel o un texto plano y debería poder saber manejarlos.
+Student13: Entonces, son consideraciones que ya tenemos que empezar a tener cuando trabajamos microservicios, que un sistema monolítico pues viene diseñado para que el paso de la información ya venga definido siempre y que sea siempre igual y pues no necesariamente y pues el sistema ya está definido para que todos se
+Student13: conozca entre sí.
+Student13: Es
+Student26: Exacto.
+Student26: Sí. Eh, básicamente ya moviéndonos un poquitico, hay una historia pues de SOA a microservicios,
+Student13: eso.
+Student26: ¿cierto?
+Student26: Ya esto es un poquitico más de lo que hemos hecho, de lo que hemos mencionado eh por allá los años 2000, servicios grandes y compartidos.
+00:40:00
+Student26: Había un bus central con lógica de orquestración, cierto, SOAP y XML contratos pesados, ya el profesor lo ha mencionado muchas veces, clase 16. Es es comunicación por SOAP y XML siempre es muy pesada.
+Student26: es texto plano, ¿cierto?
+Student26: Eso implica pues un no es binaria y aparte de eso es un montón de documentación de la misma petición al mismo tiempo que hasta se hace redundante.
+Student26: Bases de datos compartida con frecuencia esto poquitico de una crónica de una muerte anunciada por si no se lo han leído acá.
+Student13: Ya lo voy aar.
+Student26: Y cómo pasamos a microservicios, que esto es más de lo que hemos mencionado, ¿cierto?
+Student26: Eh, monolito modular, ¿cierto?
+Student26: Aquí esto les di pues como un hint anteriormente que es como cortarlo en la ma que lo voy necesitando.
+Student26: Si yo ya veo que este monolito eh necesito pues algo que haga que que se encargue de algo muy pesado, pues yo le saco el pedacito y empiezo a a modularlo, ¿cierto?
+Student26: Eh,
+Student13: Sí.
+Student26: este es
+Student13: Ahí hay pues qué pena ya yo le le di alguna aclaración ahí.
+Student13: Pues es que es importante entender que la forma en la que el desarrollo se va dando, no es siempre que tenemos el equipo estelar que va a coger un sistema y va a reemplazar el monolito que había de hace 20 años con el nuevo sistema e inmediatamente todo funciona.
+Student13: Muchos equipos pues también por por temas de entrenamiento, de sus capacidades de desarrollo, lo que logran hacer es extraer un componente con una funcionalidad de un monolito, hacer como un parchado en el monolito y dejar un componente o un servicio funcionando
+Student13: por fuera y generar un microservicio y un monolito.
+Student13: Es un microbillo que se comunica con un monolito y luego van sacando otro microservicio por otro lado y basado en qué?
+Student13: En que hay un cuello de botella que siempre problemado al sistema y entonces solucionan ese cuello de botella, se genera otro nuevo, entonces ese otro nuevo viene y se vuelve un microservicio.
+Student13: Entonces realmente es una una forma muy natural de de pasar de un monolito puro a microservicios y no necesariamente si logramos llegar a los microservicios puros.
+Student13: Muchas veces con un monolito que haga la mayoría de la funcionalidad que que tenga varias funcionalidades todas apiladas y todas funcionando bien ahí en un bloque, pero con microservicios que sean puntos críticos por fuera, pues tenemos un monolito modular que nos funciona muy bien,
+Student13: sobre todo siempre que lo veamos como una migración, aunque también hay pues han habido propuestas inclusive aquí en los ejercicios que se han hecho en donde el monolito modular se conv conviertan en una solución propia.
+Student13: Ella misma es la solución al problema que estamos planteando desde
+Student26: Exacto.
+Student26: Sí, no, Student13, muchas gracias ahí también por la por la introducción.
+Student13: cero.
+Student26: Ah, yo aquí como como un side note, este cosito me tiene super estresado, no sé ni dónde ponerlo.
+Student26: Este me va a matar ese trastorno obsesivo compulsivo de No, no, no como est esto no estaba en la
+Student8: Lo puede cerrar.
+Student8: No, no se va a colgar en la
+Student26: presentación en la
+Student8: X.
+Student26: X.
+Student13: Lo puedes cerrar.
+Student26: Si lo cierro, no, no se cuelga.
+Student13: No,
+Student8: Pues que yo recuerde.
+Student8: No,
+Student26: Pues tengo
+Student13: o si quieres lo pones en una esquina.
+Student26: miedo.
+Teacher: ciérrenlo.
+Student8: ciérrelo.
+Student26: Ah,
+Student8: Eso no se cuelga.
+Teacher: Adiós.
+Student26: sí,
+Student13: Sí.
+Student26: hombre, me tenía estresadísimo eso.
+Student26: Imagínense, ni la fiebre me estaba estresando tanto.
+Student26: Bueno, ya que tengo su atención, ahora sí les quiero preguntar, ¿cómo vamos hasta ahí?
+Student26: ¿Cómo estamos en en en con la información?
+Student26: Que les pregunto porque ya vamos a dar el salto a la parte un poco más densa que son los servicios de Spring Boot.
+Student26: Son complejísimos, son, o sea,
+Student13: del Spring Cloud.
+Student26: nos pid nos pidó papeles y entonces,
+Student13: Sí.
+Student26: ¿cómo vamos hasta acá?
+Student26: ¿Está entendido este tema?
+Student26: Yo creo que le dimos mucha vuelta y todo, pero creo que vale la pena.
+Student26: ¿Cómo estamos?
+Student26: Dedito arriba.
+Student26: Alguien dice, "No, no le entendí nada, hermano. Ustedes muy canzones.
+Student26: Al menos el profe está despierto.
+Student26: No me gusta." Listo.
+Student26: Bueno, ¿qué pasa?
+Student26: ¿Cómo se conecta esto con el curso?
+Student26: Pues porque ya tenemos algunas arquitecturas que ya las arquitecturas que ya vemos en clase y obviamente Spring nos va a brindar servicios para nosotros eh aplicar estas estas eh microservicios, ¿cierto?
+Student26: eh arquitectura, cliente, servidor, ¿cierto?
+Student26: O sea, aquí tenemos algunos servicios que funcionan bajo ese esquema.
+Student26: Editor Ahora aquí tenemos un Kafka que no lo Ah, por acá eh proxi inverso acá.
+00:45:00
+Student13: el el de proxy inverso.
+Student26: Exacto.
+Student13: Sí,
+Student26: Entonces,
+Student13: que sí que que pues sí recibe él cerca recibe todas las peticiones
+Student26: hágale
+Student13: de los clientes externos,
+Student26: he.
+Student13: pues a nombre de de los servidores, ¿cierto?
+Student13: Y pues eh en nuestro caso lo vamos a ver que se llama caca, pues yo creo que yo creo que podemos ahondar más en ese momento,
+Student26: Mhm.
+Student13: pero eh pues realmente hay una cosa llamada el gateway, el gateway, ¿cierto?
+Student13: Que decide a qué microservicio interno enrota cada solicitud, ¿cierto?,
+Student26: Mhm.
+Student13: que llega al sistema y pues eh centraliza la autenticación, los Jason Web tokens.
+Student13: Eh, pero eh pues ese proxo, ese pues ese IP gigway lo que nos hace a nosotros es que
+Student26: Hm.
+Student13: nos permite eliminar la necesidad de que cada uno de los servicios reciban eh la petición por aparte, o sea, de tener como muchas entradas al sistema que se vuelve inmanejable.
+Student13: Entonces, tú tienes una sola entrada y desde esa entrada se te abre el mundo de servicios.
+Student26: Exacto.
+Student13: Y es más bien pensar que tenemos un monolito de servicios.
+Student13: Como el como el monolito tiene una sola entrada, pues aquí lo mismo, tenemos una sola entrada, pero es ficticia.
+Student13: Realmente tenemos una cantidad de servicios.
+Student13: Lo que tenemos es como alguien en la puerta que le dice, "Bienvenido, señor, ¿tiene usted llaves para esta casa?" y le dice,
+Student13: "Sí, yo tengo llaves." Entra y le dice,
+Student13: "Bueno, ¿a dónde lo mando? ¿A qué cuarto va?
+Student13: ¿A qué servicio quiere ir?" Entonces,
+Student13: por ejemplo, ese tipo de ese tipo de de consideraciones como el próximo inverso las tenemos que tener el binder, ¿cierto?
+Student13: Ese registro de servicios, ese binder, pues es que es un realmente como un directorio, yo lo diría, que traduce un nombre lógico, ¿cierto?
+Student13: como decir eh servicio pagos eh
+Student26: B
+Student13: Student26, ¿cierto?
+Student13: Y servicio Pagos Student26, pues tiene que tener una dirección física real, pero pues lo mismo, nosotros no necesitamos que nuestro cliente se sepa que la dirección es la
+Student26: Venga,
+Student13: 10.0.1.
+Student13: 15, ¿eh?
+Student13: ¿Cierto?
+Student13: No. Y que está en un puerto tal,
+Student26: pues
+Student13: ¿no?
+Student13: Yo necesito que él sepa mi nombre.
+Student13: el nombre de pagos servicio, pagos yo.
+Student13: Entonces, el binder me ayuda a que esa información que llega, que no es algo que una máquina lea, se convierta en algo legible por la máquina y que pueda finalmente enrutarse hacia el servicio que estamos buscando, ¿cierto?
+Student13: Entonces,
+Student26: Exacto.
+Student13: eso lo vamos a ver con un servicio llamado Eureca o Eurica, ¿cierto?
+Student13: que cumple ese rol exactamente el Ber.
+Student13: Entonces, estamos trabajando cosas de antes.
+Student13: que vienen y se y se como se reciclan como ideas para que los microservicios funcionen sin que sea un dolor de cabeza de una partición y una cantidad de interacciones, no.
+Student13: El cliente tiene que ver el sistema y el sistema es uno solo.
+Student13: Por detrás es donde nosotros tenemos todos los beneficios de esa partición, pero tenemos que parchar o quitar o solucionar o esconder pues todos los maleficios que también trae para ti un sistema.
+Student13: Es
+Student26: Exacto.
+Student26: Sí, claro.
+Student26: Por cada por cada slide que uno le agregue a esto, o sea,
+Student13: eso.
+Student26: cada microservicio tiene que haber una pieza de control, ¿cierto?
+Student26: Y en la medida en la que aquí, aquí, por ejemplo, se ve en esta arquitectura tipo estrella, pues que simplemente es como uno la grafica, pero cada que uno agrega un nodo, realmente la complejidad aumenta exponencialmente.
+Student26: Esto hasta tiene una ecuación que no la pusimos acá,
+Student13: Hm.
+Student26: pero realmente en la medida que usted vaya partiendo la complejidad se se va incrementando y es exponencial, no es lineal porque un nuevo nodo dependiendo de las interacciones con el resto de microservicios, pues va anexando por cada nodo las conexiones y las interacciones entre microservicios.
+Student26: Sí, aquí en estado lo que yo quería mostrar era que en este aquí nos faltó de pronto que el ingreso es al gateway, pero aquí tenemos en la documentación que simplemente el cliente le va al gateway, que fue lo que les explicó eh Student13.
+Student26: La puerta de entrada es el gateway.
+Student26: Y ustedes podrán decir, bueno, si la puerta entrada del gateway y si yo hago una simulación de caída en este gateway, ¿qué pasa?
+Student26: Pues la verdad sí.
+Student26: O sea, el gateway es un punto de falle y esto lo hablamos y y el chiste del profe en algún momento que me pareció muy bacano es pues entonces, ¿qué hacemos?
+Student26: Pues clúster para todo.
+Student26: Nos toca de alguna manera escalar este gateway, que podamos tener algunas transparencias con el gateway para que esto no pase, porque si se cae el gateway, vamos a restaurarlo.
+Student26: Pero, ¿qué pasa si se cae, por ejemplo, inclusive va a tumbar Irica, que es el servicio que les estaba diciendo
+00:50:00
+Student13: Igual, igual yo sí quiero dar como una idea ahí clara y es que si se cae el gateway,
+Student26: Student13?
+Student13: hay una cosa muy bondadosa de los microservicios y es que se cae el gateway, ¿qué pasó?
+Student13: No podemos entrar, no hay autenticación, no hay enrutamiento a los servicios, pero quien ya estaba ahí montado, quien estaba ya en un medio de un pago, ese sigue tranquilo ya.
+Student13: llegó, ya está enrutado, ya está autenticado.
+Student26: Ah.
+Student13: Ahí, por ejemplo, hay una bondad muy grande de los microservicios porque es que el gway se cayó, no hay nuevos clientes, pero los que están en un proceso que imagínense un banco, por ejemplo, que esté en medio de un pago y que el pago quede cortado a la mitad,
+Student13: porque como tenemos un monolito, se cayó el gatewayight y se cayó todo, pero en un microservicio se cae el gateway, pero quien ya está en un proceso sigue en su proceso.
+Student13: Esa parte me parece que sigue siendo bondadosa.
+Student26: Claro, eso es básicamente en este flujo, por ejemplo, que Yeah.
+Student26: cuando el cliente hace la petición al gateway y asumamos que se cayó ya cuando la petición pasó, digamos, a pedidos, ¿cierto?
+Student26: El gateway se cayó, pero la petición va a pedidos.
+Student26: Todos estas estas estructuras o microservicios, cada uno tiene su control interno.
+Student26: Entonces, pues pedidos va a ser apenas se termine el gateway esté caído, esa transacción va a pasar a pagos automáticamente ya pues cuando esté completado de acuerdo a la lógica de negocio.
+Student26: Y si tiene ya que avanzar aquí a notificaciones a inventario por Cafca, pues ella pasa así el gateway esté caído.
+Student26: Eso es lo que lo que lo que quiere decir Student13 con el tema de de que hay una bondad de alguna manera.
+Student26: Eh, bueno, y también pues básicamente por la implementación ASID de las transacciones, que ya ya digamos es un es un tema un poquitico más eh más más denso que no no lo alcanzamos a tocar, pero básicamente es es una transacción,
+Student26: o se hace toda o no se hace ninguna, ¿cierto?
+Student26: Y si ya arrancó, pues generalmente todos los controles, microservicios y software que permite eh Spring Cloud, que es un básicamente Spring Cloud es una colección de de microservicios y y software que permite hacer el control de todo este tipo de arquitectura.
+Student26: Eh, ella simplemente sale sale y se va, la termina,
+Student13: Ayud.
+Student26: ¿cierto?
+Student26: Eh, volviendo a lo que decía del gateway, eh si el gateway se cae, recuerde que también el gateway se puede implementar transparencias.
+Student13: Ah.
+Student26: Aquí podemos tener eh simplemente pues una una un escalamiento vertical eh perdón, horizontal, o sea, si tenemos un solo gateway y se cae, pues se cayó todo.
+Student26: Entonces, lo que hacemos es ponemos réplicas de de varios eh gateway.
+Student26: Este es un reverse proxy.
+Student26: Este no es un proxy de cliente, sino de servidor, que es ese se le llama reverse proxy.
+Student26: Esto lo vimos en en la clase.
+Student26: Eh, ah, se me olvidó poner el link, pero esto lo vimos en la clase.
+Student26: ¿Y cómo lo escalamos?
+Student26: Pues ponemos varios.
+Student26: Ponemos varios.
+Student26: Se cayó uno, pues sigue otro proxy y así ya no se ya no se nos cae el sistema, que realmente los proxis son son eh puntos de fallo muy muy muy memorables en en los sistemas.
+Student13: Bueno,
+Student26: Vale.
+Student13: avanzamos con otro de los servicios.
+Student26: Sí, vamos con otro microservicio.
+Student26: Student13 eh Urica,
+Student13: Listo.
+Student26: si quieres eh abondamos un poquitico en Eurica,
+Student13: Pues
+Student26: que el primer paso era el gateway, que ya más o menos creo que todos lo entendemos.
+Student26: Antes de que continúes,
+Student13: sí.
+Student26: termino termino el gateway, ¿cierto?, que es un reverse proxy,
+Student13: Ok.
+Student26: ¿cierto?
+Student26: Eh, estos son los servicios de spring eh, que sobre los que generalmente corre.
+Student26: Eh, eso es en cuanto a Spring, pero hay muchas maneras de implementar pues un gateway.
+Student26: Spring funciona sobre sobre Spring Boot y sobre Java, ¿cierto?
+Student26: Y eso tiene pues unas un administrador de paquetes que se llama gradle, pero hay muchas tecnologías que se pueden implementar para hacer eh gateways, ¿cierto?
+Student26: ¿Qué pasa si falla?
+Student26: Esto es un punto de fallo potencial.
+Student26: Si se cae, pues nadie entra desde afuera.
+Student26: Ya lo que dijo Student13.
+Student26: Y estos son reverse proxy, ¿cierto?
+Student26: Ah, aquí está en la clase 11 hablamos de él, ¿cierto?
+Student26: Transparencia de ubicación y replicación, ¿cierto?
+Student26: El típico puerto es el 8080. Casi siempre esto abre sobre el 8080, que es el como el más común.
+Student26: Uno ve este puerto 8080 dice, "No, esto es un servicio web, ¿cierto? Esta es la dependencia.
+Student26: Ya pasamos al servicio de que es el service discovery que ya IP leció bastantico a esto.
+Student13: Bueno, yardo creo que es otro punto crítico, crítico, complicado donde no esté, porque tengamos en cuenta algo,
+Student26: Hm.
+Student13: los servicios nosotros no estamos teniendo un componente que es un servicio que se relaciona con otro componente que es un servicio, con otro componente, ¿no?
+00:55:00
+Student13: Nosotros lo que tenemos es una cantidad de réplicas aquí mandando peticiones a una cantidad distinta de réplicas acá que escaló porque habían hubo un crecimiento en la necesidad, por ejemplo, sí, de de notificaciones o en la en la cantidad que
+Student13: de, ¿qué digo yo?
+Student13: De de peticiones a la base de datos del inventario para que se generen nuevos recursos.
+Student13: Entonces, eso es escalamientos verticales o esa elasticidad horizontal que se pueda dar hace que se requiera como un control maestro, un cerebro que mantenga todo el tiempo como si fuera un controlador de tráfico,
+Student13: el inventario de los servicios que están corriendo, cuáles son las instancias o pues las repeticiones de estos servicios al mismo tiempo y que los mantenga monitoreados.
+Student13: tú estás funcionando, tú existes todavía.
+Student13: Y eso es lo que hace Eureca o Yureka.
+Student13: Yurica lo que hace es que en la nube o con contenedores, pues que las réplicas cuando nazcan, cuando mueran, cuando cambien de IP, porque también pasa que cambien de IP, pues ellas tengan que presentarse a Eureca y decirle,
+Student13: "Eureca, yo estoy aquí, yo existo, esta es mi IP, tenme en cuenta." ¿Cierto?
+Student13: Y entonces en vez de yo estar metiendo direcciones IP quemadas en un código, pues la idea es que cada réplica venga y le diga al arrancar Eureca, aquí estoy con estas condiciones.
+Student13: Y Eureca ya sabe.
+Student13: Listo.
+Student13: Entonces, si me llega una petición para mandar a pues a un cliente allá a ese servicio, yo lo puedo mandar a esa instancia de ese servicio con esa dirección IP, pero ella tiene que estar muy segura de que eso existe porque entonces no vamos a mandar clientes a puntos muertos,
+Student13: ¿cierto?
+Student13: Hay direcciones IPs que no funcionan, que no están corriendo y ahí es cuando viene algo llamado el pulso de corazón o el heartbeat.
+Student13: Entonces, lo que hace eh pues lo que hace URECA es que cada tiempo cada tiempo periódico, por lo general es cada 30 segundos, los clientes consultan el registro eh y el EURECA
+Student26: Mhm.
+Student13: le manda al a los servicios, a cada uno de ellos, pero no específicamente el servicio, sino a la instancia, cada instancia de cada servicio le manda un pulso, le dice como estás ahí y el servicio tiene que responder.
+Student13: Cuando responden ahí, eh, Eureca dice, "Todavía existe, todavía te puedo mandar clientes, todavía puedo enrutarte para allá. Tu dirección IP es funcional.
+Student13: Si en algún momento esa de Hardbit se pues no llega, yo mando un pulso y no tengo respuesta, pues Eureca tiene una lógica específica para cerrar la puerta hacia ese recurso.
+Student13: Entonces si una réplica, por ejemplo, se muere, Eureca espera 90 segundos sin renovar antes de expulsarla.
+Student13: Por ejemplo, manda el primer pulso y no llegó nada.
+Student13: Empieza en los 90 segundos.
+Student13: Segundo pulso, no devolvió nada, van 30 segundos.
+Student13: A los 60 segundos manda un tercer pulso, no pasó nada.
+Student13: Y a los 90 segundos manda un pulso y no le respondieron.
+Student13: En ese momento se vence algo llamado como el list o es como el contrato, que el contrato es si tú me respondes, yo te mando yo te enruto peticiones, pero si tú no me respondes, yo no te puedo enrutar peticiones.
+Student26: Exacto.
+Student13: Y si de golpe muchas instancias dejan de renovar su su contrato por una falla de red, pues Eureca se monta en una en una situación de autopreservación, ¿cierto?
+Student13: y lo que hace es que deja de expulsar a los a los servicios y prefiere anunciar que se murió ese servicio, que el servicio no está disponible.
+Student13: Pero entonces lo que nos permite Ureca es decirle al cliente, pues primero que no le aparezca error t ta ta ta, eh, cierto, el 505, lo que sea, sino que al cliente se le diga este servicio no está disponible en este momento porque
+Student13: lo podemos enrutar a unas páginas estáticas o devolverlo a la página anterior, pues, o al servicio anterior y que el cliente siga siendo funcional dentro del sistema y no que llegue a un punto muerto en donde quede embalado.
+Student13: Eso es lo que pasa con con EREC, es el controlador inteligente para que una caída de red, una caída de un servicio específico no haga que el cliente quede por fuera de lo pues del sistema o que quede en un punto muerto.
+Student26: Exacto.
+Student13: Sería eso.
+Student26: Voy a agregar un poquitico, Student13, si me permite.
+Student13: Dale.
+Student26: En el curso hablamos de un binder, ¿cierto?
+Student26: En las clases 12 y 16 hablábamos del binder,
+Student13: el
+Student26: ¿cierto?
+Student26: Con un leas.
+Student26: Eik binder global, ¿cierto?
+01:00:00
+Student26: Tiene un registro RMI, ¿cierto?
+Student26: Y un y un por muffin, ¿cierto?
+Student26: ¿Qué ocurre para la para la el ejemplo práctico que está hablando Student13 en este momento?
+Student13: Mhm.
+Student26: Hicimos esta este simuladorcito.
+Student26: El primer hardbeit a los cer segundos, digamos, es el tiempo cero.
+Student26: A los 30 segundos lo renueva.
+Student26: ¿Qué quiere decir?
+Student26: Mira que Rica está acá en el medio.
+Student26: Aquí en la en la presentación anterior el App Gateway estaba en el medio y era al revés.
+Student26: Del Gateway salía para todos.
+Student26: Aquí es al revés.
+Student26: Este se tiene que reportar con Eurica, ¿cierto?
+Student26: Eurica.
+Student26: Póngalo como el como el el supervisor.
+Student26: Ah, repórtese me cada 30 segundos, señor.
+Student26: ¿Cierto?
+Student26: Entonces, pedido se le está reportando usuarios.
+Student26: ¿Qué pasa si usted a los 60 segundos no se reporta los 30 y se reporta los 60?
+Student26: Pues el el supervisor dice, "Hm, este muchacho, ¿dónde está? Está jugando está jugando Fortnite en el celular." ¿Qué pasa?
+Student26: A los 70 segundos asumamos que se cayó el servicio, pero Yurica no sabe, se cayó.
+Student13: 900
+Student26: ¿Qué puede ocurrir acá?
+Student26: Pues hay clientes que pueden fallar, ¿cierto?
+Student26: Y puede entrar en proceso de reintentar sin que Rica se dé cuenta, pues porque es cada es un pin cada 30 segundos.
+Student26: A los 90, ¿qué pasó?
+Student26: A los 90 se cayó.
+Student13: Al
+Student26: No tenemos eh respuesta, pero Eurica ya empieza como en en un modo de de self preservation, ¿cierto?
+Student26: En es un segundo estado en el que venga, este señor está como caído, voy a seguir lo monitoreando.
+Student26: ¿Y qué pasa ya los 150 segundos, ¿cierto?
+Student26: Pasaron 90 segundos desde el último heartbit, o sea, desde que se me reportó aquí a los 60. ¿Qué pasó, Eurica?
+Student26: ¿Qué dice?
+Student26: Este señor no está funcionando, entonces se me va para la casa, me colabora con la salida señor y entra en un modo self preservation, como bueno, este señor está caído, lo expulso.
+Student26: Eso no soluciona el problema, pero obviamente al menos ya se va el sistema, ya sabe que uy, hay un servicio que está caído.
+Student26: Eh, hay otro servicio que es el circuit breaker, que es precisamente lo que hace.
+Student26: Hay un servicio caído de Circuit Breaker, lo saca, ¿cierto?
+Student26: Entonces, esto no lo saca eh Irrica, es el Circuit Breaker el que lo el que lo saca.
+Student26: Entonces, Irrica manda la notificación Circuit Breaker de que hay un servicio que se cayó y el Circuit Breaker se encarga.
+Student26: Ya, esto es un nosotros tenemos aquí también una partecita donde hablamos de esto.
+Student26: Es todo un servicio.
+Student26: No sé si vamos a alcanzar a llegar, pero eh esto es lo que hace.
+Student26: Entonces, aquí está la simulación de más o menos qué es lo que está haciendo cierto.
+Student26: Aquí tenemos de hecho un simulador de circuit breaker.
+Student26: Creo que podríamos si quiere PIP pasar acá eh como para que tengamos presente que qué es
+Student13: Ah, bueno,
+Student26: el circuit breaker que está ocurriendo entre todos los microservicios en la mitad, que es otro sistema de
+Student13: igual, por ejemplo,
+Student26: control.
+Student13: el circuit, sí, el circuit breaker, que quién es el que realmente genera esa ruptura.
+Student13: Pues el circuit breaker tiene pues que en este caso pues para Spring Cloud se llama Resilience 4J, ¿cierto?
+Student13: Es el circuit breaker específico que que nos brinda Spring como
+Student26: Mm.
+Student26: O sea, Resilence for J es la librería sobre la cual está construida.
+Student13: como complemento.
+Student26: Qué pena te te cierto,
+Student13: Es
+Student26: porque es de nuevo Spring es simplemente una colección de servicios que se generaron sobre
+Student13: Dale.
+Student13: Sí.
+Student26: Java y la tecnología base sobre eso es resilience 4J.
+Student26: ¿Okay?
+Student26: Eso ya ya puede
+Student13: Y esa librería pues es una librería de tolerancia a fallo,
+Student26: continuar.
+Student13: ¿cierto?
+Student13: Y pues la idea es que envuelva llamadas remotas con es con estos elementos, pues el circuit breaker, también hay uno que se llama retry, que es para volver a intentar un time limiter que limite el tiempo, el rate limiter que que limite cuántas peticiones puedan haber.
+Student13: Claro, ya es la parte física o la parte lógica del funcionamiento de pues de del enrutamiento de los clientes.
+Student13: Cuando yo voy a enrutar, pues, ¿cuántos clientes quiero que lleguen al tiempo?
+Student13: ¿Cuánto tiempo se debe demorar pues en un cliente en llegar?
+Student13: O si se cae un sistema, yo cómo lo voy a cortar.
+Student13: Entonces hay una máquina de estados interna que es la lógica que vamos a mostrar acá.
+Student13: Y esos tres estados que son cerrado,
+Student26: Mhm.
+Student13: abierto y el semiabierto o half open pues sería dependiendo de la lógica que se vaya dando, ¿cierto?
+Student13: Entonces el cerrado nos mide una tasa de error eh en la ventana, pues que podemos ver aquí que es como una ventana deslizante.
+Student13: Entonces, si tenemos llamadas exitosas al servicio, pues el el servicio va a estar cerrado.
+Student13: Cerrado quiere decir que el puente como el camino, como el cortocircuito,
+Student26: Mm.
+Student13: se está dando,
+Student26: O sea,
+Student13: está pasando la información.
+Student26: al revés se sobreentiende al revés.
+Student26: Eso, eso hay que aclararlo.
+Student26: Eso es como el puente cuando está cerrado.
+Student26: un circuito eléctrico que está cerrado y quiere decir que realmente la corriente está pasando.
+01:05:00
+Student13: Claro.
+Student13: Entonces, tenemos un camino cerrado, tenemos un camino que no está abierto y y ahí es donde funciona todo bien y eso no hay ningún problema.
+Student13: Si si los llamados van pasando pasando, pues los clientes van llegando y el sistema no tiene por qué caerse o por el circuit breaker no tiene por qué alarmarse.
+Student13: Ahora bien, llegó una primera llamada negativa como o o un rechazo o un cliente que no logra llegar al sistema.
+Student13: Entonces, en ese momento, el Circuit Breaker empieza a decir, "Yo tengo una tasa de fallo." Esta tasa de fallo la vamos a medir en una cantidad de
+Student13: intentos.
+Student13: Esa cantidad de intentos nosotros la tenemos definidos como seis intentos en este momento, pero si en algún momento llegamos y bueno, esto es una opción, pero pues casi siempre se trabaja que al 50%.
+Student13: Si el 50% de los llamados son fallidos, en ese momento o en cualquier momento donde el 50% de los llamados entre los que llevemos de seis, entonces vamos a abrir el circuito.
+Student13: ¿Qué significa abrir el circuito?
+Student13: pues que se abrió el puente y ahí no pasa nadie.
+Student13: Circuit Breaker no va a mandar a nadie.
+Student13: El caso es que yo puedo seguir intentando mandar, intentando hacer llamados, pero ¿qué nos dice?
+Student13: No sale, hay un fallback, dice pago pendiente, pero después nos pide que hagamos un tiempo de espera.
+Student13: El tiempo de espera es simplemente darle un tiempo al servicio para que reciba de nuevo, para que esté otra vez en un estado alto.
+Student13: Y eso pues lo define con Cafka, ¿cierto?
+Student13: Lo definimos con Eureca, perdón, es que con Kafca.
+Student13: La cosa es que cuando pasa ese tiempo,
+Student26: Mhm.
+Student13: pues él no vuelve a estar cerrado porque él todavía tiene que probar si sí funcionó ese tiempo de espera.
+Student13: Entonces, va a quedar en semiabierto y ahí es donde empieza con unas llamadas de prueba.
+Student13: Esas llamadas de prueba pues es volver a mirar si pasan los eh si pasan las peticiones.
+Student13: Entonces, ya después de un tiempo de espera que ya la lo acabamos de dar, ya le pido a Student26 que vuelva a intente darle a las llamadas, llamadas exitosas, por ejemplo, puede ser.
+Student13: Entonces va una prueba, él hace una prueba y fue exitosa, falta una, hace una segunda prueba y en ese momento si las si las dos pruebas son exitosas, vuelve y cierra el circuito y arrancamos de nuevo como si no hubiera pasado nada.
+Student13: Esta lógica de tres estados nos permite tener un estado positivo, un estado negativo que se valida al 50% y un estado de prueba después de un tiempo de espera.
+Student13: Esa sería la lógica del Circuit Breaker que se implementa por lo general con esta librería Resilience for J que pues también tiene otros sistemas, otros servicios, como les dije, de retra, de limitación de tiempo, de limitación de cantidad de personas que puedan entrar y bueno,
+Student13: así otros más.
+Student26: Sí, sí, realmente ir más a fondo pues con la librería no no tiene, digamos, no está fuera del scope de la presentación, pero en sí es un circuito que tiene una lógica de negocio y que si hay unos microservicios que están
+Student26: fallando, pues lo corta para prevenir de que se caiga todo el clúster.
+Student26: Básicamente esa es la tarea de este Circuit Breaker, que es el nombre del del servicio de Spring Club.
+Student26: Eh, y está basado sobre Resilience 4J, que esto space.
+Student26: Eh, básicamente aquí está toda la configuración, simplemente eso es un archivo y usted dice, pues lo puede configurar cuántas veces, cuánto espera el failor rate threstal, que es el mismo ejemplo que hicimos de 50, ¿cierto?
+Student26: y permitir el número de llamadas cuando esté en la mitad de abierto tres, ¿cierto?
+Student26: Este es el estado como por ejemplo de yo hice una similitud de esto pues con el tema de de la novia o el novio.
+Student26: Usted está bien, usted se porta bien y bien.
+Student26: tiene un par de llamadas fallidas y bueno, aquí le cerraron los servicios.
+Student26: Se dice, "No, espérenme un tiempito, yo cambio, yo mejoro." Y entonces queda estado semiabierto como,
+Student26: "Bueno, hágame pues algo positivo, papito." Bien.
+Student26: Pero si usted vuelve y falla, entonces volvemos de nuevo a la posición como que no, señor, usted no me ha cambiado, entonces queda abierto.
+Student26: Pero si usted sigue haciendo como ven, bien, estamos bien.
+Student26: El semiabierto pasa nuevamente a a cerrar.
+Student26: Listo, hago un check.
+Student26: Nos quedan unos 8 minuticos, obviamente no nos va a alcanzar el tiempo para la cantidad de servicios.
+Student26: Eh, nos hubiera gustado.
+Student26: Yo asumí de hecho que antes nos íbamos a quedar cortos y creo que nos quedamos cortos de tiempo porque los servicios, ¿cómo estamos aquí de cheque?
+Student26: Eh, señores, señoras, compañeros.
+Student26: Bien.
+Student26: Bueno, ¿hay
+Student13: Yo creo yao que podemos generar como como un proceso rápido para ver si
+Student26: al
+01:10:00
+Student13: pasamos al menos estos servicios.
+Student13: el Open Fine, el Kafka, el Sipkining, ese el config server que me parece interesante,
+Student26: listo,
+Student13: son servicios como más secundarios pero
+Student26: listo, listo.
+Student13: importantes.
+Student26: Aquí podemos, por ejemplo, config server.
+Student26: Sí, así muy rapidito y te le cedo la
+Student13: Sí, el config server es pues un servidor, es tener como un un servicio,
+Student26: palabra.
+Student13: un microservicio específico eh en archivos pues punyan yano que lo que nos permitan es yo poder cambiar la configuración específica de mi aplicativo sin tener que traer todo el aplicativo que que se caiga el
+Student13: aplicativo o el microservicio que tengamos funcionando y todas sus instancias y para poder modificarlo y subir.
+Student13: Entonces, yo lo que hago es simplemente hacer una notificación.
+Student13: Así notifico.
+Student13: Al cambiar dentro de Git, eh, cambio uno de los archivos y puedo lo que lo que hace es que cambia parámetros específicos y en el momento en que hago un push o como esté mi sistema automatizado,
+Student13: yo puedo generar una notificación a través de este config server y esa notificación le notifica las los nuevos parámetros sobre los cuales estamos trabajando.
+Student13: Por ejemplo, yo antes en un monolito yo tenía que yo tenía que ir al código y cambiar dentro de dentro del monolito el código.
+Student13: Si por ejemplo el nuevo la nueva tasa de pues de cambio de la divisa para el pago eh era 4000 pesos y no 3500, pues ahora lo que hago es que tengo es un parámetro dentro de un archivo llano.
+Student13: cambio el parámetro y al guardar y hacer como un push lo que hace es que llega una notificación que le notifica todos los servicios que estamos cambiando de 3500 a 4000 pesos sin que los servicios se caigan, sin que los servicios tengan que estar sacando clientes o que los clientes no puedan
+Student13: acceder a ellos.
+Student13: Entonces, eso nos permite generar configuraciones mucho más rápidas y que nos y que sean indoloras.
+Student13: No hay dolor ahí, no hay cliente perdido, no hay persona sacada del servicio o del flujo de los servicios en general.
+Student13: Y pues lo que hacemos con eh con con Spring Cloud Config, pues que realmente es el servicio, es que eh no falle el sistema al tratar de configurar, al tratar de cambiar configuraciones.
+Student13: Es eso.
+Student13: No sé si pasamos a otro rapidito a ver si podemos
+Student26: Sí, sí.
+Student13: avanzar.
+Student26: Pues básicamente open fight este es sencillito.
+Student26: Este es un un cliente HTTP declarativo.
+Student26: Básicamente generalmente cuando usted va a hacer una petición a un cliente externo, usted tiene que iniciar un un una petición al servicio y tener unas configuraciones y controlar todas las peticiones asíncronas o si son síncronas, pero usted tiene que tener todo,
+Student26: digamos, como un set de configuración para hacer eh esa petición.
+Student26: ¿Qué hace Open File?
+Student26: pues simplemente lo lo que te permite es como configurar un servicio en el mismo código, es creas un cliente, ¿cierto?
+Student26: Y aquí simplemente, ¿qué qué es lo que estás haciendo?
+Student26: Pues simplemente lo llamo.
+Student26: Así de simple.
+Student26: Se declara una interfaz, ¿cierto?
+Student26: Y se genera un proxy dinámico, que es un stop de RPC, ¿cierto?
+Student26: Eh, el Spring Cloud, el lo balancer de Spring Cloud, ¿cierto?
+Student26: Elige la réplica con un round robin o un random.
+Student26: No sé si se acuerdan ustedes en sistemas operativos que vimos este algoritmo de Round Rabin, que es básicamente como se están asignando recursos a los procesos.
+Student26: También pasa lo mismo con con los servicios, ¿cierto?
+Student26: Eh, yo creo que hay unos servicios de pronto un poco más más bacanos o algo como de pronto un poco más como por ejemplo este servicio de Cafca.
+Student26: Eh, no sé, Student13, si si querés hacer alguna aclaración de
+Student13: Sí, pues Cafka, Cafka lo que nos permite es desacoplar en tiempo los servicios.
+Student26: Sí.
+Student13: Claro, yo yo tengo que tener entre servicios y es una comunicación directa, tengo que tener los dos servicios corriendo, los dos servicios pendientes.
+Student13: Este servicio tiene que mandar y el mismo momento y en el mismo momento que manda una petición, una notificación, alguna información, el otro lo tiene que recibir, ¿cierto?
+Student13: Eso es bastante complejo cuando estamos trabajando con servicios que se caen, que pueden estar en diferentes lugares, en cierto, en diferentes nubes, en una puede estar en AWS, la otra en Google Cloud.
+Student13: Porque no necesariamente estos servicios son pues están todos en el mismo lado.
+Student13: H pues podría no podrían no estarlo.
+Student13: Entonces viene una solución llamada Cafca, que lo que me genera es un elemento intermedio e o un lock, como lo dice acá, un lock persistente en donde yo hago una notificación y lo que queda es el tiquete, queda un papelito que queda guardada la información y el otro viene y la revisa cuando pueda.
+01:15:00
+Student13: Cafka nos permite,
+Student26: Exacto.
+Student13: sí, nos permite hacer eh eventos, ¿cierto?
+Student13: Es como un mesero que simplemente pega una comanda, pedido creado o por ejemplo eh sí, envío de de pago,
+Student26: M.
+Student13: de información de pago y lo y queda ahí en Caf y cuando el otro pide sus notificaciones, cuando Pagos pide sus notificaciones, se las llevan y queda notificado de todo lo que con tiempo atrás había estado necesitando hacer.
+Student13: Hay microservicios que no necesariamente son expuestos al cliente.
+Student13: Hay microservicios de procesamiento, por ejemplo, como ir a una base de datos y revisar o comparar información para entregar la información.
+Student13: Entonces, si esa base de datos se cae y, por ejemplo, pagos está todo el tiempo diciendo, "Yo ya pagué, yo ya pagué, yo ya pagué, yo ya pagué, usted tiene que Y ese otro servicio tiene que estar recibiendo esa información.
+Student13: Si KFC no estuviera en medio, al momento de que el otro servicio se caiga, pues yo ya pagué, yo ya pagué y a dónde queda esa información, esa información se pierde.
+Student13: Entonces hay disparidades en las bases de datos, que es lo que habíamos hablado, la persistencia de los datos y pues la integridad de los datos se puede ver comprometida si un servicio se cae y no hay algo intermedio como Cafca que retenga la información y que haga que no se
+Student13: pierdan esos pues esas peticiones.
+Student13: Sería
+Student26: Exacto.
+Student26: Cafka y y Rabbit MQ, pues son soluciones diseñadas para este tipo.
+Student13: eso.
+Student26: Este Cafka es editor suscriptor, como lo pueden ver de pronto en esta animación.
+Student26: Esta gente se nos suscribía a CAPCA y Kafka está enviando notificaciones.
+Student26: Como dice Student13, es el mesero este que toma la orden.
+Student26: Y una de las de los principios es que el mesero le va a garantizar de que ese mensaje le va a llegar al cocinero, ¿cierto?
+Student26: si él tiene que recoger otros pedos o algo, pero el mensaje llega.
+Student26: Eso es básicamente uno de los principios, las filosofías de CAPCA y estos servicios de de mensajería en cola, ¿cierto?
+Student26: y es tipo editor, suscriptor.
+Student26: Aquí, como podemos ver en la documentación, hablamos de broker.
+Student26: Esto es un broker, lo vimos en las clases, clases eh aquí en las 13:16 que hablamos pues del de acoplamiento y editor suscriptor, pero este KCK funciona de broker y en el mismo Spring Cloud Stream que hace este servicio abstrae el broker,
+Student26: inclusive le permite usted cambiar de una tecnología a otra de Kafka a Rabit MQ.
+Student26: vaya hágalo manual y verá como cómo le cuesta.
+Student26: Pero entonces este servicio, por ejemplo, para nuestro ejemplo y por ejemplo para nuestro ejemplo,
+Student13: H
+Student26: para nuestro ejemplo, digamos pedidos cuando ya está listo, cuando ya lo hizo, le manda la notificación a Cafka para que Cafka vaya y notifique a inventario, para que notifique a notificaciones y a la analítica.
+Student26: Pues en este caso la telemetría.
+Student26: Ah, yo creo, compañeros y profesor que dejamos la presentación ahí porque realmente es muy extensa y hay muchos microservicios y tratamos como de sintetizarlas lo más que pudimos.
+Student26: Eh, y yo creo que es un buen punto como para que la podamos dejar ahí.
+Student26: No sé, Student13, si vos querrás anexar algo más, agregar algo más a la
+Student13: Pues más que eso,
+Student26: presentación.
+Student13: simplemente es dejar dos claridades.
+Student13: Pues la primera es, los microservicios no son una solución perfecta, son una solución costosa.
+Student13: Es una solución que realmente debe ser una decisión consciente del equipo.
+Student13: Es difícil de manejar, de de ser mantenimiento.
+Student13: Eh, pero también nos da muchas bondades en temas de flexibilizar un sistema que puede requerirlo, ¿cierto?
+Student13: para sistemas más complejos es casi que yo diría que una obligación en muchos momentos tener servicios aparte con computación aparte con base de datos aparte.
+Student13: Entonces,
+Teacher: Vamos.
+Student13: yo lo que quiero es que hagamos esa diferenciación consciente entre si de
+Student26: M.
+Student13: entre pensar que la diferenciación o la división de de servicios es siempre buena y que es una opción de muchas.
+Student13: Yo creería que esta idea de que es una opción de muchas que nos sirve para casos específicos es la mejor idea que nos podemos llevar el día de hoy.
+Student26: Que sí, compañero.
+Student26: Muchísimas gracias.
+Student26: Eh, anotaciones, comentarios, sugerencias, dudas, reclamos, molestias, PQRS está la sección, compañeros.
+Student26: Unos dos minuticos si alguien quiere anexar algo antes de que el profesor nos dé chancla con el feedback.
+Student26: Bueno, listo.
+Student26: Entonces, profesor, la damos por terminado.
+Student26: Eh, ya.
+Student26: Eh, por favor
+01:20:00
+Teacher: Bueno,
+Student26: continúe.
+Teacher: eh no sé qué pasó aquí con la cámara.
+Teacher: Mira, no me ven.
+Student13: Profe, está muy lector.
+Teacher: Sí, estoy detrás de tanto conocimiento.
+Student26: Aquí está.
+Teacher: Detrás.
+Teacher: Estoy detrás del conocimiento.
+Teacher: ¿Cómo?
+Student26: Está detrás de la estantería.
+Teacher: ¿Cómo?
+Teacher: No, no, no sé por qué no me está abriendo la cámara, pero bueno, no pasa nada.
+Teacher: E pues jóvenes, el tema está bien.
+Teacher: Eh lo digamos que lo abordaron de una manera novedosa, distinta.
+Teacher: Espero que los compañeros la hayan aprovechado, disfrutado o eh lo tomen como referencia para un posible eh exposición.
+Teacher: No, no todas las exposiciones tienen que ser así tan leídas o tan de frente, sino pues la idea es como compartir el conocimiento que se tiene y bueno, este modo foro pues es bastante novedoso.
+Teacher: ¿Listo?
+Teacher: eh o digámoslo así una exposición, una charla cooperativa eh No sé qué tanto les faltó, pues en diapositiva les faltó más de la mitad, pero pues no sé, creo que lo que veo ahí en el en el en el material
+Teacher: eh como que hablaron o siguieron mostrando componente por componente, pero ya hablaron, digamos, digámoslo de manera general.
+Teacher: Y una de las cosas pues que quiero decirles sobre el tema de microservicios es que es una arquitectura más.
+Teacher: ¿Listo?
+Teacher: Pero para lograr esa arquitectura, además de todos estos componentes que hablaron los compañeros, también hay que tener en cuenta que eh hay una serie de patrones que se tienen que cumplir o que deben cumplirse para lograr la arquitectura de microservicios.
+Teacher: Eh, el por ejemplo el Eureca, eso se llama Service Discovery.
+Teacher: Eureca es la solución de de Spring Cloud, pero existen múltiples opciones que podemos utilizar para el service discovery.
+Teacher: Eh, el el config server es otro patrón de diseño que tiene que ver con con descentralizar la configuración o mejor dicho centralizar la configuración y quitarla de los microservicios.
+Teacher: O sea, que cada servicio, normalmente nosotros necesitamos algunos parámetros para iniciar, pues la idea es saquémoslo a un componente independiente, de tal manera que si tengo que hacer un ajuste en uno o múltiples servicios, lo hago en un solo lugar y no tengo que entrar a modificar múltiples servicios de manera
+Teacher: simultánea.
+Teacher: patrón como el API Gateway que que estuvieron hablando ahí,
+Student26: Oh.
+Teacher: patrón como el Circuit Breaker, Load Balancer, todos estos son elementos adicionales que tenemos que tener en cuenta al momento de trabajar con con microservicios.
+Teacher: eh y el y la característica o el patrón del single database por o una base de datos independiente por cada servicio.
+Teacher: Creo que por ahí le alcanzaron a a comentar cuando estaban mostrando eh la diferencia entre monolito y y microservicio, pero eso es también otro de los de los criterios para poder identificar o para poder decir,
+Student13: Ok.
+Teacher: estoy trabajando en microservicios y es que yo debo tener por cada servicio una base de datos independientes.
+Teacher: Y si yo hago toda esta explosión del monolito a microservicios, pero al final estoy conectado a una sola base de datos, pues estoy básicamente en un en un monolito,
+Student26: Oh.
+Teacher: en un monolito modular con mucho esfuerzo de de código, ¿cierto?
+Student13: Una cosita, le puedo Sí,
+Teacher: Dale,
+Student13: que es importante ahí el de esa idea y es que claro,
+Teacher: dime.
+Student13: yo tengo que tener la capacidad, no sé si lo alcanzamos a decir, no sé si lo dijo ya antes de mi llegada, qué pena con la llegada tarde, la verdad, pero uno tiene que tener la capacidad de poder extraer el servicio y poder conectar un otro servicio si uno
+Student13: quiere, ¿cierto?
+Teacher: Mhm.
+Student13: y esa y pues se tiene que llevar su base de datos incluida, tiene que tener tiene que estar como con la maleta empajada el microservicio para poder irse.
+Student13: Y la maleta no puede estar regada, los objetos ahí en la casa, en el monolito, ¿cierto?
+Student13: Entonces es es como la lógica, la base de datos, el backen y el front tienen que estar todos juntos y listos, empaquetados para ser desconectados en cualquier momento o conectados de nuevo.
+Teacher: y y y eso garantiza una característica muy importante que tienen los
+Student13: Yeah.
+Teacher: microservicios y es la independencia de codificación o la independencia de dominio, ¿cierto?
+Teacher: Cada microservicio tiene un dominio y cada dominio puede ser implementado con la mejor herramienta que nosotros tengamos.
+Teacher: No todo lo tenemos que hacer con Java, no todo lo tenemos que hacer con PuntoNed, no todo con Python.
+Teacher: Puede puede ser que el servicio de analítica que tenían ahí, pues eh la mejor herramienta que podían utilizar era Python para hacer análisis de datos.
+Teacher: Entonces, yo puedo hacer que mi solución o mi infraestructura tenga microservicios escritos en Python, pero que se comuniquen con los servicios que tengo escritos en Java y y el Appic Gateway.
+01:25:00
+Teacher: El Appic Gateway puede estar hecho en Java o puede estar eh en cualquier otra tecnología, ¿cierto?
+Teacher: El balanceador de carga lo podemos tener en Java, etcétera.
+Teacher: Y este pues como vieron en el en la clase o en la exposición de cubernetes y de contenedores, pues esto de los microservicios entra como muy en conjunto, entra como como parte de de la solución para para lograr esa esta
+Student26: Oh.
+Teacher: digámoslo así este despliegue funcional y de una manera un poco más efectiva de de nuestro servicio.
+Teacher: ¿Cierto?
+Teacher: una Sí,
+Student26: Es que nosotros íbamos primero antes de Kubernitis y nosotros íbamos a referenciar
+Teacher: claro,
+Student26: esos contenedores de alguna manera desde
+Teacher: exactamente.
+Student26: aquí.
+Teacher: Realmente eh digamos que el la secuencialidad de las exposiciones tenía pues un propósito.
+Teacher: Eh desafortunadamente pues se rompió, pero al menos la idea es de que el concepto quede un poco conectado con todo lo que lo que se
+Student26: H
+Teacher: había hablado en su momento.
+Teacher: Nada más como noticia o como propaganda, yo les dejé a ustedes ahí un una charla que estuve dando sobre
+Student26: una charla
+Teacher: arquitectura y si ustedes se dan cuenta todos estos conceptos que
+Student26: Hm.
+Teacher: que estamos hablando aquí desde el monolito que era el el escenario inicial y el y servicios como CQRS que estuvieron hablando los muchachos de Venourcing, eh elementos como Kafca, que lo estuvieron hablando aquí los compañeros con el tema de de
+Teacher: de de una de los componentes que podríamos agregar a los microservicios para quitar el acoplamiento que tenemos entre los diferentes servicios.
+Teacher: eh evitar ese esa necesidad de de cir que yo quiera conectarme con un servicio y el servicio no esté disponible.
+Teacher: Entonces, eh dejar de perder eh peticiones y dejarlas guardadas en un en un broker y que ese broker luego lo pueda tomar y pueda continuar con el proceso de manera sincrona.
+Teacher: Entonces, mire que son una serie de soluciones y la idea es de que con todo lo que logramos ver en este en este curso, intenten ver ese ese esa charla porque es una charla un poco de un nivel más
+Teacher: avanzado, no es para principiantes, es pensar más como arquitecto y no como desarrollador y ver que muchos de los conceptos que están allá o que yo toco en esa en esa charla, pues son los conceptos que yo quise que ustedes pudieran entender y más o menos tener
+Teacher: como un contexto claro de que de qué se trata y cómo lo podemos aprovechar.
+Teacher: Ahora, lo que queda de parte de ustedes es seguir aprendiendo, seguir profundizando.
+Teacher: Miren que esto no es algo de la materia de sistemas distribuidos para verlo solo en octavo semestre, es algo que está en en el día a día y es algo que y son una serie o muchos conceptos, muchas decisiones,
+Teacher: muchos elementos que se necesitan tener en cuenta para poder desarrollar una aplicación con calidad.
+Teacher: ¿Listo?
+Teacher: Jóvenes, eh hubiese querido darles la cara para para agradecerles pues toda la paciencia y el esfuerzo que hicieron todos ustedes con con este curso, un curso bastante eh aporreado por diferentes por diferentes elementos y
+Teacher: y pues nada, me me digamos que fue un gusto poderles compartir parte del conocimiento de lástima.
+Teacher: que el tiempo no nos dio para poder haber terminado de manera adecuada los últimos tres temas del tercer parcial, pero creo que que eh si logran ver el último video que les compartí y entienden algo o al menos pueden seguir la charla,
+Teacher: eh me doy por bien servido, me doy por porque lograron o se logró el objetivo de que cada uno de ustedes eh tenga una base de conocimiento para poder continuar con temas de arquitectura y con temas un poco más
+Teacher: avanzados, que es donde realmente los ingenieros de sistemas podemos ser más sutiles.
+Teacher: Yo sé que al principio les les dije eh el ingeniero de sistemas no está no es el programador o el menos no está pensado para ser el programador.
+Teacher: Eh, la lo ideal del ingeniero es que pueda dar generar soluciones, que pueda a partir de un problema intentar crear una solución completa y darle pues y resolverla el problema que se tiene.
+Teacher: Y eso es básicamente lo que quiero que cada uno de ustedes entienda de que salir ahorita en dos semestres, tres semestres, no sé cuánto les quede, eh, no es para buscar un puesto de programador, pues si si lo tienen bien y cogen experiencia,
+01:30:00
+Teacher: pero Yeah.
+Teacher: que realmente son útiles es en dar soluciones, en en coger todo ese conocimiento de estos 12 semestres que ustedes van a cursar y lograr en encerrarlo en una sol en una sola soluciones.
+Teacher: Aquí es pues una buena base de de lo que es los sistemas distribuidos como como base de la arquitectura, pero van a tener que seguir estudiando un poco más y trabajar un poco más en todos estos conceptos.
+Teacher: Los conceptos son transversales, las tecnologías son puntuales para para x eh lenguaje o o tema, pero los conceptos como tal sirven para todos los eh para todas las aplicaciones y para todos los lenguajes.
+Teacher: Así que sigan profundizando en en el área donde ustedes estén eh trabajando y pues sigan aprendiendo bastante.
+Teacher: Por ahí Student8 me pidió tiempito.
+Teacher: Cuéntame, Student8,
+Student8: Profe, por favor,
+Teacher: o eso es después de Ah,
+Student8: las olas.
+Student8: Gracias.
+Teacher: okay, listo.
+Teacher: Dale.
+Teacher: Bueno, jóvenes, entonces eh nada, no nos vemos eh pronto o en una próxima oportunidad, si nos llegamos a ver en la universidad o algo.
+Teacher: Eh, ya el otro semestre, pues que que por ahí me encuentren en estos mismos horarios y me digan, "Profe, yo fui alumno suyo." Pues sería bastante grato.
+Teacher: Listo.
+Teacher: Nada, que tengan una muy buena noche y recuerden que tienen hasta el sábado para entregar su proyecto número tres, el parcial número tres.
+Teacher: Listo, dale,
+Student13: Listo, profe.
+Teacher: nos vemos.
+Student26: Profe,
+Student13: Muchísimas gracias.
+Student26: muchas gracias,
+Teacher: Ay, ven, ven.
+Student22: Yeah.
+Teacher: El el tema el tema del quiz.
+Student26: muy amable.
+Teacher: Voy a a publicar el quiz con con lo último que que explicaron aquí los compañeros.
+Teacher: Entonces, eh voy a publicarlo en Classroom también, fecha máxima, el sábado para que para que le saquen el tiempito.
+Teacher: Háganlo a conciencia.
+Teacher: Recuerden que pueden ver eh los las exposiciones o o los que las exposiciones, pues es simplemente aterrizar algunos conceptos clave que tienen que ver con cada uno de los temas que se vieron ahí.
+Teacher: Listo.
+Teacher: Dale.
+Teacher: No sé si hay algo más, alguien quiere comentar algo más y si no nos vemos.
+Student26: Vale, profe.
+Student14: Profe, una pregunta,
+Teacher: Dime,
+Student14: es que mira que yo entré tarde hoy,
+Teacher: Student14.
+Student14: si qued en la asistencia.
+Teacher: Sí, sí, se queda en asistencia.
+Student14: Ah, bueno, profe, gracias.
+Student14: Hasta luego.
+Student14: Muchas gracias.
+Student14: M.
+Student26: eh si nos puede compartir el video en YouTube o el link de YouTube,
+Teacher: Dale.
+Student26: porque si salimos del Classroom ya quedamos allí.
+Teacher: Ah, no,
+Student26: Entonces en YouTube es más bacano
+Teacher: no.
+Teacher: El el Classroom.
+Student26: verlo.
+Teacher: El Classroom lo Ah, ya entiendo.
+Student26: Sí, sí, me entiende.
+Student26: Si lo lo ponieron en el televisor tranquilito,
+Teacher: Pero
+Student26: desayunando.
+Student26: Eh, no hay noche de Netflix, sino noche de ver al profesor en una
+Teacher: eh hay una hay un ahí en el Classroom.
+Student26: exposición.
+Teacher: Espérame a ver si yo lo puedo compartir aquí.
+Student26: Sí.
+Teacher: Chun chun chun chun.
+Teacher: Déjame ver si comparto mi pantalla.
+Student26: Claro, porque si uno digamos que Uno no es muy droga esa la completa,
+Student14: Pero si usted si usted le da encima y le copia el link y ya lo pone en
+Student26: entonces más fácil uno
+Student14: el navegador, se lo deja ver normal.
+Teacher: Sí, pero pero dame ya ya le ya les comparto.
+Teacher: Hay un ventana esta una pantalla.
+Teacher: Es sí está por parte.
+Student5: Profe, le pido disculpas,
+Teacher: Ahí ven mi pantalla.
+Student5: ya me desconecto.
+Student5: Tengo un parcial aquí enseguidita.
+Teacher: Dale, tranquilo, no problem.
+Student5: Le pagué.
+Student5: Muchas gracias por todo,
+Teacher: Dale,
+Student5: profe.
+Teacher: que esté muy bien.
+Teacher: Aquí en la parte de arriba hay un vínculo que dice lista de videos de clase, que es un playlist.
+Teacher: A ver si compartir esta pestaña.
+Teacher: Aquí están ya todas las clases.
+Teacher: Miren, incluso la clase de hoy está dentro de ella.
+Teacher: Entonces, eh de pronto con ese playlist que no está listado,
+Student26: Ah.
+Teacher: pero si ustedes Ah, pero si no está listado, ¿cómo lo van a abrir en el televisor?
+Teacher: Vamos a dejarla pública para que la puedan buscar.
+Teacher: ¿Listo?
+Teacher: Entonces, con el nombre de del curso, así lo pueden buscar ahí o o ya quedaría dentro de mi dentro de mi perfil y ahí ya pueden ver cualquiera de las clases.
+Teacher: Ahí está.
+Teacher: Creo que están todas las clases.
+Teacher: Sí, 24, 25, 26. Y ahí están todas, incluso la la de ahorita.
+Teacher: Entonces, si algo dale, pueden ahí darle una un repaso general a a las exposiciones que ya saben que son fueron las últimas clases.
+Teacher: Eso fue la eh ¿cuál?
+Teacher: Las últimas seis de la 20 22 23 24 25 26. Listo, esas son las de las exposiciones.
+Teacher: Listo.
+Teacher: Bueno, jóvenes, nada, muchísimas gracias a todos y y nos vemos en el futuro.
+01:35:00
+Student26: Listo, profe.
+Student26: Muchas gracias.
+Student13: Profe, gracias.
+Student13: Cuídese mucho entonces.
+Teacher: Dale,
+Student26: M.
+Student18: Gracias, profe,
+Teacher: que esté muy bien.
+Student18: hasta luego.
+Student12: Profe, muchas gracias.
+Teacher: El cuido.
+Student7: Gracias.
+Teacher: Listo, no hay problema, no hay problema.
+Student7: ¿Cuándo lo sube, profe?
+Student7: Más o
+Teacher: Eh,
+Student7: menos.
+Teacher: yo intentaré que entre hoy o mañana en la mañana lo estoy montando.
+Student7: Muchas gracias.
+Student7: M.
+Teacher: Dale.
+Teacher: Chao.
+Teacher: Chao.
+Teacher: Espérame.
+Teacher: Aquí paramos esto.
+La reunión finalizó después de 01:35:42 👋
+Esta transcripción editable se generó automáticamente y puede contener errores. Los usuarios también pueden cambiar el texto después de que se cree.
+

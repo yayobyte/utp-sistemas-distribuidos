@@ -1,0 +1,614 @@
+Hora de inicio de la reunión: 2026-12-01 18:33 GMT-5
+Asistentes
+Student29, Student1, Student3, Student4, Teacher, Student5, Student6, Student7, Student9, Student11, Student12, Student13, Student14, Student15, Student16, Student17, Student18, Student19, Student22, Student23, Student35, Student25, Student27
+Transcripción
+Teacher: ¿Quién falta?
+Teacher: Es la que va a exponer pues la que tiene la presentación o pueden levantar la presentación ustedes de una vez.
+Teacher: Okay, listo.
+Teacher: Entonces voy a poner a grabar de una vez en YouTube y cuando estén listos
+Student35: Listo, compañero, por favor, puede poner la primera, la anterior.
+Student35: Bueno, listo.
+Student35: Buenas noches a todos.
+Student35: Pues nosotros somos Student23, Student6, eh Student9 eh Student19 y yo, Student35.
+Student35: Y hoy pues le vamos a hablar de de diops y de SEOPS en los sistemas distribuidos.
+Student35: Así que si se pillan, pues digamos que en la portada digamos que hay un camino, pues ahí en la parte derecha lo pueden ver.
+Student35: Y arriba digamos que está el comando que escribe un programador cuando termina eh un cambio y lo va a subir.
+Student35: Después viene eh el código, luego se arma y se prueba, eh se revisa la seguridad y al final se pone a funcionar para los usuarios.
+Student35: Y pues este camino es justamente de lo que eh trata la exposición como un cambio que hace un programador llega hasta las personas que usan el sistema y cómo eh se hace eso de manera rápida y segura.
+Student35: Eh, por favor, la siguiente.
+Student35: Bueno, así que vamos a empezar con lo que es la introducción y que es DevOPS.
+Student35: La siguiente, compañero.
+Student35: Y voy a empezar entonces eh con una pregunta y es que ¿qué pasa si tienen que poner a funcionar eh 50 programas en 20 computadores distintos?
+Student35: Esto pues eh varias veces al día y todo a mano.
+Student35: Bueno, eh la respuesta es que esto se vuelve imposible y de ese problema es que nace DevOps.
+Student35: Así que antes pues en las empresas de software había pues dos equipos que trabajaban por aparte.
+Student35: Uno era el de desarrollo, que son los programadores, que eran los encargados de escribir el código, y el otro era el de operaciones, quienes tomaban ese código, lo instalaban, eh pues esto lo instalaban en los servidores y se encargaban de que de que siguiera
+Student35: funcionando.
+Student35: El problema es que casi eh pues no se hablaban y eh bueno y esto era como en un restaurante en donde digamos que el cocinero preparaba la comida, eh y el mesero lo lleva,
+Student35: pero pues nunca se comunicaban y pues si el cliente se llegaba a quejar, pues el cocinero únicamente decía, pues yo lo preparé bien.
+Student35: Y el mesero decía, pues yo solo lo llevé, pues nadie en realidad se hace cargo.
+Student35: Y es por eso es que en la diapositiva dice que el código se lanza por encima del muro y es que los programadores terminaban eh se lo pasaban e a otro equipo y pues ya se olvidaban de eso y los errores eh llegaban
+Student35: a aparecer en producción, que es cuando el sistema ya lo están usando las personas y pues, o sea, eh esto quiere decir que en el peor momento se se encontraban los los errores.
+Student35: Ahora, eh, en un sistema distribuido se pone mucho peor y aquí lo mostramos como una multiplicación y es que en decenas de servicios donde el sistema ya no es un solo programa grande,
+Student35: sino que muchos sino que son muchos programas pequeños.
+Student35: Por ejemplo, en una tienda en línea, uno se encarga de los pagos, eh otro de los pedidos y otro de pues de los usuarios.
+00:05:00
+Student35: Esto por varios nodos donde cada uno eh cada uno de esos programas corren varios computadores al mismo tiempo y eso es lo que llamamos nodos.
+Student35: Esto por varios entornos que eh no solo está en el sistema real, sino que también hay copias para hacer pruebas antes de de sacar algo.
+Student35: Y pues por último por despliegues frecuentes que es desplegar, que digamos que desplegar es poner una versión nueva funcionar y ya digamos que no se hace una vez al año, sino que se hace pues varias veces al día.
+Student35: Y si llegamos pues a multiplicar todo esto, pues el resultado es que hacerlo a mano es imposible.
+Student35: Digamos que eh ninguna persona puede estar instalando cosas en 20 computadores cada hora sin tener que equivocarse.
+Student35: Y por eso la idea de digamos que con la que nos quedamos de esta diapositiva es que debs es la respuesta a lo complicado que es operar un sistema distribuido, que digamos que no nació pues por moda,
+Student35: sino que nació porque el modelo anterior pues ya no aguantaba.
+Student35: Eh, siguiente diapositiva, por favor.
+Student35: Entonces, ¿qué es div?
+Student35: Bueno, lo primero es que, bueno, lo primero que hay que aclarar es que digamos que Devops no es un programa que uno instala ni tampoco un cargo en una empresa.
+Student35: Digamos que es una forma de trabajar y como lo hice la diapositiva, es una mezcla de cultura, prácticas y herramientas para entregar software más rápido y con mejor calidad.
+Student35: Así que bueno, el nombre estáale de juntar dos palabras que ya vimos en la diapositiva anterior, que es DEP de desarrollo y OPS de operaciones.
+Student35: Eh, digamos que la idea es justamente tumbar ese muro y que sea un solo un solo equipo.
+Student35: Y para explicar que tiene deps se usa un modelo que se llama calms y cada letra digamos que es una idea.
+Student35: Entonces tenemos C de cultura desarrollo y operaciones, trabajan como un solo equipo.
+Student35: Y volviendo a lo que sea el del restaurante aquí entonces ya el cocinero y el mesero son un mismo grupo y pues los dos van a responder por el plato.
+Student35: a de automatización.
+Student35: Y aquí digamos que todo lo que se repite, todo lo que repite lo hace la máquina.
+Student35: Entonces, eh lo que tenemos en las pruebas, digamos que la instalación y hasta la preparación de de los servidores y pues así evitamos eh pues el el error humano.
+Student35: Tenemos lo que es L de Lean.
+Student35: Lean básicamente significa no desperdiciar.
+Student35: En vez de esperar 6 meses para sacar un pues un cambio gigante, eh se sacan cambios pequeños.
+Student35: Esto pues muy seguido y pues si algo falla pues es fácil saber qué fue y porque pues digamos que pues el cambio era pequeño.
+Student35: Ahora tenemos M de medición que se mide eh todo el proceso para saber si de verdad se está mejorando o no.
+Student35: Y por último tenemos ese de sharing que es compartir.
+Student35: Aquí el conocimiento y la responsabilidad son de todos.
+Student35: No hay eh una sola persona que sea la única que sabe cómo funciona algo.
+Student35: Y bueno, y acá pues ya digamos que lo relaciono con con lo que vemos en la materia.
+Student35: Digamos que la automatización y la medición son eh las que permiten manejar muchos nodos y muchos servicios sin tener que hacerlo eh pues todo a mano.
+Student35: Y pues ahora digamos que la M de medición se vuelve algo concreto con las métricas Dora, que son cuatro medidas que hoy digamos que usa la industria como
+Student35: como estándar para saber qué también pues está un equipo.
+Student35: Así que primero tenemos eh frecuencia de despliegue, que es cada cuánto se sube algo nuevo al sistema real.
+Student35: Por ejemplo, eh no es lo mismo un equipo que que saca cambios cada mes a uno que saca pues todos los días.
+Student35: El segundo es tiempo de entrega de cambios, que es eh cuánto se demora un cambio desde que el programador eh lo termina hasta que pues ya lo están usando las las personas.
+00:10:00
+Student35: El tercero es tasa de fallos por cambio.
+Student35: Eh, bueno, de todas las veces que se sube algo, eh, en qué porcentaje se daña algo.
+Student35: Entonces, por ejemplo, si de 10 veces que se sube algo, pues en dos hay problemas, pues la tasa del 20%.
+Student35: Y por último tenemos tiempo de recuperación, que digamos que cuando algo falla pues cuánto se tarda en volver a la normalidad.
+Student35: Bueno, y una forma fácil de recordar, pues de recordar estas cuatro es que las dos primeras miden eh qué tan rápido va el equipo y las últimas dos miren qué tan estable entrega.
+Student35: Y pues acá lo bueno sería que sería tener las dos, que sería pues sí rápido, pero pues sin estar dañando todo.
+Student35: Y pues acá otra vez digamos que la conexión con los sistemas distribuidos es que cuando hay muchos servicios, estas medidas se sacan por cada servicio.
+Student35: Así que eso eh solo se puede si cada servicio tiene su propia eh cadena automática de de pasos para probarse y subirse, que eso es lo que se llama un pipeline, que es lo que mi compañero Student6 va a explicar más adelante.
+Student35: Eh, siguiente diapositiva, por favor.
+Student35: Bueno, esta forma de trabajar se suele, digamos que dibujar con un símbolo de infinito y eso quiere decir que el trabajo nunca termina, siempre vuelve a a empezar.
+Student35: Así que el ciclo tiene ocho pasos.
+Student35: Los cuatro primeros son de lado del desarrollo que son primero planear, que es decidir qué se va a hacer, por ejemplo, agregar un nuevo método de pago, el segundo que es codificar, que los programadores escriben e el código,
+Student35: el tercero sería construir, que aquí se arma el programa a partir de ese código para que se pueda pues ejecutar.
+Student35: El cuarto que sería eh probar.
+Student35: Aquí se revisa eh automáticamente que función y que no se haya dañado nada de lo que ya existía.
+Student35: Y pues los otros cuatro son del lado de de operaciones que son primero liberar.
+Student35: Aquí se deja lista y aprobada la siguiente, digo, se deja aprobada la nueva versión.
+Student35: Eh, el segundo que es desplegar.
+Student35: Aquí se aquí se pone a funcionar eh los servidores.
+Student35: El tercero es operar.
+Student35: Aquí se mantiene, digamos que funcionando todo el día.
+Student35: Y cuarto, monitorear, que digamos que aquí eh se vigila cómo se está comportando, si hay errores, eh si está lento o si se está cayendo.
+Student35: Y hay algo interesante, digamos que en el paso del monitoreo, porque eh se aprende porque lo que se aprende de ahí eh vuelve la planeación.
+Student35: Entonces, por ejemplo, si al vigilar el sistema nos damos cuenta que que pues que la parte de pago se pone lenta, digamos que los viernes en la noche, pues digamos que eso se convierte en una tarea para el siguiente ciclo
+Student35: y se planea se planea eh digamos que cómo arreglarlo.
+Student35: ese programa se sube y pues se vuelve a vigilar y pues así pasa todo el tiempo y pues aunque cuatro pasos son del desarrollo y cuatro pasos son de operaciones, aquí digamos que está la diferencia con lo que ya había dicho antes,
+Student35: que es que aquí pues ya es el mismo equipo y es ellos mismos los que responden por todos los pasos y pues ya no ya no hay un muro.
+Student35: la siguiente diapositiva.
+Student23: Bueno, buenas noches.
+Student23: Eh, listo.
+Student23: Entonces, eh, como pues ya mi compañera lo ha estado hablando y como hemos como podemos ver eh lo que debemos eh busca es que se integre como ese trabajo entre el desarrollo y las operaciones, ¿sí?
+Student23: para mejorar esa creación, esa implementación y ese mantenimiento del software.
+Student23: Entonces, aquí vamos a ver eh como dos aspectos que son muy importantes en devops, que es las prácticas y los componentes.
+00:15:00
+Student23: Esos componentes son como esos recursos y esas herramientas que se pueden utilizar para pues como para facilitar de una manera como ese trabajo.
+Student23: Entonces, eh siguiente diapositiva, por favor.
+Student23: Iniciamos con las prácticas.
+Student23: Esas son algunas de las prácticas que están recomendadas eh cuando se está como trabajando con esta, podemos decirlo como metodología de trabajo, ¿sí?
+Student23: Como esta cultura de trabajo.
+Student23: Entonces tenemos el enfoque primero, tenemos el enfoque Chill left con CD.
+Student23: Ya les abundo más en esto.
+Student23: Entonces, ¿qué es Chill?
+Student23: Esto eh se refiere más como una reorganización de los pasos en un flujo de trabajo.
+Student23: Entonces, ¿qué pasa?
+Student23: en lugar de que se envíen varios cambios, digamos, un equipo de control, un equipo de de pruebas.
+Student23: Entonces, a lo largo de todo el proceso de la programación, lo que se hace es que los desarrolladores vayan corrigiendo como esos errores y vayan mejorando la calidad del código mientras van trabajando en una porción del código base.
+Student23: Entonces, eso es más menos de lo que trato.
+Student23: Pero entonces, ¿qué es CI?
+Student23: Sí, es eh la integración continua.
+Student23: ¿Qué es esto?
+Student23: Que el es un proceso en el que se va fusionando automáticamente el trabajo en un repositorio central.
+Student23: ICD es la implementación continua.
+Student23: Eh, allí se van implementando como esas versiones del código y va desde desde la compilación hasta la realización de las pruebas automáticas.
+Student23: ¿Qué hacen estos dos?
+Student23: que proporcionan como una forma más automatizada de crear y probar el software.
+Student23: Estas se dice de lo que es es un claro ejemplo de lo que del término anterior chills.
+Student23: Esos pueden ayudar a que el equipo trabaje eh con mayor agilidad.
+Student23: Otro otra práctica es la implementación de las pruebas automáticas.
+Student23: Digamos que esto es algo fundamental para que se eliminen todos los procesos manuales y que eh se desperdicie menos tiempo y que sea hm menos, o sea, que se desperdice menos tiempo y sean menos vulnerables como al error humano.
+Student23: Entonces, es importante como eh utilizar herramientas que puedan eh realizar pruebas automatizadas y que permiten ahorrar más tiempo.
+Student23: Entonces, el equipo de desarrollo no tenga que estar como desperdiciando tiempo, así entre comillas en estar buscando y en estar eliminando los errores.
+Student23: También tenemos una infraestructura como como código.
+Student23: ¿Qué es esto?
+Student23: La infraestructura como código lo que hace es que esta gestiona y crea la infraestructura por medio de archivos de código.
+Student23: Entonces, por ejemplo, en cualquier entorno de aplicación se requieren mucha, digo, muchos componentes de infraestructura.
+Student23: Entonces, por ejemplo, sistemas operativos, conexiones a bases de datos, almacenamiento.
+Student23: Y lo que el desarrollador debe hacer es que debe configurar, debe actualizar, debe mantener periódicamente esa infraestructura.
+Student23: Entonces, lo que quiere la infraestructura eh como código es que se elimine ese flujo de trabajo, que se que, o sea, que ya no sea manual, que el desarrollador no le toque como hacer todas esas cosas, sino que la provisiona ese recurso para que se
+Student23: pueda, o sea, para que se pueda que tenga una implementación más rápida.
+Student23: Para que podamos entender esto un poco, les tengo como una analogía, es la como una receta de cocina.
+Student23: Eh, por ejemplo, en una receta cocina tenemos tenemos la receta y la receta tiene todo el paso a paso.
+Student23: La receta tiene todo el paso a paso y cualquier persona que siga esa receta va a llegar a un plato.
+Student23: Todos, pues tienen que llegar al mismo plato.
+Student23: Sí. Entonces, el la infraestructura como código, esos archivos de los que les mencionaba son esa receta y el plato es esa infraestructura.
+Student23: Entonces, ya tiene como todos esos recursos para crear esa infraestructura.
+Student23: ¿Listo?
+Student23: Tenemos la siguiente práctica que es adoptar la arquitectura de microservicios.
+Student23: Pues muchos ya conocemos qué es la arquitectura de microservicios.
+Student23: Esta divide las aplicaciones en diferentes servicios y esto es, digamos que está como a la medida de de devos porque se al enfocarse en servicios entonces las organizaciones, pues por ejemplo,
+Student23: los desarrolladores pueden abordar cada servicio de manera separada.
+Student23: Entonces unos pueden enfocar en unos servicios y esto puede ayudar a simplificar más eh las pruebas y mejore pues el despliegue del software.
+00:20:00
+Student23: Por último tenemos el feedback continuo.
+Student23: Este feedback lo que hace es que eh garantice que los miembros de todo el equipo tengan pues la información necesaria para que puedan hacer su trabajo de forma oportuna.
+Student23: Entonces, ¿qué implica?
+Student23: que el equipo pueda recibir alertas inmediatas cuando se presente un fallo y también que los desarrolladores puedan obtener como los resultados de una manera más oportuna y ellos puedan actuar rápidamente.
+Student23: Siguiente diapositiva, porfa.
+Student23: Seguimos con los componentes.
+Student23: Como les dije anteriormente, estos componentes son esos recursos, esas herramientas que se pueden utilizar en todo el ciclo de vida de del software.
+Student23: Sí, inicia desde la planificación hasta la implementación y la monitorización.
+Student23: Bueno, entonces iniciamos entre la planificación y la colaboración.
+Student23: Pues bueno, la planificación es como eso, todo lo que se define lo que se define al inicio del proyecto, entonces lo que es los requisitos del proyecto, crear historias de usuario, estimar como el tiempo de trabajo.
+Student23: ¿Qué herramientas se pueden utilizar para esto?
+Student23: Eh, para este este se pueden utilizar herramientas como Gira y como y como ASU que ayudan estas herramientas a que el equipo se pueda organizar mejor y que pueda mantener como una visibilidad de todo el proceso de del desarrollo.
+Student23: También tenemos la gestión del código fuente.
+Student23: está eh lo que permite es que varios desarrolladores trabajen en un mismo código sin que haya conflicto en que se eh ayuda también a mantener como un historial completo de todos los cambios que se realizaron y los equipos eh puedan
+Student23: hacer eh, ¿cómo se dice?
+Student23: como un control de de los si se presenta algún problema cuando se realiza un cambio.
+Student23: Para esto se usan plataformas basadas en Gits como GitHub, Gitlab, Bitbocket y ellos eh lo que hacen estas herramientas es que ayudan como a como al control de versiones y ayudan a la gestión por ramas.
+Student23: Tenemos la integración continua, como ya pues digamos, es una práctica que ya lo mencioné anteriormente, que qué herramientas se pueden utilizar para estas.
+Student23: Eh, se pueden utilizar herramientas como Jenkins, GitHub Actions y KitLab.
+Student23: E eso hacen las como funciones ayudan a compilar el código de una de de una forma automática.
+Student23: Sí. Ejecutar las pruebas unitarias cuando se hace un comit.
+Student23: ejecutar las pruebas de integración, hacer generar informes de la calidad del código, comprobar si hay alguna vulnerabilidad en el código.
+Student23: Otra tenemos la entrega y despliego continuo.
+Student23: En el despliego continuo lo que eso eh hace básicamente es que prepara el software para que ya se lance, o sea, para que ya eh para que se se vaya producción.
+Student23: Entonces, ¿qué herramientas e se pueden utilizar?
+Student23: Argo CD, Spinaker y servicios basados en nube como A, AWS, Code Deploy, Azur, Pipped para la infraestructura como código con la que les mencioné anteriormente, hm, hay plataformas como Terraform,
+Student23: que es como una de las más utilizadas, y Cloud Formation.
+Student23: Esas eh el beneficio de utilizar estas estas estas, perdón, estas herramientas es que ayudan al control de versiones para pues todo en todos los cambios de la infraestructura, eh para que se realicen pruebas de la infraestructura antes de que se implemente,
+Student23: ayuda a estimar los costos antes de del despliegue eh de la infraestructura y M. ayuda también a la documentación que que va a mantener como esa documentación sincronizada en el con el momento real, el momento exacto.
+Student23: Siguiente, porfa.
+Student23: Listo.
+Student23: Tenemos también la contenorización.
+Student23: Ay, perdón, contenerización.
+Student23: Eso lo que hace es que empaqueta eh las aplicaciones con todos los recursos que se necesitan para ejecutarse en una unidad que se llama contenedor.
+Student23: Entonces, este contenedor eh prácticamente pues se puede ejecutar en cualquier lugar.
+Student23: Entonces, por ejemplo, normalmente si necesitamos instalar o y ejecutar un software, pues lo que se necesita es que pues se necesita como instalar algunas como algunas dependencias.
+Student23: Sí, necesitamos, por ejemplo, que eh el software sea compatible con el sistema operativo o probablemente necesitemos instalar alguna bibliotecas o algunas herramientas.
+Student23: Sí, pero entonces, ¿qué ocurre cuando yo eh quiero también instalarlo en otra máquina?
+00:25:00
+Student23: tengo que volver a hacer todo el proceso, instalar todas las dependencias y todos eso.
+Student23: Entonces, esto lo que hace el contenedor precisamente es que se puedan ejecutar eh el software sin preocuparse por por pues por las dependencias que tengo que instalar.
+Student23: Entonces allí, ¿qué es lo que elimina?
+Student23: reduce, pues, o sea, elimina como un problema que es en mi máquina sí funciona.
+Student23: Entonces, el programador en en su máquina funciona, pero si lo paso al de operaciones, a él no le funciona, pero no es que en mi máquina funcionó.
+Student23: Entonces, elimina esa, o sea, elimina esa parte, eh, empaqueta todos los recursos, todo lo que lo necesario para la aplicación y y ya no tengo que instalar nada más.
+Student23: ¿Qué herramientas se pueden utilizar para eso?
+Student23: Una de las más conocidas, bueno, la que más yo conozco es Docker.
+Student23: Eh, también hay otras como Potman y Singularity.
+Student23: Listo.
+Student23: En la gestión de configuración tenemos la gestión de configuración en archivos.
+Student23: ¿Sí?
+Student23: Entonces, allí dice cómo debe estar configurado el servidor.
+Student23: Entonces, ¿qué software tiene?
+Student23: ¿Qué versiones tiene?
+Student23: ¿Qué ajustes tiene eh el servidor?
+Student23: ¿Y qué servicios da?
+Student23: Sí. Y eh las herramientas como que se pueden utilizar son ansible, popet y chef.
+Student23: Y e lo que hace es que pues lo que permite esto es que todos los servidores cumplan con un mismo estándar y que se puedan gestionar y que se puedan gestionar grandes infraestructuras sin que se tenga que intervenir
+Student23: manualmente.
+Student23: Listo.
+Student23: Tenemos el monitorea y el registro.
+Student23: es importante pues esta parte de de monitorear y registrar, eh, ya que esto proporciona como una visibilidad de cómo está el rendimiento del sistema, cómo se está comportando el sistema y también hm bueno,
+Student23: las herramientas que se pueden utilizar son Prometeos y Datac, que esas hacen que se recompilen algunas métricas y eh tanto de las aplicaciones como de la infraestructura.
+Student23: Sí, eso que le ayuda al equipo que puedan detectar problemas antes de que los problemas le lleguen al usuario o y eh se puedan tomar pues como las decisiones correspondientes.
+Student23: Por último tenemos la seguridad y debes secs.
+Student23: Pues no voy a dar mucho en esto porque es parte de la exposición, pero es algo muy importante que la seguridad no se tome como algo secundario, como algo que es un paso más, ¿sí?
+Student23: sino que esta la seguridad debe estar integrada en todo el ciclo de vida del desarrollo.
+Student23: Algunas de las herramientas que pueden ayudar a la seguridad sonar que esto ayuda al análisis de calidad de la seguridad del código.
+Student23: SNC para identificar dependencias vulnerables.
+Student23: Hash bol gestionar secretos y credenciales.
+Student23: Listo.
+Student23: siguient este.
+Student6: Listo.
+Student6: Buenas noches.
+Student6: Eh, bueno, en este pues esta parte yo voy a explicar lo que tiene que ver ya con lo que es el devobs como un sistema distribuido.
+Student6: Generalmente lo vemos como una forma, un método, una una, ¿cómo decirlo?
+Student6: Como una herramienta con la cual pues nos permite simplemente desplegar aplicaciones o programas de forma más fácil.
+Student6: Pero realmente debajo de todo esto hay una especie de sistema distribuido en el cual nunca nos fijamos porque realmente a través de sus transparencias nunca nos damos cuenta de él.
+Student6: Entonces, lo primero que pues les voy a explicar es como qué infraestructura de sistema distribuido encontramos generalmente en estos eh en estos temas.
+Student6: Y es que empezamos por la arquitectura, maestro trabajador o maestro esclavo.
+Student6: Bueno, depende como se conozca, como lo conozcan.
+Student6: ¿Qué pasa?
+Student6: Muchas veces lo que hace el sistema de de BOBS es mediante unos runers o como lo llaman en otras en otras aplicaciones agentes.
+Student6: Lo que hace es tiene un agente principal el cual pues verifica, organiza y distribuye las tareas a otros agentes que están más especializados o están enfocados para hacer una tarea.
+Student6: fondo se ve más que todo esta parte de del maestro trabajador cuando uno de estos agentes que tenemos especiales se nos queda congelados, se nos cae, se nos corrompe por algún motivo.
+Student6: el que tenemos principal.
+Student6: Simplemente lo que hace es verifica, "Ah, no, no está funcionando, se lo pasamos a otro que tenga disponible." Entonces ahí es una de las principales partes donde vamos a ver esta arquitectura.
+00:30:00
+Student6: Esto más que todo se da al momento de usar Jenkins o GitHub actions, que pues nos permite hacer este tema al redistribuir procesos como por ejemplo pueden ser la ejecución de pruebas o incluso la compilación del sistema.
+Student6: Otra de las arquitecturas que pues también nos encontramos de arquitecturas o infraestructura que también nos encontramos es el de publicador suscriptor.
+Student6: Aunque no parezca muchos de estos eh pasos que tiene el Devox, lo que hace es simplemente lanzar un mensaje y esperar una respuesta no es como tan necesaria en ese momento.
+Student6: Es decir, eh digamos que un desarrollador sube la sube el cambio al al GitHub.
+Student6: ¿Qué pasa en ese momento?
+Student6: El desarrollador ya no es para una respuesta, el desarrollador ya sigue con lo suyo, pero el la publicación quedó hecha y ya la configuración que tengamos en el GitHub se encarga de hacer lo demás, que es, "Ah, bueno,
+Student6: me llegó esta cosa, ya pues yo hago todo lo demás, todas las asignaciones, activo los servicios que tenga que activar o llama a los agentes que tenga que llamar, dependiendo pues la configuración de los pipelines o del sistema como tal."
+Student6: Bueno, tenemos GitHub es distribuido desde que se creó en 2005, pues este siempre ha sido como un como su ideal, ser distribuido.
+Student6: ¿Por qué?
+Student6: Porque tenemos que cada copia, cada copia que sacamos del repositorio se nos puede volver un nodo de restauración en caso de que algo pase, porque pues cada copia tiene su tiene el historial completo, tiene la configuración completa y pues esto nos permite tener como tal todo el toda la información en
+Student6: un solo punto.
+Student6: Eh, bueno, en un solo punto, pero pues en múltiples máquinas a la vez y pues como tal.
+Student6: Listo.
+Student6: Acá, por ejemplo, tengo tenemos una imagen de lo que sería la el ciclo de vida de un de subir un cambio al para que sea activado por DevOBs.
+Student6: Entonces empezamos con la primera parte que el desarrollador hace un git push, simplemente subió un cambio, digamos, no sé, le cambió el color a un botón.
+Student6: Bien, él lanzó el mensaje, lanzó el servicio, bueno, lanzó el cambio y ya llega al repositorio de git, que es decir que vamos en el paso dos.
+Student6: En el paso dos, al recibirlo en el repositorio de Git, según la configuración que tengamos, se nos puede ejecutar o emitir un webc.
+Student6: Estos son como eventos que se pueden transmitir entre aplicaciones web que pues permiten que se hagan eh mensajes en tiempo real.
+Student6: Listo.
+Student6: Al emitir este webhaw, esto lo que hace es activar un controlador de C. Esto, ¿qué hace?
+Student6: que coja el cambio, lo organice en una cola de eventos, en una cola de trabajo, la cual pues es la que se le envía o la que activa los runers o los agentes.
+Student6: Ya con los agentes activos, estos ya tienen unas, ¿cómo decirlo?
+Student6: unas asignaciones específicas, unos van a compilar, otros van a hacer pruebas, otros van a verificar que el código esté bien.
+Student6: Bueno, van a tener como sus procesos propios.
+Student6: Ya cuando esto pasa, pues que los runers eh aprueban la compilación, aprueban las pruebas, que todo funciona, se pasa al registro de imágenes.
+Student6: Acá en registro de imágenes nos referimos más que todo a la imagen que se guarda dentro de los contenedores, que es la que usamos después para hacer las actualizaciones masivas de cierto modo, pero que realmente nunca son masivas por temas de seguridad y de control
+Student6: de fallos o lo que es el la tolerancia a fallos.
+Student6: Bueno, después de que ya tenemos como tal nuestro se nuestra imagen, nuestro contenedor listo, la hay aplicaciones que van haciendo verificaciones continuas.
+Student6: Por ejemplo, una de ellas es Argos Argo, que lo que nos hace es detectar, ah, bueno, tenemos un cambio en git, este nos funciona.
+Student6: Lo que hacemos es lo pasamos ya al clúster, que nos dice, "Ah, bueno, vamos a empezar a replicar." Pero estas réplicas nunca son al 100%.
+Student6: empiezan, por ejemplo, con un 5% de las máquinas, después otro cinco, si todo funcionó, le sube otro poquito y así hasta que las instala todas, pero nunca se lanzan todas a la vez por temas de recuperación rápida y de que pues los usuarios al finales
+Student6: a la final no sientan si hubo un daño o no hubo un daño.
+Student6: Ya pues después de que hacemos la instalación para eso aparece Prometeus, que en este caso es una aplicación que nos permite estar como midiendo, analizando cómo se está comportando el cambio.
+Student6: Si ah promete nos da la información de que uy, algo pasó, algo salió mal, eh algo está eh fallando, nos da la retroalimentación, el feedback y ya pues el equipo de desarrollo puede hacer el cambio, puede volver a hacer el proceso y todo se reinicia.
+Student6: ¿Qué es lo especial en esto?
+Student6: Que tenemos ocho componentes y posiblemente ninguno de esos ocho componentes esté en la misma máquina.
+Student6: ¿Qué pasa?
+Student6: Ninguno de esos ocho componentes, en este caso, estaría en la misma máquina.
+Student6: Ninguno comparte memoria y ninguno tiene un reloj global.
+00:35:00
+Student6: ¿Qué pasa?
+Student6: En este caso estamos hablando de un sistema distribuido en el cual tenemos varios equipos trabajando en conjunto, pero que no son el mismo.
+Student6: Pueden ser de diferentes características, pueden tener eh diferente edicación global, que pues no sería lo ideal, pero pues existe.
+Student6: Y ya pues acá pasamos a lo siguiente.
+Student6: Ahora tenemos algo que se habló hace un momento que fueran los pipelines.
+Student6: Eh, si lo pasamos a español simplemente sería como decirlo, una tubería.
+Student6: ¿Qué pasa?
+Student6: Acá lo que hacemos es ingresa una especie de entrada que tenemos que puede ser un código inicial, una configuración inicial, pasa a través de un código, una especie de configuración de órdenes, de comandos, de bueno, de orden de ejecución y nos sale un resultado ya organizado,
+Student6: establecido que nos permite simplificar algo.
+Student6: Generalmente en esto del devobs lo usamos más que todo en temas de despliegue.
+Student6: ¿Por qué?
+Student6: porque pues acá tenemos que tener el en cuenta temas como, ah, no, tengo que configurar el servidor, tengo que configurar puertos, tengo que configurar a veces eh certificados, bueno, tengo que configurar varias cositas que manualmente se olvidarían después de muchos pasos.
+Student6: Entonces, acá lo que hacemos es configurar un pipeline que nos ayude a simplificar todo esto y lo podemos replicar cuántas veces necesitemos o cuántos servicios necesitemos exponer, ya sea que un servicio sea una aplicación o solo sea un microservicio o bueno,
+Student6: lo que necesitemos como servicio como tal, pues englobando toda la frase.
+Student6: Ahora, ¿qué pasa con los pipelines?
+Student6: Los pipelines nos llevan al acoplamiento, pues nos ayudan a tener o un alto acoplamiento o un bajo acoplamiento.
+Student6: ¿Qué pasa?
+Student6: que si no tenemos un orden, un alto acoplamiento se ve muy atractivo porque pues yo solo tengo que mantener un pipeline y sale, no tengo que hacer más.
+Student6: Ahora bien, si tengo muchos pipelines, si se me cae uno, se me daña uno, pues no voy a tener el golpe, por así decirlo, de que se me cayó todo el sistema, sino solo se me cayó una parte,
+Student6: cosa contraria si tuviera solo un pipeline.
+Student6: A ver, ¿qué pasa ahora con el bajo acoplamiento?
+Student6: tenemos eh la posibilidad de que si la persona que está a cargo no es organizada, no pues no lleva un orden, no tiene como una forma de trabajar eh con estándares, puede generar que sea inmanejable por la cantidad que puede llegar a tener.
+Student6: Digamos que una persona desorganizada, que no nombre los pipelines, que no organice bien los datos y tenga a cargo, no sé, 50, 100 servicios, solo él va a saber cómo funciona eso ya, porque si después entra alguien más o lo reemplazan a él,
+Student6: pues va a ser un chicharrón entender que fue todo lo que hizo, todo lo que organizó.
+Student6: Eh, listo.
+Student6: Como dice la frase ahí de la de la presentación, el devobs no crea el bajo acoplamiento.
+Student6: Eso lo arquitectura, lo hace viable al automatizar un pipelade por servicio.
+Student6: ¿A qué nos referimos con esto?
+Student6: Que como tal el debobs nos sirve para simplificarnos la vida, pero ¿qué pasa si nosotros no lo configuramos bien?
+Student6: no aprovechamos todas las capacidades que este nos da, pues obviamente vamos a caer en más complejidad de la necesaria porque pues nos vamos a enrar y no vamos a lograr el objetivo que teníamos.
+Student6: ¿Listo?
+Student6: Ahora, Devobs, como comenté hace un momento, es un sistema distribuido y por ende tenemos varias de sus características, como en estos casos van siendo las transparencias.
+Student6: Si empezamos por la ubicación y acceso, tenemos, por ejemplo, como con la seguidilla que mostré hace un momento, en la cual teníamos ocho equipos, no sabíamos dónde están, pero igual podíamos usarlos.
+Student6: ¿Qué pasa?
+Student6: Como generalmente muchas empresas, muchos de nosotros lo que hacemos es utilizar eh los servidores, por ejemplo, de GitHub, de o bueno, ya un hosting o bueno, cosas así.
+Student6: Nosotros no sabemos dónde está el servidor, no sabemos qué servidor es, simplemente sabemos que el servidor existe y que podemos entrar o que podemos emos eh manejarlo.
+Student6: Entonces, ahí es donde entra la transparencia del Bobs.
+Student6: No nos interesa saber dónde está corriendo, pero nos interesa que funcione en este caso, ya sea el registro de contenedores, los DNS, el IAC o ya pues proveedores que tengan sus propias configuraciones.
+Student6: Otra de las transparencias muy importantes en este caso es la de la replicación.
+Student6: Esto pues es más que todo para poder tener como la seguridad de que puedo tener múltiples cosas corriendo al tiempo, pero pues las puedo usar o no las puedo usar y el cliente no se va a dar cuenta porque por ejemplo digamos una de esas réplicas
+Student6: falló, tengo otras que están haciendo el reemplazo, entonces él no va a saber qué pasó, entonces el proceso va a seguir como tal.
+Student6: Ahora, en cuanto a transparencias de fallos, tenemos eh que se aplican muchas técnicas, que se aplican muchos métodos para evitar eh que esta caída afecte mucho a los usuarios.
+Student6: Entonces, acá entramos a ver ya ya técnicas como despliegues blue green o Canary que se enfocan más que todo en ir poco a poco replicando los cambios.
+00:40:00
+Student6: Tenemos los rollbacks automáticos a un punto de seguridad.
+Student6: tenemos los het más que todo es como una verificación eh cada cierto tiempo que el sistema está con está trabajando como debería y no se ha caído o no está fallando o no tenemos una alerta, por así decirlo.
+Student6: También tenemos las transparencias de migración que en este caso son muy muy comunes en el arte del devobs.
+Student6: ¿Por qué?
+Student6: Digamos que yo tengo el servidor, no sé, en AWS y me ofrecieron mejor precio en Google.
+Student6: Simplemente mediante temas de migración, yo cambio de servidor de AWS a Google siguiendo pues los pasos que tenga que seguir, pero la idea es que mediante mientras hacemos estos cambios de equipos no veamos pues el tema contra que el usuario no vea la caída a no ser de que le activemos una ventana de tiempo,
+Student6: pero pues eso es poco usual.
+Student6: Ahora tenemos otras también otras características que pues también nos podemos aprovechar que en estos casos son escalabilidad, heterogeneidad, tolerancia a fallos, concurrencia y pues el tema de apertura.
+Student6: Si vamos por la escalabilidad es por temas más que todo de yo puedo consumir más nivel o menos nivel de procesamiento según yo lo requiera.
+Student6: Tenemos también el tema de heterogeneidad que aquí pues usando el tema de contenedores no vamos a caer en el ah sí en mi máquina funciona y en la suya no porque ah no sé en la suya tiene un sistema operativo diferente.
+Student6: Ya con los contenedores, simplemente tenemos una imagen que corre, tenemos una configuración que nos permite correr la aplicación, el servicio, el microservicio, bueno, lo que tengamos y vamos a quitarnos de encima ese tema de eh mi máquina sí funciona,
+Student6: la suya no, no sé por qué.
+Student6: Tenemos pues lo que se comentó ahorita, la tolerancia a fallos, que esto pues más que todo eh tiene también mucha relación con la con la ¿cómo se llama?
+Student6: Con la transparencia de fallos.
+Student6: Y pues acá tenemos técnicas también con como son replicaciones, reinicios, rollbacks, eh healthy checks.
+Student6: Entonces tenemos eh que aprovechamos las características de los sistemas distribuidos, principalmente para mantener el sistema como tal corriendo sin que se nos dé cuenta al usuario de que algo pasó.
+Student6: También pues tenemos el tema de apertura, que en este caso es como el manejo de estándares, herramientas que no sean propietarias, por así decirlo, ya que pues eso nos permite poder usar eh aplicaciones, herramientas, cosas de muchos desarrolladores de muchas empresas sin caer en el no,
+Student6: si no tengo esta, no puedo hacer nada más.
+Student6: Entonces, con eso, con la apertura, con esa característica de apertura, podemos utilizar muchas de las herramientas sin tener que caer en, si no tengo una en específico, no puedo avanzar.
+Student6: ¿Listo?
+Student6: Eh, por ejemplo, acá tenemos una petición que que se seguiría a través del del developateway es como la demora total.
+Student6: En servicio de pedidos está como la demora de un proceso en específico.
+Student6: El servicio de pagos es como una pasarela y la base de datos es pues lo que demoró la base de datos en comunicar.
+Student6: Como en sistemas distribuidos no tenemos un reloj global, sino que cada máquina donde esté corriendo tiene el suyo, lo que hacemos es colocar un identificador a cada petición y pues con esa petición podemos identificar si hubo un fallo,
+Student6: si hubo errores o bueno, lo que haya pasado.
+Student6: Entonces, en este caso, para el debs pasa lo mismo.
+Student6: Digamos que yo ejecuto el lanzamiento del proceso y mediante los logs, si yo me pongo a revisar por hora, puede que me enrede porque puede que me quede un log de un dato antes de lo de otro y pues ahí voy a quedar loco de otro proceso.
+Student6: Entonces, lo que hacemos es colocarle un ID a cada petición, a cada eh sí, a cada petición y con ese ID es lo que podemos verificar.
+Student6: En este caso, muchas herramientas que nos ayudan a eso son, por ejemplo, Open Telemetry, que pues se recoge datos y Jager también.
+Student6: Ahora, como sabemos, un sistema no está eh exento de fallas y pues pueden pasar muchas cosas.
+Student6: Por ejemplo, en el momento de que se nos puede presentar una falla en DevOBS, puede ser que una gente se cae a la mitad de un build, es decir, está compilando, algo pasó, se quedó sin memoria y se nos murió.
+Student6: En ese caso, pues ya no podemos seguir con ese agente.
+Student6: Necesitamos que se reasigne a otro agente el trabajo y pues poder continuar porque si no nos quedaríamos bloqueados.
+Student6: Otra cosa que puede pasar es que el web llegue dos veces.
+Student6: Por ejemplo, hago, una analogía sería le di dos veces al botón de pagar porque pues no me no pareció que cargara.
+Student6: Entonces, algo así puede pasar con el web.
+Student6: pues que llegue la petición repetida a la otra aplicación y eso puede generar que se intente como el reproceso.
+Student6: Y la otra de los fallos más, ¿cómo decirlo?
+Student6: comunes es que el despliegue queda a medias, es decir, empieza la replicación y algo pasa y no se replican todas.
+Student6: Y eso pues puede generar que unas personas usen una versión, otras personas usan una versión más desactualizada y puede generar problemas con la confiabilidad del sistema.
+00:45:00
+Student6: Ahora, ¿cómo lo solucionamos?
+Student6: Viéndolo desde el punto de vista de de BOBS.
+Student6: La primera sería siempre la potencia y los reintentos.
+Student6: Como sabemos, lo ideal es si se va a hacer el reintento que sea en potente para que no nos cambie la información que tenemos.
+Student6: si que no nos dé como ese fallo de información fantasma, por así decirlo, como por ejemplo, digamos, en una cuenta de banco yo retiro 100 y quedé con 100, que si vuelvo a lanzar la petición no me vuelva a retirar otro 100,
+Student6: sino que pues ya me retiró los 100 que tenía esa petición como tal.
+Student6: Tenemos los healthy checks y timeoutes que pues son para verificar el tema es por ejemplo cuando los agentes se caen o se quedan congelados y pues cada cierto tiempo ellos eh nos generan las alertas que nos dicen, "Ah,
+Student6: bueno, no este agente se quedó congelado hace, no sé, 2 minutos e no avanzar, algo pasa y con eso pues ya pues tenemos la verificación.
+Student6: Y algo muy importante en el debobs es el rollback automático.
+Student6: Si digamos tengo, no sé, 100 contenedores de una aplicación que sea muy grande, si tengo 100 contenedores y me pongo a revisar uno a uno en cual hice el cambio y tener que hacer el rollback manual, eso va a ser tedioso,
+Student6: a morir.
+Student6: Entonces, ¿qué pasa?
+Student6: nos aprovechamos de los rollback automáticos que nos permite para volver a la versión que estaba bien, a la versión que no tenían problemas, a la versión que nos satisfacía, por así decirlo.
+Student6: Ahora, esto va a ser como una especie de resumen acá de el devobs como sistema distribuido y es pues en sí es un sistema distribuido y manejamos arquitecturas como maestro trabajador, manejamos eh publicador suscriptor, tenemos tema de réplicas,
+Student6: tenemos eventos, tenemos manejo de mensajes, tenemos también el tema de el bajo acoplamiento.
+Student6: Este, pues ya depende mucho de la persona que configure el sistema porque pues si usa un solo pipeline tiene un acoplamiento muy alto y pues puede todo fallar.
+Student6: Si tiene muchos pues ya es tema de organización, pero va a tener un acoplamiento más bajo y si uno falla pues no se le va a llevar todo el sistema.
+Student6: tenemos los sistemas de transparencias tanto en ubicación, replicación, fallos y migraciones que pues nos permiten como poder hacer cambios, poder hacer modificaciones, poder hacer lo que querramos sin afectarle el uso de los del sistema para los usuarios finales.
+Student6: Y también pues tenemos fallos y trazabilidad que son ya pues si nos falla o nos pasa algo, poder revisar por qué falló o por qué pasó esto.
+Student6: Ahora, esto como para darle la entrada al depops, tengamos en cuenta que al ser distribuido tenemos más nodos, tenemos un consumo mayor de red, pues un uso mayor en la red, tenemos más dependencias, lo cual nos conlleva a que tengamos una superficie de ataque más amplia.
+Student6: Y aquí es ya donde entra el depops.
+Student6: Ah.
+Student9: Eh, buenas noches.
+Student9: Eh, pues en este caso, como indicaba el compañero, compañero Student6, pues de cops es del módulo, ¿cierto?
+Student9: el modo como deve ops, en resumidas cuentas, eh, verifica o mira las vulnerabilidades.
+Student9: Como sabemos o como ya lo habían explicado los compañeros, pues depamente pues eh un desarrollo mucho más rápido de software.
+Student9: En este caso, pues también eso que genera de que las vulnerabilidades pues lleguen más rápido y pues obviamente en este caso se tiene que dar una respuesta pues más adecuada y más rápida para poder pues encontrar una solución y encontrar pues directamente los fallos y las vulnerabilidades que pues se encuentran en estas ya
+Student9: directamente pues eso se llamaría pues deps.
+Student9: Eh, compañeros, lo siguiente, por favor.
+Student9: Eh, bueno, acá pues como vemos en la parte superior, lo primero que vemos es que eh antiguamente pues lo que nosotros hacíamos era primero planificar, hacíamos el código, lo pues lo codificábamos, construíamos, hacíamos la pues las pruebas correspondientes,
+Student9: liberamos el código y pues posteriormente pues hacía el despliegue y al final lo único que nosotros hacíamos es validar pues si de pronto tenía alguna vulnerabilidad, alguna pues digamos que algún inconveniente en en temas de seguridad y lo que ocurría es de que pues si encontrábamos
+Student9: algún fallo, lo que teníamos que hacer es devolvernos, buscar el fallo específico y automáticamente pues hacer la corrección y volver a segir el mismo proceso, el despliegue, pues lo que se pues dependiendo del del lugar o digamos que el proceso en el cual
+Student9: se encontró el fallo de COPS lo que hace es directamente hacer una pues como lo había mencionado eh pues los compañeros anteriormente eh se utiliza lo que es el shift left, que es simplemente hacer como indica la flecha,
+Student9: ir de izquierda a derecha.
+Student9: Lo que nosotros hacemos es validar y verificar de que en cada uno de los de los procesos, o sea, cada uno de los de los procesos que normalmente pues se tiene en cuenta en el desarrollo, eh se debe hacer la debida implementación y las debidas validaciones de que la seguridad
+00:50:00
+Student9: eh pues no se haan encontrar ningún fallo.
+Student9: ¿Por qué?
+Student9: Porque si encontramos un fallo, ¿cierto?
+Student9: En el futuro, pues va a ser un poco más complejo.
+Student9: En cambio, pues como nos lo permite en este caso, es validar cada uno de los procesos automáticamente donde encontramos el problema directamente, pues hacemos el proceso de de pues de parcharlo o modificar o virar donde se encuentra la vulnerabilidad.
+Student9: Acá pues nos encontramos dos factores importantes, lo que es la responsabilidad compartida.
+Student9: En este caso, como lo mencionaba pues la compañera eh al inicio de la exposición, pues acá no se maneja todo completamente independiente, sino que obviamente a la hora de eh hacer los procesos, ¿cierto?
+Student9: Eh, los demás de seguridad eh es compartido.
+Student9: No importa si es el programador, no importa si es la persona que hace las pruebas, no importa si es la persona que hace el despliegue.
+Student9: Automáticamente en cada una de las fases vamos a encontrar pues de que eh se empieza a validar eh los temas de seguridad.
+Student9: ¿Para qué?
+Student9: Para que de acuerdo a la cultura C, cierto, como lo había mencionado la compañera Student35, pues la seguridad se va a validar y se va a verificar de que no se encuentra ninguna vulnerabilidad.
+Student9: Adicionalmente, corregir el eh corregir pues estos esos fallos directamente, pues significan de que va a generar un gasto menor.
+Student9: ¿Por qué?
+Student9: Porque si nosotros encontramos la prueba directamente del código, pues lo podemos pues hacer el proceso de corrección antes de hacer el despliego, la liberación.
+Student9: eh no esperamos hasta el final como pues ocurría anteriormente y ya si nosotros nos encontrárbamos o ya desplegamos el directamente el software, automáticamente lo que va a ocurrir es de que pues obviamente va a ser mucho más caro.
+Student9: Tenemos que generar primero pues eh explotar pues validar dónde se encuentra la emergencia, generar parches directamente y pues pues obviamente va a ser mucho más costoso pues no solamente para los desarrolladores, sino pues también para la persona final.
+Student9: Eh, la siguiente, compañero.
+Student9: Aquí nos encontramos pues seis prácticas, ¿cierto?
+Student9: En este caso pues sería lo que es eh directamente lo que es SAT, que es en análisis estático.
+Student9: Pues en este caso lo que nosotros hacemos es validar pues el código, ¿cierto?, desde el inicio validar que sin ejecutarlo de que pues si se encuentra pues algún alguna vulnerabilidad y directamente corregirlo.
+Student9: Por ejemplo, si nosotros nos encontramos de que a la hora de hacer una consulta SQL directamente pues nosotros lo que hacemos es hacer todo el proceso, miramos que pues obviamente pues se haga todo el proceso de manera adecuada y no se genere
+Student9: ninguna eh vulnerabilidad.
+Student9: En este caso, pues la herramienta que se recomienda, pues la más típica sería sonar QB.
+Student9: Después encontramos lo que sería en este caso, ¿cierto?
+Student9: Lo que sería el DAS, que en este caso es un análisis de composición de software.
+Student9: Eh eh, perdón, el análisis dinámico es pues en este caso es lo contrario a lo que mencionaba anteriormente.
+Student9: Prueba la aplicación.
+Student9: lo que hacemos es probar la aplicación mientras tanto que se encuentra en ejecución, como si nosotros estuviéramos validando o nosotros fuéramos directamente el atacante.
+Student9: ¿Para qué?
+Student9: Para validar de que pues eh si se eh pues digamos que si hay algún inconveniente o si hay alguna vulnerabilidad en alguna de las dependencias, en la eh o directamente alguna de las peticiones eh pues la podamos verificar y podamos hacer el debido proceso para pues la corrección.
+Student9: En este caso, pues el un ejemplo bastante básico sería el o WhatsApp.
+Student9: que pues nos permite eso directamente a la hora de hacer la ejecución en el código.
+Student9: Ya lo que sigue es el SSA directamente.
+Student9: que es el análisis de la composición de software, eh pues la mayor parte del código de una aplicación no la escribimos nosotros, sino que hoy en día lo que más utilizamos son librerías y lo que hace es validar de que las
+Student9: dependencias eh no se encuentren con alguna vulnerabilidad eh pues que en el futuro a la hora de del desarrollo, ¿cierto?
+Student9: eh no pues no nos vaya a generar una pues digamos que un fallo y pues tengamos que entrar a la corrección ya en el proceso de ejecución.
+Student9: ¿Por qué?
+Student9: Porque pues al validar desde el inicio lo que hacemos es simplemente validar que las librerías pues cuenten con todos los elementos apropiados para pues un desarrollo adecuado de software.
+Student9: En este caso pues por ejemplo nos encontramos lo que es sería las de Pendabot de GPHub o Sync, que pues eso lo que hace es validar pues todo lo del tema de las librerías.
+Student9: Ya, posteriormente lo que sigue pues es el escaneo de imágenes, como pues el sistema nos lo indica, pues eh ya lo lo mencionaba el compañero Student6 anteriormente, eh pues automáticamente lo que nosotros hacemos es empaquetar todo en contenedores y lo que hace es
+00:55:00
+Student9: revisar completamente todas las imágenes y pues y pues no solamente las imágenes, sino también el sistema operativo básico y con el cual pues contaría y pues lo que valiamos es de que no se encuentre con ningún problema.
+Student9: Para eso pues encontramos lo que sería Triving.
+Student9: Ya lo que sigue pues es el tema de secretos y políticas.
+Student9: Obviamente pues como nosotros vamos a manejar contraseñas en el caso que estemos utilizando terceros como por ejemplo puede ser un API eh directamente un API o un API que nosotros estamos desarrollando, pues eso va a contar con eh la contraseña y los códigos para validar.
+Student9: Y pues si nosotros directamente filtramos el repositorio, pues lo que va a generar pues es obviamente una vulnerabilidad y cualquier persona podría acceder pues a esta información.
+Student9: Lo que pues en este caso se utiliza pues es eh pues nunca se pone en el código, lo que hace es eh pues en el repositorio la se escribe como pues como encriptado, pues previniendo a que pues cualquier persona pueda acceder pues directamente a esa información.
+Student9: Ya lo último sería el SBOM, que pues significa software build materials.
+Student9: Es la lista de ingredientes pues que en sí va a tener el producto, o sea, pues el software en sí, un inventario de todos los componentes y las versiones que tiene pues directamente el software.
+Student9: Esto nos va a servir para eh pues en muchos casos pues como lo vamos a validar pues en el caso en el en la demo que pues ya no lo pues la veríamos ya pues más adelante la presentación.
+Student9: Aquí pues lo más clave pues es lo que vemos, eh, no solamente se revisa en el en el despliegue, sino que se hace todo el proceso directamente.
+Student9: Y cuando nosotros encontramos eh lo que hace eh de SEOP ops es directamente que si encuentra algún fallo, ¿cierto?, lo que hace es automáticamente generar eh o parar directamente.
+Student9: el despliegue, como cuando nosotros nos encontramos haciendo una prueba unitaria, directamente se para todo y pues la seguridad eh obviamente lo que nosotros buscamos es de que pues sea la mejor posible y pues lo que busca es de que pues se encuentren las mejor condiciones a la hora
+Student9: de eh salir de producción.
+Student9: la siguiente diapositiva, compañero.
+Student9: Bueno, aquí nos encontramos porque pues es tan importante eh pues para sistemas distribuidos, porque pues eh por la superficie del ataque, que es la suma de todos los puntos por donde alguien podría llegar a entrar directamente, como lo habíamos mencionado anteriormente,
+Student9: los seis parámetros o los seis factores, los cuales pues nosotros entramos a validar de que en ninguna de las posibilidades, pues dentro de lo posible, ¿cierto?
+Student9: eh algún atacante o alguna persona puede adquirir alguna de las vulnerabilidades, sino prevenir de que pues obviamente a la hora de ya el despliegue pues vaya a generar alguna vulnerabilidad.
+Student9: En en este caso, pues al ser un monolito de una sola aplicación de un servidor, un sistema distribuido tiene más nodos, cada uno un sistema operativo que se debe proteger.
+Student9: Eh, pues en ese caso, pues como hay más comunicación de la red porque los servidores se hablan entre sí y cada conexión se puede interceptar y más pues en este caso con las dependencias porque cada servidor trae su propia librería.
+Student9: Todo eso multiplica los puntos débiles que se podría encontrar directamente a la hora del desarrollo directamente.
+Student9: En este caso pues eh nos encontramos tres medidas, ¿cierto?, de seguridad que pues lo que hacen es prevenirlo.
+Student9: Primero es el MTLS como pues el cifrado por servicios, que lo que hace es que eh pues en https normalmente pues los servidores muestran quién es, ¿cierto?
+Student9: Eh, lo que hace MTLS es no solamente hacer el certificado de la persona, o sea, de directamente de la página que se encuentra de manera segura, sino también de la persona que va a adquirir pues directamente el servicio,
+Student9: o sea, o la herramienta que va a utilizar el servicio.
+Student9: ¿Para qué?
+Student9: para prevenir de que obviamente pues cualquier persona pueda adquirirlo, sino que sea la persona que es la que va a utilizarlo de la manera más idónea.
+Student9: Y pues todo eso lo hacemos con un modelo descifrado.
+Student9: Ya la segunda, la gestión de distribuida secretos en eh directamente pues es una herramienta, ¿cierto?, que se llama Group Vult.
+Student9: Una vez pues eh tenemos la contraseña regadas pues en todos los archivos, pues pues en vez de tener pues directamente las contraseñas en todas partes, lo que hacemos es que guardan en un solo lugar con seguridad cada una de las contraseñas y lo que
+Student9: pide pues dependiendo de la necesidad pues va pidiendo si lo necesita y pues no va a tener pues la disponibilidad en el código de contar con estas características o con las contraseñas que sean visibles para prevenir pues las vulnerabilidades en los casos de ataques.
+Student9: Y lo último sería el modelo Cero Trucks, que pues en este caso sería la confianza cero.
+Student9: En resumidas cuentas, antes de pues eh se pensaba pues que antes se pensaba como un castillo, ¿cierto?, donde pues las murallas pues digamos que todo lo que está dentro del pues dentro de las murallas pues era confiable.
+01:00:00
+Student9: Lo que nosotros hacemos es de que no pues directamente, ¿cierto?
+Student9: lo que busca es que no confíes y siempre pues se busca la verificación, como lo habíamos mencionado, no solamente pues en las cosas básicas, sino también en el cifrado de las contraseñas, en el tipo directamente pues en los protocolos directamente,
+Student9: como por ejemplo en vez de utilizar el https, pues utilizamos el MTLS y pues dentro de la red no da permisos pues absolutamente a nada.
+Student9: Siempre se tiene que pedir una autenticación y pues se autoriza después de hacer la autenticación correspondiente.
+Student9: La siguiente, compañero, ya.
+Student9: Ah, no, la anterior.
+Student9: Ya.
+Student9: Pues en este caso pues nos encontramos un caso real, ¿cierto?
+Student9: Que el en este caso si hubiera tenido pues eh el modelo, ¿cierto?
+Student9: como nosotros en este caso pues eh con el cual cuenta eh en este caso pues él fue lo de Logi Logell que pues es una librería directamente de Java.
+Student9: Lo único que hacía esta librería es escribir pues los logos, los logs, perdón, directamente pues de las aplicaciones en pues de diferentes aplicaciones.
+Student9: lo que hacía era que permitía pues mediante al atacante escribir un texto especial, por ejemplo, un enfermo o un encabezado htps y pues cuando lo escribía automáticamente el servidor permitía ejecut pues se permitía ejecutar el código del
+Student9: atacante y eso pues obviamente generó una vulnerabilidad bastante grande.
+Student9: En este caso pues se consideró que pues fue un pues un error crítico, un pues fue un 10 de 10 directamente, o sea, lo más crítico que se generó y pues que no pues en este caso que nos enseñó de que pues no
+Student9: solamente eh puede afectar pues directamente pues no solamente afecta a una sola dependencia, sino pues directamente a dem pues a varios servidores directamente.
+Student9: Y lo que hicieron, pues digamos que las empresas que contaban o que ya contaban con SSA y y Sbomp, eh, lo único que hacían es consultar en su inventario en un tiempo bastante limitado cuáles tenían log 4 J en resumidas cuentas y lo cual los permitía pues directamente
+Student9: la actualización.
+Student9: lo que prevenía era de que directamente pues eh pues fuera fácil de eh organizar la vulnerabilidad y obviamente corregir esta.
+Student9: Ya pues en resumidas cuentas pues de ese cops no es pues digamos que no es una nos en resumidas cuentas lo importante que tenemos que tener es de que no es solamente en una etapa, o sea, al finalizar el proceso,
+Student9: sino que lo más importante es validar lo que hace es validar el ciclo del pues del software directamente para prevenir de que pues en cualquiera de las etapas pues se pueda generar la vulnerabilidad y se pueda adquirir o se pueda reorganizar directamente.
+Student9: Eh, ya la siguiente, compañera.
+Student9: No.
+Student19: Buenas noches.
+Student19: Hasta hasta ahora hemos visto como Devobs eh facilita lo que es la automatización para el desarrollo y el despliegue y también como con Depops eh se puede integrar la seguridad a a estos procesos.
+Student19: Tenemos una demostración didáctica de cómo es el funcionamiento de un pipeline 6CD con con controles de seguridad.
+Student19: Tenemos tres tres tres escenarios.
+Student19: El primero es cuando el despliegue es exitoso, el segundo es cuando el despliegue se bloquea por un fallo de seguridad y el tercero es cuando se corrige este error y ya se puede desplegar el la nueva versión.
+Student19: Siguiente diapositiva, por favor.
+Student19: Para la arquitectura tenemos dos servicios independientes.
+Student19: Uno es el gateway que recibe las peticiones del navegador por el puerto 8000 y el otro es un servicio de catálogo que eh responde por medio del del puerto 8001. Estos dos servicios se comunican mediante peticiones HTTP.
+Student19: El pipeline local eh tiene cuatro etapas.
+Student19: La número uno es el evento, que es la que recibe la solicitud de la actualización.
+Student19: La segunda es el C, que es donde se ejecutan las pruebas eh de funcionalidades.
+Student19: Y eh la tercera es SAS, que es donde se realiza el análisis estático de seguridad del código.
+Student19: Y la cuarta es CD, que es donde se hace el despliegue de la de la nueva versión.
+Student19: Si alguna de estas etapas llega a fallar, la el despliegue se bloquea.
+Student19: Siguiente, por favor.
+Student19: Para el escenario uno, que es el caso donde el despliegue es exitoso, tenemos eh la versión 1.0 y la queremos actualizar a la 2.0.
+01:05:00
+Student19: Entonces, cuando enviamos el cambio, se ejecuta el pipeline y como vemos a la derecha tenemos que las cuatro etapas se cumplieron.
+Student19: Entonces esto hace que la versión activa sea la 2.0.
+Student19: Acá vemos la ventaja de de BOBS porque eh hace que se automatice el proceso de entrega de software reduciendo el el la intervención manual y el error humano.
+Student19: Siguiente, por favor.
+Student19: en el escenario dos, que es cuando el la el despliegue se bloquea por por un problema de seguridad.
+Student19: En este caso tenemos que en el código hay una contraseña directamente en el código.
+Student19: ¿Qué qué pasa cuando se ejecuta el pipeline?
+Student19: Las la prueba de funcionalidades eh pasa, pero cuando llega al al análisis de seguridad, que pues en este caso falla, el despliegue se bloquea, haciendo que la versión que queda activa sea la 2.0.
+Student19: Con esto evitamos que en algún momento si alguna versión tiene algún fallo llegue al llegue a a desplegarse.
+Student19: Con esto también vemos la importancia de de SEOPS porque una aplicación puede estar funcionando correctamente pero aún así tener problemas de seguridad.
+Student19: Siguiente, por favor.
+Student19: Para el tercer escenario tenemos la corrección.
+Student19: En este caso, pues sacamos la contraseña del código y utilizamos una variable entorno.
+Student19: Cuando enviamos el cambio y se ejecuta el pipeline, todas las pruebas pasan.
+Student19: Ya la versión activa cambia la 3.0.
+Student19: Y en este caso también pues podemos observar como la seguridad se convierte en una condición automatizada dentro del proceso de entrega del software y no solamente como como un paso que se hace solamente al final.
+Student19: siguiente, por favor.
+Student35: Bueno, entonces ya para cerrar pues vamos a decir algunas eh algunas ventajas, retos y después de eso pues viendo unas conclusiones y vamos a empezar con la primera ventaja y es que eh los despliegues son más rápidos,
+Student35: como casi todo es automático y los cambios pues son pequeños.
+Student35: eh un arreglo, digamos, que puede llegar a los usuarios en horas y pues no en meses.
+Student35: Esto se ve en las en las dos primeras métricas de horas que que mostré al al inicio.
+Student35: Eh, entonces digamos que se sube más seguido y cada cambio pues se demora menos en llegar.
+Student35: La segunda ventaja es que hay menos errores.
+Student35: Cada vez que alguien hace un cambio, las pruebas se corren solas.
+Student35: Entonces, digamos que muchos errores se detectan antes de que ve de que lo vean los usuarios y pues si algo falla, pues como el cambio era pequeño, pues es mucho más fácil de de encontrar que fue.
+Student35: Y eso es también lo que mide, digamos que la tasa de fallos por por cambio.
+Student35: Y pues mi compañera Student23 les va a contar las otras dos.
+Student23: H listo.
+Student23: Otra de las ventajas pues es la recuperación ágil.
+Student23: eh pues ya a todo lo que lo que se ha hablado.
+Student23: eh al haber al tener como el poder detectar de todos esos errores eh más rápido, hacer cambiar como todo ese flujo manual y cambiar el automático, pues esto permite que haya una mayor recuperación y es muy importante la
+Student23: seguridad que se tenga muy en cuenta desde el inicio, no solamente como lo decía mi compañero, que sea el último paso, sino que sea como desde el principio que se implemente esa seguridad.
+Student23: También otra cosa que pues que cabe mencionar es que utilizar estas herramientas que antes se mencionaron eh tienen pues muchos beneficios.
+Student23: Sí. E eso ayuda a que haya un mejor trabajo entre el equipo de de desarrollo y el equipo de de operaciones.
+Student23: También eh si se implementan unido a la seguridad, si se implementan estas prácticas de seguridad, eh pues esto eh es muy importante que se realicen pues como desde como se decía, como desde ese inicio para que todo el trabajo se sea mejor.
+01:10:00
+Student23: Yes.
+Student19: Como primera conclusión tenemos que sinops los sistemas distribuidos
+Student6: M.
+Student19: modernos como los basados en microservicios o en la nube sería un nivel muy alto de complejidad para poder mantenerlos, principalmente por la cantidad de servicios, nodos y entornos que que se necesitan.
+Student19: como como debots puede reducir la esta complejidad con automatizaciones para las actualizaciones, para las despliegues y y para los entornos que se deben mantener.
+Student19: Y eh Depsecops se lo complementa incorporando la seguridad en las primeras etapas.
+Student19: De esta manera no solamente se busca entregar software que sea muy rápido, sino también de manera confiable y segura.
+Student9: En ese caso, pues el tema de pues como ya lo habíamos validado, ¿cierto?
+Student9: de ese cops eh directamente pues al tener un sistema distribuido, pues lo que hacemos es ganar un escalabilidad, pero también multiplicamos los puntos donde pues eh directamente pues se pueden generar ataques.
+Student9: COPS pues nos da la respuesta de cómo eh directamente pues podemos directamente en toda la superficie del ataque generar pues los métodos o las fórmulas para prevenir de que esos ataques pues obviamente eh sean más fáciles de que pues ellos
+Student9: puedan eh entrar a a validar alguno de esos inconvenientes y lo que hace es directamente pues validar en cada uno de los servicios, los formatos y pues directamente desde el inicio prevenir de que pues haya alguna vulnerabilidad.
+Student9: M.
+Student6: Listo.
+Student6: Bueno, y también pues algo que tenemos que tener en cuenta es que aparte de las conclusiones que hemos estado dando, también tenemos que tener en cuenta algunos retos que se nos pueden presentar.
+Student6: Tenemos que empezar por la curva de aprendizaje.
+Student6: Este es un tema que aunque nos ayuda mucho en cuanto a configuraciones, en cuanto a despliegues, en cuanto a uso de aplicativos, en cuanto a transparencias frente al usuario, su cuerpo de aprendizaje puede ser un poco eh media alta dependiendo la persona.
+Student6: Muchas empresas incluso enfocan a un a un desarrollador, a un ingeniero para que se encargue esto y así pues liberar la carga de otras personas.
+Student6: ¿Por qué?
+Student6: porque pues las configuraciones, los manejos, el orden de estos temas pues puede llevar a una complejidad mayor que pues esta se ve más reflejada en la complejidad de las herramientas.
+Student6: ¿Qué pasa?
+Student6: Eh, usar las herramientas se puede las puede usar cualquiera, pero las configuraciones que realmente le sacan todo el provecho a estas herramientas de despliegues automáticos, de verificaciones de errores, de configuraciones de seguridad, son pocos los que pueden llegar de primerazo a configurarlas,
+Student6: a usarlas.
+Student6: Entonces, pues eh la curva de aprendizaje que conlleva entender el tema, la curva de aprendizaje que lleva utilizar las herramientas según corresponda, pues es un poco más elevada.
+Student6: Por eso es un reto, porque cuando la empresa consigue a alguien que realmente eh tiene la capacidad de lograr esto, simplemente eh es como si diera un paso al frente porque ya pues se simplifica mucho el tema de de despliegues,
+Student6: de seguridad, de configuraciones, incluso hasta pues puede disminuir sus costos operativos al no tener que hacer muchos procesos de forma manual.
+Student6: También tenemos un reto muy muy específico y es la resistencia al cambio cultural.
+Student6: Muchas veces eh la entrada de nuevas tecnologías, bueno, en este caso no tan nuevas, pero pues a lo que me refiero es a una nueva tecnología para una empresa, eh suele generar conflictos en el personal que ya existe en la empresa.
+Student6: ¿Por qué?
+Student6: Porque mucha gente dice, "No, pues van a implementar eso, me van a sacar y yo no voy a permitir o yo no voy a apoyar el el ingreso de esto." Entonces,
+Student6: ¿qué pasa?
+Student6: Eso no lleva una resistencia al cambio.
+Student6: Esto es muy de parte de todas las personas.
+Student6: muchas personas siempre están eh renuentes a un cambio cultural, a un cambio tecnológico, a un cambio eh corporativo, por así decirlo, pero pues eso es uno de los retos Yeah.
+Student6: queremos afrontar si queremos llevar eh al siguiente paso.
+01:15:00
+Student6: ¿Qué pasa?
+Student6: Pues para resolver todos estos retos?
+Student6: Pues lo ideal sería primero ponernos como el tema de voy a aprender, voy a aprender las configuraciones, no me voy a aprender todas las herramientas de una vez, voy a empezar con algunas, con las que más use, con las más fáciles,
+Student6: con las de entrada y así pues tengo curva de aprendizaje, tengo la complejidad de las herramientas mientras voy aprendiendo y pues como estoy dispuesto a aprender eh ahí estoy atacando de una vez la resistencia al cambio cultural.
+Student6: Y ya por último, la conclusión de de en cuanto a la materia que estamos viendo de sistemas distribuidos es que debobs por debajo es un sistema distribuido, aunque no lo parezca, simplemente por el hecho de que podemos tener en múltiples máquinas,
+Student6: que podemos tener la configuración en muchos equipos, que podemos tener eh eh corriendo un no se nos cae, lo podemos reemplazar por otro sin que se dé cuenta un usuario final, nos permite llevar eh todos los beneficios de los sistemas distribuidos,
+Student6: sumárselos a los beneficios del box, que nos simplifica mucho la vida y pues así llevar nuestros aplicativos a otro a otro nivel, por así decirlo.
+Student6: No sé si tengan alguna pregunta al respecto.
+Teacher: Esta gente aquí no pregunta, yo creo que ni están, pero bueno.
+Teacher: Eh, bien, gracias ahí por la exposición.
+Teacher: Estuvo interesante cómo lo abordaron y cómo lo enfrentaron, digámoslo así, el reto de la exposición.
+Teacher: me pareció muy bien.
+Teacher: Em, simplemente pues queda ahí como como conclusión o algo que quiera que quiero yo aportar sobre sobre este tema y es que como ustedes ven, el concepto de Bobs o de Execops son más un concepto filosófico,
+Teacher: un concepto que eh enrolla una cultura, una forma de trabajar más que una tecnología.
+Teacher: Y desafortunadamente muchos muchas empresas han utilizado esta herramienta o este nombre para describir un rol, un cargo.
+Teacher: Y hay que tener en cuenta de que eso no es un rol, eso no es algo que el de box no es algo que uno consiga por fuera, es un cambio interno que se tiene que hacer con la gente que está dentro del equipo.
+Teacher: Y como dicen ahí, uno de los retos más grandes es que ahora los desarrolladores tienen que saber de operaciones y viceversa y los de operaciones de desarrollo, eh, porque no digámoslo así, esa esa ese aislamiento que se tenía antes o en los viejos equipos de
+Teacher: desarrollo ya no son bien recibidos, ¿cierto?
+Teacher: ya no tienen muchos eh mucho sentido.
+Teacher: Por ende eh parte de los retos y no No sé si ustedes han visto en las ofertas laborales a los que ya están eh buscando eh siempre están buscando desarrolladores que tengan conocimiento sobre herramientas de de integración continua,
+Teacher: de bases de datos, de despliegue continuo, de pipelines o de eh código, infraestructura como código, etcétera.
+Teacher: Entonces, eso tiene mucho que ver con con este modelo, ese nuevo modelo de desarrollo que estamos aplicando para los desarrollos, como lo dijeron ahí en la exposición, basados en microservicios y basados en la nube.
+Teacher: E creo que que eso es todo por hoy.
+Teacher: Voy a parar la grabación y pregunto unas cositas.
+Teacher: Listo.
+La reunión finalizó después de 01:18:52 👋
+Esta transcripción editable se generó automáticamente y puede contener errores. Los usuarios también pueden cambiar el texto después de que se cree.
+

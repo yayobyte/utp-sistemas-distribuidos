@@ -1,7 +1,7 @@
 import type { ExposicionAlumno } from './exposicionesAlumnos.data.d';
 
 /**
- * Exposiciones de estudiantes (sesiones del 12, 19, 24 y 26 de noviembre de 2026).
+ * Exposiciones de estudiantes (sesiones del 12, 19, 24 y 26 de noviembre, y 1 y 3 de diciembre de 2026).
  * Resumen visual a partir de las transcripciones en expocisiones/.
  * Los nombres de los integrantes son los de la transcripción de cada sesión.
  */
@@ -837,6 +837,323 @@ export const exposicionesAlumnos: ExposicionAlumno[] = [
       { label: 'Clase 15 · Paso de mensajes y sockets', to: '/clases/15' },
       { label: 'Clase 16 · Colas de mensajes y RPC', to: '/clases/16' },
       { label: 'Clase 17 · RMI, CORBA y servicios web', to: '/clases/17' },
+    ],
+  },
+  {
+    slug: 'devops-devsecops',
+    menuLabel: 'DevOps y DevSecOps',
+    menuMeta: 'CI/CD, IaC y seguridad · 1 dic',
+    title: 'DevOps y DevSecOps en sistemas distribuidos',
+    date: '1 de diciembre de 2026',
+    equipo: 'Equipo de 5 integrantes',
+    idea: 'Cómo automatizar la entrega de cambios en sistemas distribuidos con muchos servicios y nodos, integrando la seguridad desde el inicio.',
+    keyTerms: ['DevOps', 'CALMS', 'Métricas DORA', 'CI/CD', 'Shift-left', 'IaC', 'Pipeline', 'DevSecOps', 'SAST / DAST / SCA', 'SBOM', 'mTLS', 'Zero Trust'],
+    sections: [
+      {
+        heading: 'El problema: operar a escala distribuida',
+        expone: 'Student35',
+        blocks: [
+          { type: 'flow', steps: ['Decenas de servicios', 'Varios nodos', 'Varios entornos', 'Despliegues frecuentes', 'Hacerlo a mano es imposible'] },
+          { type: 'callout', text: 'Antes, desarrollo "lanzaba el código por encima del muro" a operaciones y nadie se hacía cargo en producción. DevOps nace para tumbar ese muro.' },
+        ],
+      },
+      {
+        heading: 'Qué es DevOps y el modelo CALMS',
+        expone: 'Student35',
+        blocks: [
+          { type: 'callout', text: 'DevOps no es un programa ni un cargo: es una mezcla de **cultura, prácticas y herramientas** para entregar software más rápido y con mejor calidad.' },
+          { type: 'table', headers: ['Pilar', 'Significado'], rows: [
+            ['C · Cultura', 'Desarrollo y operaciones trabajan como un solo equipo'],
+            ['A · Automatización', 'Pruebas, instalación y servidores sin error humano'],
+            ['L · Lean', 'Cambios pequeños y frecuentes en lugar de entregas gigantes'],
+            ['M · Medición', 'Medir el proceso para saber si se está mejorando'],
+            ['S · Sharing', 'Conocimiento y responsabilidad compartidos por todos'],
+          ] },
+        ],
+      },
+      {
+        heading: 'Métricas DORA',
+        expone: 'Student35',
+        blocks: [
+          { type: 'table', headers: ['Métrica', 'Qué mide', 'Eje'], rows: [
+            ['Frecuencia de despliegue', 'Cada cuánto se sube algo nuevo a producción', 'Velocidad'],
+            ['Tiempo de entrega de cambios', 'Desde que termina el código hasta que llega al usuario', 'Velocidad'],
+            ['Tasa de fallos por cambio', 'Porcentaje de despliegues que dañan algo', 'Estabilidad'],
+            ['Tiempo de recuperación', 'Cuánto tarda el sistema en volver a la normalidad', 'Estabilidad'],
+          ] },
+          { type: 'callout', text: 'En sistemas distribuidos estas métricas se miden **por cada servicio**, lo que exige un pipeline automático independiente.' },
+        ],
+      },
+      {
+        heading: 'El ciclo infinito de 8 pasos',
+        expone: 'Student35',
+        blocks: [
+          { type: 'flow', steps: ['Planear', 'Codificar', 'Construir', 'Probar', 'Liberar', 'Desplegar', 'Operar', 'Monitorear'] },
+          { type: 'callout', text: 'Lo que se aprende al monitorear (ej. pagos lentos el viernes) vuelve a la planeación del siguiente ciclo, con el mismo equipo responsable de todo.' },
+        ],
+      },
+      {
+        heading: 'Prácticas clave',
+        expone: 'Student23',
+        blocks: [
+          { type: 'cards', items: [
+            { title: 'Shift-left + CI/CD', text: 'Integrar cambios continuamente (CI) y desplegar versiones probadas (CD) corrigiendo errores temprano.' },
+            { title: 'Pruebas automáticas', text: 'Eliminan revisiones manuales repetitivas y reducen el error humano.' },
+            { title: 'Infraestructura como código (IaC)', text: 'Archivos reproducibles (como una receta de cocina) para aprovisionar servidores, redes y bases de datos.' },
+            { title: 'Microservicios y feedback continuo', text: 'Servicios independientes simplifican pruebas y despliegue; alertas inmediatas permiten actuar rápido.' },
+          ] },
+        ],
+      },
+      {
+        heading: 'Herramientas del ciclo DevOps',
+        expone: 'Student23',
+        blocks: [
+          { type: 'table', headers: ['Etapa', 'Herramientas'], rows: [
+            ['Planificación', 'Jira, Azure Boards'],
+            ['Código fuente', 'Git, GitHub, GitLab, Bitbucket'],
+            ['Integración continua (CI)', 'Jenkins, GitHub Actions, GitLab CI'],
+            ['Entrega / Despliegue (CD)', 'Argo CD, Spinnaker, AWS CodeDeploy'],
+            ['IaC y configuración', 'Terraform, CloudFormation, Ansible, Puppet, Chef'],
+            ['Contenedores', 'Docker, Podman, Singularity'],
+            ['Monitoreo', 'Prometheus, Datadog'],
+            ['Seguridad', 'SonarQube, Snyk, HashiCorp Vault'],
+          ] },
+        ],
+      },
+      {
+        heading: 'DevOps como sistema distribuido',
+        expone: 'Student6',
+        blocks: [
+          { type: 'cards', items: [
+            { title: 'Maestro-trabajador', text: 'Un controlador (Jenkins, GitHub Actions) reparte builds y pruebas entre runners; si uno cae, reasigna el trabajo.' },
+            { title: 'Publicador-suscriptor', text: 'Un git push emite un webhook; el desarrollador sigue trabajando mientras el pipeline dispara pruebas y despliegues.' },
+            { title: 'Git distribuido', text: 'Cada copia del repositorio conserva el historial completo y sirve como nodo de restauración.' },
+          ] },
+          { type: 'flow', steps: ['git push', 'Repositorio Git + webhook', 'Controlador CI + cola', 'Runners compilan y prueban', 'Registro de imágenes', 'Argo CD despliega gradualmente', 'Prometheus monitorea'] },
+          { type: 'callout', text: 'Ocho componentes en máquinas distintas, sin memoria compartida ni reloj global: la cadena DevOps **es un sistema distribuido**.' },
+        ],
+      },
+      {
+        heading: 'Pipelines, acoplamiento y transparencias',
+        expone: 'Student6',
+        blocks: [
+          { type: 'callout', text: 'DevOps no crea el bajo acoplamiento: eso lo define la arquitectura; el pipeline por servicio lo hace viable.' },
+          { type: 'table', headers: ['Transparencia / Propiedad', 'Cómo se aplica en DevOps'], rows: [
+            ['Ubicación y acceso', 'Registros de imágenes, DNS e IaC ocultan en qué máquina física corre cada servicio'],
+            ['Replicación', 'Múltiples réplicas atienden mientras se actualiza sin que el usuario note la caída'],
+            ['Fallos', 'Despliegues Blue-green y Canary (ej. 5% gradual), health checks y rollback automático'],
+            ['Migración', 'Mover cargas entre nubes (ej. AWS a Google) sin ventana de caída visible'],
+            ['Trazabilidad sin reloj global', 'ID único por petición con OpenTelemetry y Jaeger para correlacionar logs'],
+          ] },
+        ],
+      },
+      {
+        heading: 'Fallos comunes en el pipeline y mitigación',
+        expone: 'Student6',
+        blocks: [
+          { type: 'table', headers: ['Fallo', 'Mitigación'], rows: [
+            ['Agente cae a mitad de un build', 'Reasignar a otro runner y usar timeouts / health checks'],
+            ['Webhook llega dos veces', 'Idempotencia para no duplicar despliegues o cobros'],
+            ['Despliegue queda a medias', 'Rollback automático a la última versión estable'],
+          ] },
+        ],
+      },
+      {
+        heading: 'DevSecOps: seguridad desde la izquierda',
+        expone: 'Student9',
+        blocks: [
+          { type: 'flow', steps: ['Antes: seguridad al final → caro de corregir', 'DevSecOps (Shift-left): seguridad en cada fase → barato y automático'] },
+          { type: 'callout', text: 'Al tener más nodos, más red y más dependencias, los sistemas distribuidos multiplican la **superficie de ataque**. La seguridad es responsabilidad compartida.' },
+          { type: 'table', headers: ['Práctica', 'Qué revisa', 'Ejemplo'], rows: [
+            ['SAST (análisis estático)', 'Código fuente sin ejecutarlo (ej. SQL injection)', 'SonarQube'],
+            ['DAST (análisis dinámico)', 'Aplicación en ejecución simulando ataques', 'OWASP ZAP'],
+            ['SCA (composición)', 'Librerías y dependencias externas vulnerables', 'Dependabot, Snyk'],
+            ['Escaneo de imágenes', 'Contenedores y su sistema operativo base', 'Trivy'],
+            ['Secretos y políticas', 'Evita contraseñas en el código usando cifrado', 'HashiCorp Vault'],
+            ['SBOM', 'Inventario de ingredientes y versiones del software', 'Clave ante Log4j'],
+          ] },
+        ],
+      },
+      {
+        heading: 'Seguridad en sistemas distribuidos',
+        expone: 'Student9',
+        blocks: [
+          { type: 'cards', items: [
+            { title: 'mTLS', text: 'Cifrado mutuo donde tanto el servidor como el servicio cliente verifican su certificado.' },
+            { title: 'Gestión distribuida de secretos', text: 'HashiCorp Vault centraliza credenciales bajo demanda en lugar de regarlas en archivos.' },
+            { title: 'Zero Trust', text: 'Nunca confiar por estar dentro de la red; autenticar y autorizar cada petición.' },
+          ] },
+          { type: 'callout', text: 'Caso **Log4j** (crítico 10/10): las organizaciones con SCA y SBOM identificaron en minutos qué servicios tenían la librería vulnerable para parcharlos.' },
+        ],
+      },
+      {
+        heading: 'Demo: pipeline CI/CD con control de seguridad',
+        expone: 'Student19',
+        blocks: [
+          { type: 'flow', steps: ['Evento de actualización', 'CI (pruebas funcionales)', 'SAST (análisis de seguridad)', 'CD (despliegue)'] },
+          { type: 'table', headers: ['Escenario', 'Resultado'], rows: [
+            ['1 · Exitoso', 'Pasan pruebas y SAST; actualiza de v1.0 a v2.0'],
+            ['2 · Bloqueado', 'Pasan pruebas pero SAST detecta contraseña en el código; bloquea y mantiene v2.0'],
+            ['3 · Corregido', 'Se mueve la contraseña a variable de entorno; pasa todo y despliega v3.0'],
+          ] },
+        ],
+      },
+      {
+        heading: 'Ventajas, retos y conclusiones',
+        expone: 'Student35, Student23, Student19, Student9, Student6',
+        blocks: [
+          { type: 'table', headers: ['Ventajas', 'Retos'], rows: [
+            ['Despliegues en horas y menos errores', 'Curva de aprendizaje media-alta'],
+            ['Recuperación ágil ante fallos', 'Complejidad de configurar herramientas'],
+            ['Seguridad integrada desde el inicio', 'Resistencia al cambio cultural'],
+          ] },
+          { type: 'callout', text: 'Sin DevOps y DevSecOps operar sistemas distribuidos modernos sería inmanejable; por debajo, la propia plataforma DevOps funciona como un sistema distribuido.' },
+        ],
+      },
+      {
+        heading: 'Retroalimentación del docente',
+        expone: 'Docente',
+        blocks: [
+          { type: 'list', items: [
+            'Buen abordaje de la exposición y su relación con microservicios y la nube.',
+            'DevOps y DevSecOps son una **cultura y filosofía de trabajo**, no un cargo ni alguien externo que se contrata.',
+            'Implica romper el aislamiento: desarrolladores deben saber de operaciones y viceversa.',
+          ] },
+        ],
+      },
+    ],
+    relacionadas: [
+      { label: 'Clase 6 · Los cinco objetivos', to: '/clases/6' },
+      { label: 'Clase 7 · Arquitectura y acoplamiento', to: '/clases/7' },
+      { label: 'Clase 10 · Alta disponibilidad y replicación', to: '/clases/10' },
+      { label: 'Clase 13 · Comportamiento ante fallo', to: '/clases/13' },
+      { label: 'Exposición · Contenedores y Kubernetes', to: '/exposicion/contenedores' },
+    ],
+  },
+  {
+    slug: 'microservicios-spring-cloud',
+    menuLabel: 'Microservicios y Spring Cloud',
+    menuMeta: 'Patrones y resiliencia · 3 dic',
+    title: 'Microservicios y Spring Cloud',
+    date: '3 de diciembre de 2026',
+    equipo: 'Equipo de 3 integrantes',
+    idea: 'Cómo dividir un sistema en servicios independientes por capacidad de negocio y qué patrones de Spring Cloud resuelven el enrutamiento, el descubrimiento, la tolerancia a fallos y los eventos.',
+    keyTerms: ['Monolito', 'Microservicios', 'Bounded Context', 'Nanoservicios', 'API Gateway', 'Eureka', 'Heartbeat', 'Circuit Breaker', 'Resilience4j', 'Config Server', 'OpenFeign', 'Kafka'],
+    sections: [
+      {
+        heading: 'El punto de partida: el monolito',
+        expone: 'Student26',
+        blocks: [
+          { type: 'flow', steps: ['Cliente (REST + JSON + JWT)', 'Un solo ejecutable (usuarios, pedidos, pagos, inventario)', 'Una única base de datos'] },
+          { type: 'cards', items: [
+            { title: 'Ventajas iniciales', text: 'Simplicidad operativa, llamadas en memoria (nanosegundos), depuración directa y transacciones simples.' },
+            { title: 'Límites al crecer', text: 'Punto único de fallo (SPOF), escalado de todo el bloque aunque solo se sature una parte, y cuellos de botella en compilación y merges.' },
+          ] },
+          { type: 'callout', text: 'Un monolito no es malo por defecto: para sistemas pequeños y bien estructurados puede ser la mejor opción.' },
+        ],
+      },
+      {
+        heading: 'De monolito a microservicios: cómo partir',
+        expone: 'Student26 y Student13',
+        blocks: [
+          { type: 'callout', text: 'No se parte por capas técnicas (frontend, backend, BD), sino por **capacidad de negocio** o **bounded context** (usuarios, pedidos, pagos, inventario), cada uno con su propia base de datos.' },
+          { type: 'list', items: [
+            '**Monolito modular:** extraer primero los cuellos de botella críticos como servicios independientes es una transición natural.',
+            '**Cuidado con los nanoservicios:** partir demasiado (ej. un controlador por servicio) dispara la latencia de red, la complejidad y el costo operativo.',
+          ] },
+        ],
+      },
+      {
+        heading: 'Monolito frente a microservicios',
+        expone: 'Student13 y Student26',
+        blocks: [
+          { type: 'table', headers: ['Criterio', 'Monolito', 'Microservicios'], rows: [
+            ['Despliegue', 'Todo junto en un bloque', 'Independiente por servicio'],
+            ['Escalado', 'Vertical o bloque completo', 'Horizontal o vertical por servicio'],
+            ['Autonomía de equipos', 'Acoplada', 'Alta por dominio de negocio'],
+            ['Simplicidad operativa', 'Alta', 'Compleja (red, brokers, contratos)'],
+            ['Latencia interna', 'Nanosegundos (memoria)', 'Red (REST, gRPC, mensajería)'],
+            ['Consistencia de datos', 'Transacciones directas', 'Eventual, requiere coordinación'],
+          ] },
+        ],
+      },
+      {
+        heading: 'API Gateway (Spring Cloud Gateway)',
+        expone: 'Student26 y Student13',
+        blocks: [
+          { type: 'flow', steps: ['Cliente', 'API Gateway (reverse proxy · :8080)', 'Autenticación JWT + enrutamiento', 'Microservicio destino'] },
+          { type: 'cards', items: [
+            { title: 'Qué resuelve', text: 'Una sola puerta de entrada; mantiene transparencia de ubicación y evita exponer puertos internos.' },
+            { title: 'Si cae el Gateway', text: 'No entran peticiones nuevas, pero las transacciones ya en curso entre servicios internos continúan. Se escala con réplicas horizontales.' },
+          ] },
+        ],
+      },
+      {
+        heading: 'Service Discovery con Eureka',
+        expone: 'Student13 y Student26',
+        blocks: [
+          { type: 'flow', steps: ['Instancia nace y se registra en Eureka', 'Heartbeat cada 30 s', '90 s sin renovar → expira el lease', 'Autopreservación ante fallos masivos de red'] },
+          { type: 'callout', text: 'Cumple el rol de **binder** o directorio dinámico: traduce nombres lógicos (ej. servicio-pagos) a IPs y puertos cambiantes en la nube o contenedores.' },
+        ],
+      },
+      {
+        heading: 'Circuit Breaker y Resilience4j',
+        expone: 'Student13 y Student26',
+        blocks: [
+          { type: 'flow', steps: ['Cerrado (pasa tráfico)', 'Tasa de fallo ≥ 50% en ventana', 'Abierto (corta y da fallback)', 'Espera → Semiabierto (llamadas de prueba)', 'Si responden bien → Cerrado'] },
+          { type: 'list', items: [
+            '**Resilience4j** envuelve llamadas remotas con Circuit Breaker, Retry, TimeLimiter y RateLimiter para evitar fallos en cascada.',
+            'Cuando el circuito está abierto responde un **fallback** (ej. "pago pendiente") en lugar de colgar al cliente.',
+          ] },
+        ],
+      },
+      {
+        heading: 'Config Server y OpenFeign',
+        expone: 'Student13 y Student26',
+        blocks: [
+          { type: 'cards', items: [
+            { title: 'Spring Cloud Config Server', text: 'Centraliza archivos .yaml en Git para cambiar parámetros (ej. tasa de cambio) y notificar a las instancias sin reiniciar ni tumbar el servicio.' },
+            { title: 'OpenFeign', text: 'Cliente HTTP declarativo: se define una interfaz y genera un proxy/stub tipo RPC que integra balanceo de carga (Round Robin o aleatorio).' },
+          ] },
+        ],
+      },
+      {
+        heading: 'Eventos y desacoplamiento con Kafka',
+        expone: 'Student13 y Student26',
+        blocks: [
+          { type: 'flow', steps: ['Pedidos completa orden', 'Publica evento en Kafka (log persistente)', 'Inventario reserva', 'Notificaciones envía aviso', 'Analítica registra'] },
+          { type: 'callout', text: 'Kafka (editor-suscriptor) actúa como broker persistente y **desacopla en tiempo**: si un consumidor cae, el evento queda guardado y lo procesa al recuperarse. **Spring Cloud Stream** abstrae el broker (Kafka o RabbitMQ).' },
+        ],
+      },
+      {
+        heading: 'Conclusiones del equipo',
+        expone: 'Student13',
+        blocks: [
+          { type: 'list', items: [
+            'Los microservicios no son una solución mágica: son costosos y exigen madurez operativa.',
+            'Son una opción arquitectónica más, valiosa cuando la escala, la autonomía de equipos y la independencia de despliegue lo justifican.',
+          ] },
+        ],
+      },
+      {
+        heading: 'Retroalimentación del docente',
+        expone: 'Docente',
+        blocks: [
+          { type: 'list', items: [
+            'Formato tipo foro novedoso y útil para compartir conocimiento.',
+            'Los microservicios se sostienen sobre **patrones clave**: API Gateway, Service Discovery, Config Server, Circuit Breaker, Load Balancer y **una base de datos independiente por servicio** (sin esto, sigue siendo un monolito distribuido).',
+            'Permiten **independencia de tecnología por dominio** (ej. analítica en Python junto a servicios en Java) y se complementan directamente con contenedores y Kubernetes.',
+          ] },
+        ],
+      },
+    ],
+    relacionadas: [
+      { label: 'Presentación interactiva · Microservicios y Spring Cloud', to: '/exposicion/microservicios' },
+      { label: 'Guía de la exposición · Microservicios', to: '/exposicion/guia' },
+      { label: 'Clase 7 · Arquitectura y acoplamiento', to: '/clases/7' },
+      { label: 'Clase 11 · Proxies y reverse proxy', to: '/clases/11' },
+      { label: 'Clase 12 · Binder, con o sin estado', to: '/clases/12' },
+      { label: 'Clase 16 · Colas de mensajes y RPC', to: '/clases/16' },
     ],
   },
 ];
